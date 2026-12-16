@@ -548,7 +548,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 17 · Koppeln per QR-Code";
+const APP_STAND = "Grundgerüst 18 · Einladung per Nachricht";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1627,6 +1627,8 @@ function einstellungenSeite(m) {
     '<button type="button" class="knopf breit" onclick="namenSpeichern()">Namen speichern</button></div>';
   h += katKarte();
   if (online()) h += '<div class="karte"><h3>Kopplung</h3><p style="margin:0 0 6px">' + (S.lokal.gekoppelt ? "✓ Ihr seid beide gekoppelt." : "Das zweite Gerät ist noch nicht gekoppelt.") + '</p><button type="button" class="knopf breit" onclick="einladen()">' + (S.lokal.gekoppelt ? "Neues Gerät für " + esc(name(pa)) + " koppeln" : "Gerät von " + esc(name(pa)) + " koppeln") + '</button>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="einladungSenden()">💌 Einladung per Nachricht</button>' + (navigator.share ? '<button type="button" class="knopf" onclick="einladungTeilen()">Teilen …</button>' : "") + '</div>' +
+    '<p class="hinweis">Die Nachricht enthält nur den Link und eine kurze Anleitung, keinen Schlüssel. Gekoppelt wird danach mit dem QR-Code.</p>' +
     '<p class="hinweis">Stand: ' + (S.lokal.syncT ? "abgeglichen " + datumZeit(S.lokal.syncT) : "noch nicht abgeglichen") + (S.lokal.ops.length ? " · " + S.lokal.ops.length + " warten auf Internet" : "") + '</p></div>';
   const pushAn = !!lsGet(P + "pushan", false), standalone = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
   h += '<div class="karte"><h3>Mitteilungen</h3><p class="hinweis" style="margin:0 0 4px">Jede einzeln ein- und ausschaltbar. Keine täglichen Erinnerungen.</p>' +
@@ -1799,6 +1801,22 @@ async function scanStart() {
   requestAnimationFrame(runde);
 }
 function scanStopp() { if (!SCAN) return; SCAN.an = false; try { SCAN.strom.getTracks().forEach(t => t.stop()); } catch (e) {} SCAN.ov.remove(); SCAN = null; }
+// ---- Einladung: Link zur App + kurze Anleitung als Nachricht ----
+function einladungText() {
+  const pa = partnerP(), n = (S.namen && S.namen[pa]) ? S.namen[pa] : "", url = location.origin + location.pathname.replace(/index\.html$/, "");
+  return "Hey" + (n ? " " + n : " du") + " 💛\n" +
+    "ich hab uns etwas Kleines gebaut: „Jackpot für uns“, ein Spiel nur für uns zwei. Ganz ohne Druck: nichts muss, alles darf 😉\n\n" +
+    "So kommst du rein (2 Minuten):\n" +
+    "1. Diesen Link in Safari öffnen: " + url + "\n" +
+    "2. Unten auf „Teilen“ → „Zum Home-Bildschirm“\n" +
+    "3. Die App dort öffnen → „Mit dem Gerät meines Partners koppeln“ → „QR-Code scannen“ und meinen Bildschirm scannen\n\n" +
+    "Den Rest zeig ich dir 😘";
+}
+function einladungSenden() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  location.href = "sms:" + (ios ? "&" : "?") + "body=" + encodeURIComponent(einladungText());
+}
+function einladungTeilen() { navigator.share({ text: einladungText() }).catch(() => {}); }
 function kopieren(t) { const ok = () => toast("Kopiert ✓"); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => toast("Kopieren nicht möglich.", true)); else toast("Kopieren nicht möglich.", true); }
 // TEST: Aktionen der anderen Rolle auslösen, ohne die Ansicht zu wechseln
 function simRolleOk() { const pa = partnerP(); if (online() && !(GERAET.tok && GERAET.tok[pa])) { toast("Das geht nur, wenn beide Rollen auf diesem Gerät liegen.", true); return null; } return pa; }
@@ -1960,7 +1978,15 @@ function hilfeSeite(m) {
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
     '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide.</p>' +
     '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
-    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird.</p></div>';
+    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p>' +
+    '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert.</p>' +
+    '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
+    '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
+    '<h3>🎨 Aussehen</h3><p>Jeder wählt für sein Handy einen Stil: Klassisch, Diner, Comic oder Neon-Motel. Auf Wunsch wechselt die App abends von selbst ins Neon-Motel. Die Farben und kleinen Zeichen im Hintergrund folgen der Jahreszeit.</p>' +
+    '<h3>🔒 Sicherheit</h3><p>Die App ist mit deiner PIN geschützt, auf Wunsch auch mit Face ID, und sperrt sich nach 3 Minuten im Hintergrund. Aufgaben, Notizen und Fotos sind verschlüsselt, nur eure beiden Handys können sie lesen. Mitteilungen auf dem Sperrbildschirm verraten keine Inhalte.</p>' +
+    '<h3>💾 Sicherung</h3><p>Unter Einstellungen → Sicherung lädst du eine Datei mit deinem Stand herunter. Mit „Sicherung einspielen“ auf dem Startbildschirm kommt alles auf ein neues Handy zurück. Fotos liegen nur verschlüsselt beim Server, nicht in der Datei.</p>' +
+    '<h3>🔗 Koppeln</h3><p>„Einladung per Nachricht“ schickt den Link zur App mit einer kurzen Anleitung. Gekoppelt wird dann über Einstellungen → Kopplung: Dort erscheint ein QR-Code, den das andere Handy scannt. Er gilt 10 Minuten und nur einmal.</p>' +
+    '<h3>⬆️ Neue Version</h3><p>Gibt es eine neue Version, erscheint oben ein Band. Darauf tippen, und die App lädt neu. Unter Einstellungen könnt ihr mit „Nach neuer Version suchen“ selbst nachsehen.</p></div>';
 }
 
 // ---------- Blatt ----------
