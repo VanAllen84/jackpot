@@ -479,6 +479,14 @@ html[data-stil="C"] .gemzeile .da { color:#fff; text-shadow:0 0 4px var(--neon2)
 html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 @media (prefers-reduced-motion: reduce) { #deko, .konfetti { display:none; } .moment .schrift { animation:none; } }
 
+/* QR-Code */
+.qrfeld { width:min(240px,70%); margin:10px auto; padding:8px; background:#fff; border-radius:12px; color:#111; text-align:center; font-size:.8rem; }
+.qrfeld svg { display:block; width:100%; height:auto; }
+.scanner { position:fixed; inset:0; z-index:300; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:20px; color:#f4ecd8; text-align:center; }
+.scanner video { width:100%; max-width:420px; aspect-ratio:3/4; object-fit:cover; border-radius:16px; }
+.scanner .scanrahmen { position:absolute; width:min(60vw,250px); aspect-ratio:1; border:3px solid #f5dc85; border-radius:18px; box-shadow:0 0 0 2000px rgba(0,0,0,.35); pointer-events:none; top:calc(50% - 110px); }
+.scanner .sp-knopf { max-width:330px; }
+
 /* Auswahl in den Einstellungen */
 .stilwahl { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
 .stilwahl button { border:2px solid var(--linie); border-radius:14px; padding:0 0 8px; overflow:hidden; cursor:pointer; background:var(--flaeche); color:var(--text); font-size:.82rem; font-weight:600; }
@@ -540,7 +548,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 16 · Fenster beginnen oben";
+const APP_STAND = "Grundgerüst 17 · Koppeln per QR-Code";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1746,12 +1754,51 @@ async function einladen() {
   try {
     const r = await api("einladen", {});
     const code = "JFU1." + GERAET.paar + "." + r.code + "." + b64uE(b64d(GERAET.k));
-    blatt('<h3>Partner-Gerät koppeln</h3><p style="line-height:1.6">Schick diesen Code direkt an ' + esc(name(r.fuer)) + '. Dort die App vom Home-Bildschirm öffnen, „Mit dem Gerät meines Partners koppeln“ wählen und den Code einfügen.</p>' +
+    blatt('<h3>Partner-Gerät koppeln</h3><p style="line-height:1.6">Auf dem Handy von ' + esc(name(r.fuer)) + ' die App vom Home-Bildschirm öffnen, „Mit dem Gerät meines Partners koppeln“ wählen und <b>„QR-Code scannen“</b> tippen.</p>' +
+      '<div class="qrfeld" id="koppelQR">QR-Code wird erstellt …</div>' +
+      '<p class="hinweis" style="text-align:center">Oder den Code kopieren und dort einfügen:</p>' +
       '<textarea id="koppelCode" readonly style="min-height:90px;font-family:Menlo,monospace;font-size:.75rem">' + esc(code) + '</textarea>' +
       '<div class="knopfreihe"><button type="button" class="knopf gold" onclick="kopieren($(\'koppelCode\').value)">Kopieren</button>' + (navigator.share ? '<button type="button" class="knopf" onclick="navigator.share({text:$(\'koppelCode\').value}).catch(()=>{})">Teilen …</button>' : "") + '</div>' +
-      '<p class="hinweis">Gilt 10 Minuten und nur einmal. Der Code enthält euren Schlüssel, darum nur direkt an deinen Partner schicken. Ein neuer Code ersetzt ein altes Gerät auf der anderen Seite.</p><button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
+      '<p class="hinweis">Gilt 10 Minuten und nur einmal. Der Code enthält euren Schlüssel, darum nur direkt an deinen Partner schicken oder zeigen. Ein neuer Code ersetzt ein altes Gerät auf der anderen Seite.</p><button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
+    try { await qrLaden(); const q = qrcode(0, "M"); q.addData(code); q.make(); const f = $("koppelQR"); if (f) f.innerHTML = q.createSvgTag({ cellSize: 6, margin: 3, scalable: true }); }
+    catch (e) { const f = $("koppelQR"); if (f) f.textContent = "QR-Code nicht verfügbar, bitte den Code kopieren."; }
   } catch (e) { toast(e.message || "Das hat gerade nicht geklappt.", true); }
 }
+// ---- QR-Code: Bibliothek erst bei Bedarf laden (qr.js liegt im Repo) ----
+let QR_LADEN = null;
+function qrLaden() {
+  if (window.qrcode && window.jsQR) return Promise.resolve();
+  if (!QR_LADEN) QR_LADEN = new Promise((ok, nein) => { const sc = document.createElement("script"); sc.src = "qr.js"; sc.onload = ok; sc.onerror = () => { QR_LADEN = null; nein(new Error("qr")); }; document.head.appendChild(sc); });
+  return QR_LADEN;
+}
+// Kopplungscode mit der Kamera scannen (auf dem neuen Gerät, im Koppeln-Schritt)
+let SCAN = null;
+async function scanStart() {
+  const sub = $("spSub");
+  try { await qrLaden(); } catch (e) { if (sub) sub.textContent = "Der Scanner ließ sich nicht laden. Bitte den Code einfügen."; return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { if (sub) sub.textContent = "Die Kamera ist hier nicht verfügbar. Bitte den Code einfügen."; return; }
+  let strom;
+  try { strom = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }); }
+  catch (e) { if (sub) sub.textContent = "Kein Zugriff auf die Kamera. Erlaube sie in den Einstellungen oder füge den Code ein."; return; }
+  const ov = document.createElement("div"); ov.className = "scanner";
+  ov.innerHTML = '<video playsinline muted autoplay></video><div class="scanrahmen"></div><p>Halte die Kamera auf den QR-Code auf dem anderen Handy.</p><button type="button" class="sp-knopf zweit" onclick="scanStopp()">Abbrechen</button>';
+  document.body.appendChild(ov);
+  const v = ov.querySelector("video"), c = document.createElement("canvas"), cx = c.getContext("2d", { willReadFrequently: true });
+  v.srcObject = strom; try { await v.play(); } catch (e) {}
+  SCAN = { strom: strom, ov: ov, an: true };
+  const runde = () => {
+    if (!SCAN || !SCAN.an) return;
+    if (v.readyState >= 2 && v.videoWidth) {
+      const f = Math.min(1, 720 / v.videoWidth); c.width = Math.round(v.videoWidth * f); c.height = Math.round(v.videoHeight * f);
+      cx.drawImage(v, 0, 0, c.width, c.height);
+      const t = jsQR(cx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "dontInvert" });
+      if (t && /^JFU1\./.test(t.data.trim())) { scanStopp(); haptik(30); const feld = $("spCode"); if (feld) feld.value = t.data.trim(); koppelCodePruefen(); return; }
+    }
+    requestAnimationFrame(runde);
+  };
+  requestAnimationFrame(runde);
+}
+function scanStopp() { if (!SCAN) return; SCAN.an = false; try { SCAN.strom.getTracks().forEach(t => t.stop()); } catch (e) {} SCAN.ov.remove(); SCAN = null; }
 function kopieren(t) { const ok = () => toast("Kopiert ✓"); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => toast("Kopieren nicht möglich.", true)); else toast("Kopieren nicht möglich.", true); }
 // TEST: Aktionen der anderen Rolle auslösen, ohne die Ansicht zu wechseln
 function simRolleOk() { const pa = partnerP(); if (online() && !(GERAET.tok && GERAET.tok[pa])) { toast("Das geht nur, wenn beide Rollen auf diesem Gerät liegen.", true); return null; } return pa; }
@@ -1963,9 +2010,10 @@ function sperreZeigen(modus) {
     return;
   }
   if (modus === "koppeln") {
-    box.innerHTML = LOGO + '<h1 class="sp-titel" style="font-size:1.5rem">Koppeln</h1><p class="sp-text">Füge den Code ein, den dein Partner unter Einstellungen → Kopplung erzeugt hat.</p>' +
+    box.innerHTML = LOGO + '<h1 class="sp-titel" style="font-size:1.5rem">Koppeln</h1><p class="sp-text">Dein Partner zeigt unter Einstellungen → Kopplung einen QR-Code. Scanne ihn, oder füge den Code ein.</p>' +
+      '<button type="button" class="sp-knopf" onclick="scanStart()">📷 QR-Code scannen</button><p class="sp-text" style="font-size:.85rem;margin:14px 0 6px;opacity:.8">oder Code einfügen:</p>' +
       '<textarea id="spCode" style="min-height:90px;font-family:Menlo,monospace;font-size:.75rem;background:rgba(255,255,255,.08);color:#f4ecd8;border:1px solid rgba(255,255,255,.2);border-radius:12px;width:100%;padding:10px" placeholder="JFU1.…">' + esc(KOPPEL_CODE) + '</textarea>' +
-      '<button type="button" class="sp-knopf" onclick="koppelCodePruefen()">Weiter</button><button type="button" class="sp-knopf zweit" onclick="sperreZeigen(\'start\')">Zurück</button><p class="sp-sub" id="spSub"></p>';
+      '<button type="button" class="sp-knopf zweit" onclick="koppelCodePruefen()">Weiter</button><button type="button" class="sp-knopf zweit" onclick="scanStopp();sperreZeigen(\'start\')">Zurück</button><p class="sp-sub" id="spSub"></p>';
     return;
   }
   if (modus === "name") {
