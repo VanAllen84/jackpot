@@ -448,6 +448,7 @@ html[data-stil="A"] .albumtitel, html[data-stil="C"] .albumtitel { font-family:"
 .album-karte .unterschrift { padding:7px 9px 9px; font-size:.76rem; line-height:1.35; }
 .album-karte .unterschrift .txt { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.8rem; }
 .album-karte .unterschrift .meta { color:var(--leise); font-size:.7rem; margin-bottom:3px; }
+.zeile .zeilchen { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; align-items:center; font-size:.85rem; }
 .album-karte .unterschrift .zeilchen { display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:5px; align-items:center; }
 .album-karte.gold { border-color:var(--gold); box-shadow:0 0 0 2px var(--gold), 0 0 16px rgba(212,175,55,.45); }
 .album-karte .stempel { position:absolute; top:6px; left:6px; z-index:3; padding:2px 8px; border-radius:10px; font-size:.68rem; font-weight:700; background:var(--gold); color:#1a1405; }
@@ -570,7 +571,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 20 · Erlebtes nachtragen";
+const APP_STAND = "Grundgerüst 21 · Bewerten und Notizen gleich";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1324,7 +1325,8 @@ function erlebtMarkieren(id, am, ca) {
   const erg = S.lokal.ergebnis[ich]; if (erg && erg.walzen.indexOf(id) >= 0) delete S.lokal.ergebnis[ich];
   speichern(); haptik(20);
   if (online()) recSenden("e", e.id, ca ? { aufgabe: id, am: e.am, ca: ca } : { aufgabe: id, am: e.am }, 0);
-  blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, könnt ihr bewerten, und ihr habt wieder einen Gratis-Dreh.</p>' +
+  blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, habt ihr wieder einen Gratis-Dreh. Bewerten, Notizen und Fotos gehen schon jetzt.</p>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bewertenBlatt(\'' + e.id + '\')">Wie war’s für dich?</button><button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notiz oder Foto</button></div>' +
     (TEST && simMoeglich(pa) ? '<p class="hinweis" style="text-align:center">Im TEST: über das orange Band die Ansicht wechseln und unter „Erlebt“ bestätigen.</p>' : "") +
     '<button type="button" class="knopf gold breit" onclick="blattZu();zeichne()">Schön</button>');
 }
@@ -1337,8 +1339,9 @@ async function bestaetigen(eid, still) {
   } else { e.best[ichP()] = true; if (bestaetigt(e)) S.gratis = {}; }
   speichern(); if (still) return true;
   haptik(20); zeichne();
-  if (bestaetigt(e)) { toast("Bestätigt ✓ Ihr habt wieder einen Gratis-Dreh."); setTimeout(() => bewertenBlatt(eid, true), 450); }
+  if (bestaetigt(e)) { toast("Bestätigt ✓ Ihr habt wieder einen Gratis-Dreh."); if (bewVon(eid)[ichP()] === undefined) setTimeout(() => bewertenBlatt(eid, true), 450); }
 }
+function notizLink(aid) { const n = notizenZu(aid).length; return '<button type="button" class="link" onclick="notizenBlatt(\'' + aid + '\')">💬 ' + (n ? n + (n === 1 ? " Notiz" : " Notizen") : "Notiz oder Foto") + '</button>'; }
 async function alleBestaetigen() {
   const ich = ichP(), ids = S.erlebnisse.filter(e => !bestaetigt(e) && !(e.best && e.best[ich]) && aufgabe(e.aufgabe)).map(e => e.id);
   let n = 0;
@@ -1349,11 +1352,11 @@ async function alleBestaetigen() {
 async function nichtErlebt(eid) {
   if (!confirm("Diesen Eintrag entfernen?")) return;
   if (online()) { try { await api("erlebtNein", { eid: eid }); } catch (x) { toast(x.status ? x.message : "Gerade nicht möglich, bitte gleich noch einmal.", true); return; } }
-  S.erlebnisse = S.erlebnisse.filter(x => x.id !== eid); speichern(); zeichne(); toast("Entfernt.");
+  S.erlebnisse = S.erlebnisse.filter(x => x.id !== eid); delete S.bew[eid]; if (S.bewHat) delete S.bewHat[eid]; speichern(); zeichne(); toast("Entfernt.");
 }
 function bewertenBlatt(eid, frisch) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
-  if (!bestaetigt(e)) { toast("Bewerten geht, sobald ihr beide bestätigt habt."); return; }
+  if (!bestaetigt(e) && !(e.best && e.best[ichP()])) { toast("Bewerten geht, sobald du es bestätigt hast."); return; }
   const a = aufgabe(e.aufgabe), ich = ichP(), b = bewVon(eid);
   blatt((frisch ? '<p style="text-align:center;margin:0 0 6px;color:var(--gold2)">Schön! 💛</p>' : "") +
     '<h3 style="text-align:center">Wie war\'s für dich?</h3>' +
@@ -1367,7 +1370,7 @@ function bewSetzen(eid, wert) {
   const ich = ichP(), b = S.bew[eid] || (S.bew[eid] = {}), e = S.erlebnisse.find(x => x.id === eid);
   b[ich] = wert;
   if (online()) { speichern(); haptik(12); blattZu(); zeichne(); bewertenOnline(eid); return; }
-  if (e && !e.belohnt && b.A !== undefined && b.B !== undefined) {
+  if (e && !e.belohnt && bestaetigt(e) && b.A !== undefined && b.B !== undefined) {
     e.belohnt = true;
     const top = b.A === 1 && b.B === 1, plus = top ? 3 : 1;
     S.credits += plus;
@@ -1390,7 +1393,7 @@ async function bewertenOnline(eid, still) {
   catch (x) { opMerken("bewerten", body); if (!still) toast("Gespeichert ✓ Wird gesendet, sobald Internet da ist."); return; }
   if (r.partner) await partnerBewEintragen(eid, r.partner);
   const b = S.bew[eid] || {};
-  if (b.A !== undefined && b.B !== undefined && !(e && e.belohnt)) await belohnen(eid);
+  if (b.A !== undefined && b.B !== undefined && e && bestaetigt(e) && !e.belohnt) await belohnen(eid);
   else if (!still) toast("Gespeichert ✓");
   speichern(); if (!$("blattOv").classList.contains("an")) zeichne();
 }
@@ -1504,8 +1507,10 @@ function erlebtSeite(m) {
   if (offen.length) h += '<div class="karte"><h3>Gerade erlebt</h3>' + (zuBest > 1 ? '<button type="button" class="knopf gold breit" style="margin:0 0 10px" onclick="alleBestaetigen()">✓ Alle bestätigen (' + zuBest + ')</button>' : "") + offen.map(e => {
     const a = aufgabe(e.aufgabe), meins = e.best && e.best[ich];
     return '<div class="zeile" style="cursor:default"><div class="mini">' + kachelHtml(a.id) + '</div><div class="rumpf"><div class="meta">' + eDatum(e) + '</div><div class="txt">' + esc(a.text) + '</div>' +
-      (meins ? '<div class="bewzeile"><span class="partner">' + esc(name(pa)) + ' bestätigt noch.</span><button type="button" class="link" onclick="nichtErlebt(\'' + e.id + '\')">zurücknehmen</button></div>'
-        : '<div class="bewzeile"><span class="du">' + esc(name(e.von)) + ' sagt: Das habt ihr erlebt.</span></div><div class="knopfreihe"><button type="button" class="knopf gold" onclick="bestaetigen(\'' + e.id + '\')">✓ Stimmt</button><button type="button" class="knopf" onclick="nichtErlebt(\'' + e.id + '\')">Noch nicht</button></div>') +
+      (meins ? '<div class="bewzeile"><span class="partner">' + esc(name(pa)) + ' bestätigt noch.</span><button type="button" class="link" onclick="nichtErlebt(\'' + e.id + '\')">zurücknehmen</button></div>' +
+          '<div class="zeilchen"><span>' + (bewVon(e.id)[ich] !== undefined ? '<button type="button" class="link" onclick="bewertenBlatt(\'' + e.id + '\')">' + BEW[bewVon(e.id)[ich]][0] + ' deine Bewertung</button>' : '<button type="button" class="link" onclick="bewertenBlatt(\'' + e.id + '\')">Wie war’s?</button>') + '</span>' + notizLink(a.id) + '</div>'
+        : '<div class="bewzeile"><span class="du">' + esc(name(e.von)) + ' sagt: Das habt ihr erlebt.</span></div><div class="knopfreihe"><button type="button" class="knopf gold" onclick="bestaetigen(\'' + e.id + '\')">✓ Stimmt</button><button type="button" class="knopf" onclick="nichtErlebt(\'' + e.id + '\')">Noch nicht</button></div>' +
+          (notizenZu(a.id).length ? '<div class="zeilchen">' + notizLink(a.id) + '</div>' : "")) +
       '</div></div>';
   }).join("") + '</div>';
   const zaehler = {}, letzte = {};
@@ -2167,7 +2172,7 @@ function hilfeSeite(m) {
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
     '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide.</p>' +
     '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
-    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p>' +
+    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p><p>Bewerten, Notizen und Fotos gehen schon, bevor dein Gegenüber bestätigt hat. Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
     '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert.</p>' +
     '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
     '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
@@ -2503,7 +2508,7 @@ async function metaAnwenden(d) {
     const e = S.erlebnisse.find(y => y.id === eid), altW = e && e.wieder ? e.wieder : {};
     if (e) { e.belohnt = !!x.belohnt; e.wieder = {}; if (!x.mein && altW[ich]) e.wieder[ich] = true; }
     for (const [p, enc] of [[ich, x.mein], [pa, x.partner]]) { if (!enc) continue; try { const v = await aesDec(SCHLUESSEL, enc); b[p] = v.w; if (e) e.wieder[p] = !!v.wieder; } catch (z) {} }
-    if (b.A !== undefined && b.B !== undefined && !x.belohnt) offen.push(eid);
+    if (b.A !== undefined && b.B !== undefined && !x.belohnt && e && bestaetigt(e)) offen.push(eid);
   }
   for (const eid of offen) await belohnen(eid);
 }
