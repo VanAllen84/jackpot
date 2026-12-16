@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jackpot für uns</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jackpot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07060b">
+<script src="app-config.js"></script>
+<style>
+:root { --bg:#07060b; --text:#ece4d6; --leise:rgba(236,228,214,.62); --linie:rgba(255,255,255,.09); --flaeche:rgba(255,255,255,.045);
+  --gold:#d4af37; --gold2:#f5dc85; --gold3:#8a6b18; --akzent:#8fa8ff; --rot:#c23b4c; --test:#e9873a;
+  --kh:calc(56px + env(safe-area-inset-top,0px)); --nh:calc(70px + env(safe-area-inset-bottom,0px)); --tb:0px; }
+body.test { --tb:24px; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
+body { min-height:100vh; padding:calc(var(--kh) + var(--tb) + 14px) 16px calc(var(--nh) + 26px); }
+#hg { position:fixed; inset:0; z-index:-1; background:radial-gradient(900px 520px at 50% -160px,#2c1533 0%,transparent 70%), radial-gradient(700px 520px at 110% 110%,#131a3e 0%,transparent 60%), radial-gradient(600px 400px at -10% 80%,#24101c 0%,transparent 60%), var(--bg); }
+button { font-family:inherit; color:inherit; }
+h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; color:var(--gold2); letter-spacing:.06em; font-size:1.45rem; text-align:center; margin:4px 0 4px; }
+.unter { text-align:center; color:var(--leise); font-size:.9rem; margin:0 0 16px; }
+main { max-width:520px; margin:0 auto; }
+
+/* Kopfzeile */
+.kopf { position:fixed; top:0; left:0; right:0; z-index:80; padding:env(safe-area-inset-top,0px) 10px 0; background:rgba(7,6,11,.88); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--linie); }
+.kopf-in { height:56px; max-width:560px; margin:0 auto; display:flex; align-items:center; gap:8px; }
+.rund { width:40px; height:40px; flex:none; border-radius:50%; border:1px solid var(--linie); background:var(--flaeche); display:grid; place-items:center; font-size:1.05rem; cursor:pointer; padding:0; }
+.rund.an { border-color:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.45); }
+.titel { flex:1; min-width:0; text-align:center; font-family:Georgia,serif; color:var(--gold2); letter-spacing:.08em; font-size:1.05rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.credits { flex:none; display:flex; align-items:center; gap:5px; padding:6px 11px; border-radius:20px; border:1px solid rgba(212,175,55,.45); background:rgba(212,175,55,.1); color:var(--gold2); font-size:.88rem; font-weight:600; }
+.testband { display:none; position:fixed; top:var(--kh); left:0; right:0; height:24px; z-index:79; background:var(--test); color:#1a1005; font-size:.74rem; font-weight:700; letter-spacing:.4px; text-align:center; line-height:24px; white-space:nowrap; overflow:hidden; cursor:pointer; }
+body.test .testband { display:block; }
+#updband { display:none; position:fixed; left:0; right:0; top:calc(var(--kh) + var(--tb)); z-index:78; border:0; padding:9px 12px; background:var(--gold); color:#1a1405; font-size:.84rem; font-weight:700; cursor:pointer; }
+
+/* Untere Leiste */
+.leiste { position:fixed; left:0; right:0; bottom:0; z-index:80; padding:6px 6px env(safe-area-inset-bottom,0px); background:rgba(9,7,13,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:1px solid var(--linie); }
+.leiste-in { max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); align-items:end; }
+.leiste button { border:0; background:none; padding:6px 0 8px; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:.68rem; color:var(--leise); cursor:pointer; letter-spacing:.2px; }
+.leiste button svg { width:23px; height:23px; }
+.leiste button.an { color:var(--gold2); }
+.leiste .mitte .knubbel { width:54px; height:54px; margin-top:-22px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(180deg,#f0cf62,#a9861f); color:#1a1405; box-shadow:0 0 0 4px #0b0810, 0 6px 18px rgba(212,175,55,.35); }
+.leiste .mitte.an .knubbel { box-shadow:0 0 0 4px #0b0810, 0 0 22px rgba(245,220,133,.75); }
+.leiste .mitte svg { width:27px; height:27px; }
+
+/* Chips */
+.chips { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin:0 0 12px; }
+.chip { --k:#888; border:1px solid color-mix(in srgb,var(--k) 55%,transparent); background:rgba(255,255,255,.03); color:var(--leise); border-radius:20px; padding:7px 12px; font-size:.82rem; cursor:pointer; }
+.chip.an { background:color-mix(in srgb,var(--k) 30%,transparent); color:#fff; border-color:var(--k); box-shadow:0 0 12px color-mix(in srgb,var(--k) 40%,transparent); }
+.chip.top { --k:var(--gold); }
+.katwahl { display:flex; align-items:center; gap:10px; width:100%; max-width:420px; margin:0 auto 12px; padding:10px 14px; border-radius:16px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; text-align:left; }
+.katwahl.top { border-color:rgba(212,175,55,.7); }
+.katwahl-punkte { display:flex; flex:none; }
+.katwahl-punkte i { width:12px; height:12px; border-radius:50%; margin-right:-4px; box-shadow:0 0 0 2px #0b0810; }
+.katwahl-txt { flex:1; min-width:0; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-left:6px; }
+.katwahl-n { flex:none; font-size:.78rem; color:var(--leise); }
+.katliste { max-height:52vh; overflow:auto; margin:0 -4px; padding:0 4px; }
+.katzeile { display:flex; align-items:center; gap:12px; padding:9px 2px; border-bottom:1px solid var(--linie); cursor:pointer; }
+.katzeile .katname { flex:1; min-width:0; }
+.katzeile small { color:var(--leise); font-size:.78rem; }
+.katpunkt { width:30px; height:30px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:.95rem; border:0; padding:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
+.katpunkt.gross { width:40px; height:40px; font-size:1.2rem; cursor:pointer; }
+.katfilter { margin:0 0 12px; }
+.katwahl-edit { display:flex; flex-wrap:wrap; gap:7px; }
+.badge.wunsch { background:rgba(224,106,168,.2); border:1px solid rgba(224,106,168,.6); color:#f6c2dc; }
+.knopf.an { border-color:#e06aa8; background:rgba(224,106,168,.18); }
+.gespeichert { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+.gesp { display:inline-flex; border:1px solid var(--linie); border-radius:16px; overflow:hidden; background:var(--flaeche); }
+.gesp button { background:none; border:0; color:inherit; padding:7px 11px; font-size:.85rem; cursor:pointer; }
+.gesp button.weg { padding:7px 9px; border-left:1px solid var(--linie); color:var(--leise); }
+.filterspeichern { display:flex; gap:8px; margin:10px 0; }
+.filterspeichern input { flex:1; min-width:0; }
+.notizen { max-height:46vh; overflow:auto; margin:0 0 10px; display:flex; flex-direction:column; gap:8px; }
+.notiz { background:var(--flaeche); border:1px solid var(--linie); border-radius:14px 14px 14px 4px; padding:8px 11px; max-width:88%; line-height:1.45; font-size:.9rem; }
+.notiz.meins { align-self:flex-end; border-radius:14px 14px 4px 14px; border-color:rgba(212,175,55,.45); }
+.notiz small { display:block; color:var(--leise); font-size:.72rem; margin-bottom:3px; }
+.notiz .foto { margin:4px 0; border-radius:10px; overflow:hidden; cursor:zoom-in; color:var(--leise); font-size:.8rem; }
+.notiz .foto img { display:block; width:100%; max-height:260px; object-fit:cover; }
+.fotogross { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; cursor:zoom-out; }
+.fotogross img { max-width:100%; max-height:100%; }
+.katedit { padding:8px 0; border-bottom:1px solid var(--linie); }
+.katedit-kopf { display:flex; align-items:center; gap:8px; }
+.katedit-kopf input { flex:1; min-width:0; padding:9px 10px; }
+.katedit.weg { opacity:.75; }
+.rund.klein { width:32px; height:32px; font-size:.85rem; }
+.rund:disabled { opacity:.3; }
+.symbolraster { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+.symbolraster button { aspect-ratio:1; border-radius:12px; border:1px solid var(--linie); background:var(--flaeche); font-size:1.4rem; cursor:pointer; }
+.symbolraster button.an { border-color:var(--gold); background:rgba(212,175,55,.2); }
+.farbraster { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:12px; }
+.farbraster button { aspect-ratio:1; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+.farbraster button.an { border-color:#fff; box-shadow:0 0 0 2px var(--gold); }
+.tipp { margin:0 0 12px; padding:10px 12px; border-radius:12px; border:1px solid rgba(212,175,55,.5); background:rgba(212,175,55,.1); font-size:.86rem; display:flex; gap:10px; align-items:center; }
+.tipp button { margin-left:auto; flex:none; border:1px solid var(--gold); background:none; color:var(--gold2); border-radius:16px; padding:4px 12px; cursor:pointer; }
+.modus { display:flex; margin:0 auto 14px; width:max-content; max-width:100%; border:1px solid var(--linie); border-radius:24px; overflow:hidden; background:var(--flaeche); }
+.modus button { border:0; background:none; padding:7px 14px; font-size:.82rem; color:var(--leise); cursor:pointer; }
+.modus button.an { background:rgba(212,175,55,.2); color:var(--gold2); }
+.modus button:disabled { opacity:.45; cursor:default; }
+.modus small { font-size:.66rem; opacity:.8; }
+.gemzeile { display:flex; justify-content:center; align-items:center; gap:12px; margin:-6px 0 12px; font-size:.82rem; color:var(--leise); }
+.gemzeile .da { color:#7fd6a0; }
+.optwrap { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.tipp-knopf { border:1px solid var(--linie); background:var(--flaeche); color:var(--text); border-radius:14px; padding:6px 4px; font-size:.78rem; cursor:pointer; }
+.tipp-knopf.an { border-color:#e06aa8; background:rgba(224,106,168,.2); color:#f6c2dc; }
+.option.einig { box-shadow:0 0 0 2px var(--gold), 0 0 22px rgba(212,175,55,.55); }
+.einig { margin:0 0 10px; padding:12px 14px; border-radius:16px; text-align:center; cursor:pointer; border:1px solid rgba(212,175,55,.7); background:linear-gradient(135deg,rgba(212,175,55,.25),rgba(224,106,168,.18)); animation:einigPuls 1.6s ease-in-out 2; }
+.einig b { color:var(--gold2); font-size:1.05rem; } .einig small { display:block; color:var(--leise); margin-top:4px; }
+@keyframes einigPuls { 50% { transform:scale(1.03); } }
+
+/* Der Automat */
+.automat { position:relative; margin:0 auto; max-width:420px; padding:12px 12px 16px; border-radius:26px; background:linear-gradient(180deg,#2b1a30,#120c16 60%,#1b1020); box-shadow:inset 0 0 0 2px #6b5420, inset 0 0 0 5px #160f12, inset 0 0 0 7px rgba(184,147,42,.35), 0 18px 40px rgba(0,0,0,.6); transition:box-shadow .6s; }
+.automat.gold { box-shadow:inset 0 0 0 2px var(--gold2), inset 0 0 0 5px #5c4512, inset 0 0 0 8px var(--gold), 0 0 34px rgba(212,175,55,.55), 0 18px 40px rgba(0,0,0,.6); animation:goldPuls 2.6s ease-in-out infinite; }
+@keyframes goldPuls { 50% { box-shadow:inset 0 0 0 2px #fff3c4, inset 0 0 0 5px #5c4512, inset 0 0 0 8px var(--gold2), 0 0 54px rgba(245,220,133,.8), 0 18px 40px rgba(0,0,0,.6); } }
+.lichter { display:flex; justify-content:space-between; padding:2px 12px 8px; }
+.lichter i { width:7px; height:7px; border-radius:50%; background:var(--gold2); box-shadow:0 0 8px var(--gold2); opacity:.3; animation:lauf 1.6s ease-in-out infinite; animation-delay:calc(var(--n) * .12s); }
+.automat.dreht .lichter i { animation-duration:.5s; }
+@keyframes lauf { 50% { opacity:1; } }
+.schild { font-family:Georgia,serif; letter-spacing:.34em; text-align:center; color:var(--gold2); font-size:.78rem; margin:0 0 10px; text-shadow:0 0 10px rgba(212,175,55,.6); }
+.automat.gold .schild::before { content:"🌟 "; letter-spacing:0; }
+.fenster-reihe { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:8px; border-radius:16px; background:#050407; box-shadow:inset 0 6px 14px rgba(0,0,0,.9); }
+.fenster { position:relative; aspect-ratio:1; overflow:hidden; border-radius:10px; background:#0d0a10; }
+.fenster::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,.6),transparent 24%,transparent 76%,rgba(0,0,0,.6)); }
+.fenster.stopp { animation:stopp .3s ease; }
+@keyframes stopp { 40% { transform:translateY(3px); } }
+.streifen { position:absolute; left:0; right:0; top:0; will-change:transform; }
+.automat.ruht .fenster-reihe { filter:grayscale(.7) brightness(.5); }
+
+/* Kachel = ein Bild auf der Walze */
+.kachel { --k:#777; position:relative; width:100%; aspect-ratio:1; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  background:radial-gradient(circle,rgba(255,255,255,.2) 1.2px,transparent 1.7px) 0 0/8px 8px, linear-gradient(135deg,color-mix(in srgb,var(--k) 85%,#fff 10%),color-mix(in srgb,var(--k) 45%,#000)); }
+.kachel b { font-size:2rem; line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.kachel small { font-size:.7rem; font-weight:700; letter-spacing:1px; color:rgba(255,255,255,.85); text-shadow:0 1px 3px #000; }
+.kachel img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.kachel .stern { position:absolute; z-index:2; top:4px; right:5px; font-style:normal; font-size:.9rem; filter:drop-shadow(0 0 4px rgba(245,220,133,.9)); }
+.kachel.rueck { background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.18),transparent 60%), repeating-linear-gradient(45deg,#2a1830 0 7px,#1e1024 7px 14px); }
+.kachel.rueck span { width:46%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; border:2px solid var(--gold); color:var(--gold2); font-family:Georgia,serif; font-size:1.6rem; box-shadow:0 0 14px rgba(212,175,55,.4); }
+
+.dreh { display:block; width:100%; max-width:420px; margin:16px auto 0; padding:13px 10px 11px; border:0; border-radius:16px; cursor:pointer; background:linear-gradient(180deg,#f0cf62,#b8932a); color:#1a1405; box-shadow:0 6px 0 #6b5214, 0 10px 24px rgba(0,0,0,.5); transition:transform .1s, box-shadow .1s; }
+.dreh:active { transform:translateY(4px); box-shadow:0 2px 0 #6b5214, 0 6px 14px rgba(0,0,0,.5); }
+.dreh span { display:block; font-family:Georgia,serif; font-size:1.25rem; letter-spacing:.12em; text-transform:uppercase; }
+.dreh small { display:block; font-size:.78rem; opacity:.8; }
+.dreh:disabled { opacity:.6; }
+.ruhe { max-width:420px; margin:16px auto 0; padding:16px; text-align:center; border-radius:16px; border:1px solid var(--linie); background:var(--flaeche); color:var(--leise); }
+.ruhe b { display:block; color:var(--text); font-family:Georgia,serif; font-weight:400; font-size:1.1rem; margin-bottom:4px; }
+
+.banner { max-width:420px; margin:0 auto 12px; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,120,150,.5); background:linear-gradient(135deg,rgba(194,59,76,.25),rgba(120,40,90,.2)); display:flex; gap:10px; align-items:center; cursor:pointer; animation:rein .6s ease both; }
+.banner div { flex:1; } .banner small { display:block; color:var(--leise); font-size:.76rem; }
+@keyframes rein { from { opacity:0; transform:translateY(-6px); } }
+
+.erg { max-width:420px; margin:20px auto 0; animation:rein .5s ease both; }
+.erg-satz { text-align:center; color:var(--leise); font-size:.9rem; margin:0 0 10px; font-style:italic; }
+.optionen { display:grid; gap:10px; }
+.optionen.n3 { grid-template-columns:repeat(3,1fr); } .optionen.n2 { grid-template-columns:repeat(2,1fr); max-width:290px; margin:0 auto; } .optionen.n1 { grid-template-columns:1fr; max-width:160px; margin:0 auto; }
+.option { border:1px solid var(--linie); background:var(--flaeche); border-radius:14px; padding:0 0 8px; overflow:hidden; cursor:pointer; text-align:center; font-size:.72rem; }
+.option.top { border-color:var(--gold); box-shadow:0 0 14px rgba(212,175,55,.4); }
+.option span { display:block; padding:6px 4px 0; color:var(--leise); line-height:1.25; }
+.option b { display:block; color:var(--gold2); font-size:.8rem; margin-top:2px; }
+
+/* Listen und Karten */
+.karte { border:1px solid var(--linie); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)); border-radius:16px; padding:14px 16px; margin:0 0 12px; }
+.karte h3 { margin:0 0 8px; font-size:.78rem; letter-spacing:1.6px; text-transform:uppercase; color:var(--gold); font-weight:600; }
+.zeile { display:flex; gap:12px; align-items:center; padding:10px; margin:0 0 8px; border-radius:14px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; text-align:left; width:100%; }
+.zeile.gold { border-color:rgba(212,175,55,.7); background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(255,255,255,.02)); }
+.zeile.geaendert { box-shadow:0 0 0 1px rgba(233,135,58,.7); }
+.zeile .mini { width:58px; flex:none; border-radius:10px; overflow:hidden; }
+.zeile .mini .kachel b { font-size:1.3rem; } .zeile .mini .kachel small { font-size:.58rem; }
+.zeile .rumpf { flex:1; min-width:0; }
+.zeile .txt { font-size:.88rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.zeile .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px; font-size:.74rem; color:var(--leise); }
+.pille { padding:1px 8px; border-radius:12px; background:rgba(255,255,255,.08); font-size:.7rem; }
+.pille.bereit { background:rgba(79,168,116,.2); color:#9fe0b8; } .pille.top { background:rgba(212,175,55,.22); color:var(--gold2); } .pille.aus { background:rgba(255,255,255,.06); color:var(--leise); } .pille.neu { background:rgba(233,135,58,.25); color:#f5b07a; }
+.jz { letter-spacing:1px; } .jz i { font-style:normal; opacity:.22; } .jz i.an { opacity:1; }
+.leer { text-align:center; color:var(--leise); padding:30px 10px; font-style:italic; }
+.knopf { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 16px; border-radius:24px; border:1px solid var(--linie); background:var(--flaeche); color:var(--text); font-size:.88rem; cursor:pointer; }
+.knopf.gold { border:0; background:linear-gradient(180deg,#f0cf62,#b8932a); color:#1a1405; font-weight:600; }
+.knopf.breit { display:flex; width:100%; margin-top:10px; }
+.knopf:disabled { opacity:.45; cursor:default; }
+.knopfreihe { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.bewzeile { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px; font-size:.82rem; }
+.bewzeile .du { color:var(--text); } .bewzeile .partner { color:var(--leise); }
+.link { background:none; border:0; color:var(--gold2); text-decoration:underline; cursor:pointer; padding:0; font-size:inherit; }
+.badge { display:inline-block; padding:1px 9px; border-radius:12px; font-size:.72rem; font-weight:700; }
+.badge.top { background:var(--gold); color:#1a1405; } .badge.match { background:rgba(212,175,55,.25); color:var(--gold2); }
+
+/* Formulare */
+label.feld { display:block; font-size:.8rem; color:var(--leise); margin:12px 0 4px; }
+input[type=text], textarea, select { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--linie); background:#0d0a11; color:var(--text); font-family:inherit; font-size:1rem; }
+textarea { min-height:120px; resize:vertical; line-height:1.5; }
+.schalter { display:flex; align-items:center; gap:12px; margin:10px 0; font-size:.9rem; }
+.sw { position:relative; flex:none; width:50px; height:30px; display:inline-block; }
+.sw input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; z-index:1; }
+.sw i { position:absolute; inset:0; border-radius:30px; background:rgba(255,255,255,.16); box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); transition:background .25s; }
+.sw i::after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#f4efe3; transition:transform .25s cubic-bezier(.3,.9,.4,1.1); }
+.sw input:checked + i { background:var(--gold); }
+.sw input:checked + i::after { transform:translateX(20px); }
+.sw input:disabled + i { opacity:.45; }
+.jzwahl { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.jzwahl button { padding:9px 2px; border-radius:12px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; font-size:.78rem; color:var(--leise); }
+.jzwahl button.an { border-color:var(--gold); background:rgba(212,175,55,.15); color:var(--text); }
+.hinweis { font-size:.8rem; color:var(--leise); margin:6px 0 0; }
+
+/* Entwurfsleiste */
+.entwurf { display:none; position:fixed; left:0; right:0; bottom:var(--nh); z-index:70; padding:8px 14px; background:rgba(12,9,16,.96); border-top:1px solid rgba(233,135,58,.6); }
+.entwurf.an { display:block; }
+.entwurf-in { max-width:520px; margin:0 auto; display:flex; gap:8px; align-items:center; }
+.entwurf-in .knopf.gold { flex:1; }
+body.hatentwurf { padding-bottom:calc(var(--nh) + 90px); }
+
+/* Blatt (Bottom Sheet) */
+.blatt-ov { display:none; position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.62); align-items:flex-end; justify-content:center; }
+.blatt-ov.an { display:flex; }
+.blatt { width:100%; max-width:540px; max-height:88vh; overflow:auto; background:#151019; border:1px solid var(--linie); border-bottom:0; border-radius:20px 20px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px)); animation:hoch .28s ease; }
+@keyframes hoch { from { transform:translateY(40px); opacity:.4; } }
+.blatt h3 { margin:0 0 10px; font-family:Georgia,serif; font-weight:400; color:var(--gold2); font-size:1.2rem; }
+.blatt .gross { width:min(260px,70%); margin:0 auto 12px; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+.blatt .gross .kachel b { font-size:4rem; }
+.blatt .gross.klein { width:min(170px,50%); }
+.blatt .gross.klein .kachel b { font-size:2.6rem; }
+.blatt .gross.malt { animation:malt 1.2s ease-in-out infinite; }
+@keyframes malt { 50% { opacity:.45; transform:scale(.97); } }
+.blatt .aufgabentext { font-size:1.05rem; line-height:1.6; white-space:pre-wrap; margin:10px 0 6px; }
+.bewknoepfe { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+.bewknoepfe button { display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 4px; border-radius:14px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; font-size:.8rem; }
+.bewknoepfe button span { font-size:1.8rem; line-height:1.1; }
+.bewknoepfe button.an { border-color:var(--gold); background:rgba(212,175,55,.18); }
+.stimmungsliste button { display:block; width:100%; text-align:left; padding:12px 14px; margin:0 0 8px; border-radius:14px; border:1px solid var(--linie); background:var(--flaeche); cursor:pointer; font-size:.95rem; }
+.stimmungsliste button:active { border-color:var(--gold); }
+
+.toast { position:fixed; left:50%; bottom:calc(var(--nh) + 18px); transform:translateX(-50%) translateY(14px); z-index:120; max-width:min(92vw,460px); padding:11px 18px; border-radius:24px; background:#1d1724; border:1px solid var(--gold); color:var(--gold2); font-size:.9rem; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; text-align:center; box-shadow:0 6px 24px rgba(0,0,0,.5); }
+.toast.an { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.fehler { border-color:var(--rot); color:#ffb3bd; }
+
+/* Sperre und Einrichtung */
+#sperre { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; background:radial-gradient(ellipse at 50% 35%,#2a1430 0%,#08060a 70%); color:#f4ecd8; -webkit-user-select:none; user-select:none; touch-action:manipulation; transition:opacity .45s; }
+#sperre.weg { opacity:0; pointer-events:none; }
+.sp-box { width:min(330px,92vw); text-align:center; }
+.sp-logo { display:flex; justify-content:center; gap:8px; margin-bottom:14px; }
+.sp-logo i { width:30px; height:40px; border-radius:7px; border:2px solid var(--gold); background:linear-gradient(180deg,#1b1020,#2c1833); box-shadow:0 0 14px rgba(212,175,55,.4); display:grid; place-items:center; font-style:normal; color:var(--gold2); font-family:Georgia,serif; }
+.sp-titel { font-family:Georgia,serif; font-weight:400; font-size:1.9rem; letter-spacing:.06em; margin:0 0 6px; color:#fff; }
+.sp-sub { margin:0 0 22px; font-size:.95rem; opacity:.85; min-height:1.4em; }
+.sp-text { font-size:.95rem; line-height:1.6; opacity:.9; margin:0 0 20px; }
+.cs-punkte { display:flex; gap:18px; justify-content:center; margin-bottom:26px; }
+.cs-punkt { width:14px; height:14px; border-radius:50%; border:1.5px solid rgba(244,236,216,.75); transition:background .15s, transform .15s; }
+.cs-punkt.voll { background:var(--gold); border-color:var(--gold); transform:scale(1.12); }
+.cs-punkte.falsch { animation:wackel .42s ease; }
+.cs-punkte.falsch .cs-punkt { border-color:var(--rot); background:var(--rot); }
+@keyframes wackel { 20% { transform:translateX(-9px); } 40% { transform:translateX(8px); } 60% { transform:translateX(-6px); } 80% { transform:translateX(4px); } }
+.cs-pad { display:grid; grid-template-columns:repeat(3,72px); gap:14px; justify-content:center; }
+.cs-taste { width:72px; height:72px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#f6eeda; font-size:1.7rem; cursor:pointer; padding:0; }
+.cs-taste:active { background:rgba(212,175,55,.38); transform:scale(.94); }
+.cs-taste.leer { visibility:hidden; }
+.sp-knopf { display:block; width:100%; margin:10px 0 0; padding:14px; border-radius:30px; border:1px solid var(--gold); background:linear-gradient(180deg,#f0cf62,#b8932a); color:#1a1405; font-weight:700; font-size:1rem; cursor:pointer; }
+.sp-knopf.zweit { background:transparent; color:#f4ecd8; border-color:rgba(255,255,255,.3); font-weight:400; }
+.sp-knopf:disabled { opacity:.45; }
+#sperre input[type=text] { text-align:center; font-size:1.05rem; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.2); }
+
+.hilfe h3 { font-family:Georgia,serif; font-weight:400; color:var(--gold2); font-size:1.08rem; margin:0 0 6px; text-transform:none; letter-spacing:0; }
+.hilfe p { margin:0 0 8px; font-size:.92rem; }
+@media (prefers-reduced-motion: reduce) { .automat.gold, .lichter i { animation:none; } }
+
+/* ================= Stile (Einstellungen → Aussehen) ================= */
+@font-face { font-family:"Pacifico"; src:url("schriften/pacifico.woff2") format("woff2"); font-display:swap; }
+@font-face { font-family:"Bangers"; src:url("schriften/bangers.woff2") format("woff2"); font-display:swap; }
+
+/* ---- A · Diner & Jukebox (hell) ---- */
+html[data-stil="A"] { --grund:#f6eedb; --haupt:#d6283a; --zweit:#6fc7b8; --dunkel:#3b2a24; }
+html[data-stil="A"][data-saison="fr"] { --haupt:#d94a72; --zweit:#8fd6a9; --grund:#f8efe4; }
+html[data-stil="A"][data-saison="so"] { --haupt:#e2332f; --zweit:#3fc1c9; --grund:#fbf3dc; }
+html[data-stil="A"][data-saison="he"] { --haupt:#b5452b; --zweit:#d9a332; --grund:#f3e6cf; }
+html[data-stil="A"][data-saison="wi"] { --haupt:#c0192e; --zweit:#8ec3de; --grund:#f2f1ec; }
+html[data-stil="A"] { --bg:var(--grund); --text:var(--dunkel); --leise:rgba(59,42,36,.66); --linie:rgba(59,42,36,.2); --flaeche:#fffdf8; --gold:var(--haupt); --gold2:var(--haupt); --akzent:var(--zweit); }
+html[data-stil="A"] #hg { background:var(--grund); }
+html[data-stil="A"] .kopf { background:color-mix(in srgb,var(--grund) 94%,transparent); border-bottom:0; }
+html[data-stil="A"] .kopf::after { content:""; position:absolute; left:0; right:0; bottom:-7px; height:7px; background:repeating-linear-gradient(90deg,#1d1512 0 12px,#fff 12px 24px); }
+html[data-stil="A"] .titel { font-family:"Pacifico",cursive; letter-spacing:0; font-size:1.35rem; color:var(--haupt); text-shadow:2px 2px 0 var(--zweit); }
+html[data-stil="A"] h2 { font-family:"Pacifico",cursive; letter-spacing:0; color:var(--haupt); }
+html[data-stil="A"] .credits { background:var(--zweit); border-color:transparent; color:var(--dunkel); }
+html[data-stil="A"] .rund { background:#fff; border-color:var(--linie); }
+html[data-stil="A"] .leiste { background:#fffdf8; border-top:3px solid var(--haupt); }
+html[data-stil="A"] .leiste button.an { color:var(--haupt); }
+html[data-stil="A"] .leiste .mitte .knubbel { background:linear-gradient(180deg,#fdfdfd,#b9bec4 45%,#f4f4f4 55%,#9ea3a9); color:var(--haupt); box-shadow:0 0 0 4px #fffdf8, 0 0 0 6px var(--haupt), 0 6px 14px rgba(0,0,0,.25); }
+html[data-stil="A"] .katwahl, html[data-stil="A"] .modus, html[data-stil="A"] .karte, html[data-stil="A"] .zeile, html[data-stil="A"] .option { background:#fffdf8; border:2px solid var(--dunkel); }
+html[data-stil="A"] .modus button.an { background:var(--haupt); color:#fff; }
+html[data-stil="A"] .katwahl-punkte i { box-shadow:0 0 0 2px #fff; }
+html[data-stil="A"] .automat { background:var(--haupt); box-shadow:0 0 0 4px #c9ced3, 0 0 0 6px #8d9298, inset 0 -10px 0 rgba(0,0,0,.15), 0 14px 26px rgba(59,42,36,.25); }
+html[data-stil="A"] .automat.gold { box-shadow:0 0 0 4px var(--gold), 0 0 0 7px #fff3c4, 0 0 30px rgba(212,175,55,.7); }
+html[data-stil="A"] .schild { font-family:"Pacifico",cursive; letter-spacing:0; font-size:1.05rem; color:#fff; text-shadow:none; }
+html[data-stil="A"] .lichter i { background:#fff; box-shadow:0 0 6px #fff; }
+html[data-stil="A"] .fenster-reihe { background:#fffdf8; box-shadow:inset 0 3px 8px rgba(0,0,0,.25); }
+html[data-stil="A"] .fenster { border:3px solid #fff; box-shadow:0 0 0 2px #9ea3a9; }
+html[data-stil="A"] .fenster::after { background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 22%,transparent 78%,rgba(0,0,0,.25)); }
+html[data-stil="A"] .dreh, html[data-stil="A"] .knopf.gold, html[data-stil="A"] .sp-knopf { background:linear-gradient(180deg,#fdfdfd,#c3c8cd 45%,#f4f4f4 55%,#a5aab0); color:var(--haupt); border:2px solid #8d9298; box-shadow:0 5px 0 #6d7277, 0 8px 16px rgba(0,0,0,.2); }
+html[data-stil="A"] .dreh span { font-family:"Pacifico",cursive; text-transform:none; letter-spacing:0; font-size:1.5rem; }
+html[data-stil="A"] .blatt { background:#fffdf8; }
+html[data-stil="A"] .blatt h3, html[data-stil="A"] .hilfe h3 { font-family:"Pacifico",cursive; color:var(--haupt); }
+html[data-stil="A"] input[type=text], html[data-stil="A"] textarea, html[data-stil="A"] select { background:#fff; color:var(--dunkel); }
+html[data-stil="A"] .toast { background:#fffdf8; color:var(--dunkel); border-color:var(--haupt); }
+html[data-stil="A"] .entwurf { background:#fffdf8; }
+html[data-stil="A"] .sw i { background:rgba(59,42,36,.18); }
+html[data-stil="A"] .banner { background:#fff; border:2px solid var(--haupt); }
+html[data-stil="A"] .pille { background:rgba(59,42,36,.08); }
+html[data-stil="A"] .kachel.rueck { background:repeating-linear-gradient(45deg,var(--haupt) 0 7px,#fff 7px 14px); }
+html[data-stil="A"] .kachel.rueck span { background:#fff; color:var(--haupt); border-color:var(--haupt); }
+html[data-stil="A"] .badge.top { color:#fff; }
+
+/* ---- B · Comic & Raster (hell, laut) ---- */
+html[data-stil="B"] { --grund:#ffe14d; --punkt:#f2b705; --haupt:#e4202a; --blau:#1d5fd1; }
+html[data-stil="B"][data-saison="fr"] { --grund:#ffc6d9; --punkt:#f59ab8; --haupt:#d81b60; }
+html[data-stil="B"][data-saison="so"] { --grund:#ffe14d; --punkt:#f2b705; }
+html[data-stil="B"][data-saison="he"] { --grund:#ffb262; --punkt:#ea8a2b; --haupt:#b52a1c; --blau:#2b4b8c; }
+html[data-stil="B"][data-saison="wi"] { --grund:#bfe3ff; --punkt:#86c3f2; --haupt:#d11a2a; --blau:#13377a; }
+html[data-stil="B"] { --bg:var(--grund); --text:#111; --leise:rgba(17,17,17,.68); --linie:#111; --flaeche:#fff; --gold:var(--haupt); --gold2:var(--haupt); --akzent:var(--blau); }
+html[data-stil="B"] #hg { background:var(--grund) radial-gradient(var(--punkt) 22%,transparent 24%) 0 0/12px 12px; }
+html[data-stil="B"] .kopf { background:#fff; border-bottom:3px solid #111; }
+html[data-stil="B"] .titel, html[data-stil="B"] h2 { font-family:"Bangers",cursive; letter-spacing:1px; font-size:1.7rem; color:var(--haupt); -webkit-text-stroke:1px #111; text-shadow:2px 2px 0 #111; }
+html[data-stil="B"] h2 { font-size:2rem; }
+html[data-stil="B"] .titel { font-size:1.3rem; letter-spacing:.5px; }
+html[data-stil="B"] .credits { background:#fff; border:2.5px solid #111; color:#111; box-shadow:3px 3px 0 #111; }
+html[data-stil="B"] .rund { background:#fff; border:2px solid #111; }
+html[data-stil="B"] .leiste { background:#fff; border-top:3px solid #111; }
+html[data-stil="B"] .leiste button { color:#444; }
+html[data-stil="B"] .leiste button.an { color:var(--haupt); }
+html[data-stil="B"] .leiste .mitte .knubbel { background:var(--haupt); color:#fff; box-shadow:0 0 0 3px #111, 4px 4px 0 3px #111; }
+html[data-stil="B"] .katwahl, html[data-stil="B"] .modus, html[data-stil="B"] .karte, html[data-stil="B"] .zeile, html[data-stil="B"] .option, html[data-stil="B"] .banner, html[data-stil="B"] .ruhe { background:#fff; border:3px solid #111; box-shadow:4px 4px 0 #111; border-radius:8px; }
+html[data-stil="B"] .modus button { font-family:"Bangers",cursive; font-size:1rem; letter-spacing:.5px; color:#111; }
+html[data-stil="B"] .modus button.an { background:var(--blau); color:#fff; }
+html[data-stil="B"] .katwahl-punkte i { box-shadow:0 0 0 2px #fff, 0 0 0 3px #111; }
+html[data-stil="B"] .automat { background:#fff; border-radius:10px; box-shadow:0 0 0 3px #111, 7px 7px 0 3px #111; }
+html[data-stil="B"] .automat.gold { box-shadow:0 0 0 4px var(--gold), 7px 7px 0 4px #111, 0 0 30px rgba(212,175,55,.8); }
+html[data-stil="B"] .lichter i { background:var(--haupt); box-shadow:none; }
+html[data-stil="B"] .schild { font-family:"Bangers",cursive; font-size:1.45rem; letter-spacing:1.5px; color:var(--haupt); text-shadow:2px 2px 0 #111; -webkit-text-stroke:.6px #111; }
+html[data-stil="B"] .fenster-reihe { background:var(--grund) radial-gradient(var(--punkt) 22%,transparent 24%) 0 0/10px 10px; box-shadow:inset 0 0 0 3px #111; }
+html[data-stil="B"] .fenster { border:3px solid #111; border-radius:4px; }
+html[data-stil="B"] .fenster::after { display:none; }
+html[data-stil="B"] .dreh, html[data-stil="B"] .knopf.gold, html[data-stil="B"] .sp-knopf { background:var(--haupt); color:#fff; border:3px solid #111; border-radius:10px; box-shadow:5px 5px 0 #111; }
+html[data-stil="B"] .dreh:active { transform:translate(3px,3px); box-shadow:2px 2px 0 #111; }
+html[data-stil="B"] .dreh span { font-family:"Bangers",cursive; font-size:1.7rem; letter-spacing:1.5px; }
+html[data-stil="B"] .knopf { border:2px solid #111; border-radius:10px; }
+html[data-stil="B"] .blatt { background:#fff; border:3px solid #111; border-bottom:0; }
+html[data-stil="B"] .blatt h3, html[data-stil="B"] .hilfe h3 { font-family:"Bangers",cursive; letter-spacing:1px; font-size:1.45rem; color:var(--haupt); }
+html[data-stil="B"] .karte h3 { color:var(--blau); font-weight:800; }
+html[data-stil="B"] input[type=text], html[data-stil="B"] textarea, html[data-stil="B"] select { background:#fff; color:#111; border:2px solid #111; }
+html[data-stil="B"] .toast { background:#fff; color:#111; border:3px solid #111; box-shadow:4px 4px 0 #111; }
+html[data-stil="B"] .entwurf { background:#fff; border-top:3px solid #111; }
+html[data-stil="B"] .sw i { background:#ddd; box-shadow:inset 0 0 0 2px #111; }
+html[data-stil="B"] .pille { background:var(--grund); border:1.5px solid #111; color:#111; }
+html[data-stil="B"] .kachel.rueck { background:var(--blau) radial-gradient(rgba(255,255,255,.35) 22%,transparent 24%) 0 0/9px 9px; }
+html[data-stil="B"] .kachel.rueck span { background:#fff; color:var(--haupt); border:3px solid #111; font-family:"Bangers",cursive; }
+html[data-stil="B"] .badge.top { color:#fff; }
+
+/* ---- C · Neon-Motel bei Nacht (dunkel) ---- */
+html[data-stil="C"] { --nacht:#1c1230; --nacht2:#2d1a3f; --neon:#ff5fa2; --neon2:#5ff2d4; --creme:#f7ecd6; }
+html[data-stil="C"][data-saison="fr"] { --neon:#ff7fb6; --neon2:#a6f5a0; --nacht2:#2a1d3d; }
+html[data-stil="C"][data-saison="so"] { --neon:#ff6a5f; --neon2:#41e3f0; --nacht:#12203a; --nacht2:#1d2f52; }
+html[data-stil="C"][data-saison="he"] { --neon:#ffb347; --neon2:#ff6b6b; --nacht:#24130f; --nacht2:#3b1d17; }
+html[data-stil="C"][data-saison="wi"] { --neon:#ff4d6d; --neon2:#9fe4ff; --nacht:#0f1a2c; --nacht2:#1a2944; }
+html[data-stil="C"] { --bg:var(--nacht); --text:var(--creme); --leise:rgba(247,236,214,.65); --linie:rgba(247,236,214,.16); --flaeche:rgba(247,236,214,.06); --gold:var(--neon); --gold2:var(--neon); --akzent:var(--neon2); }
+html[data-stil="C"] #hg { background:radial-gradient(rgba(255,255,255,.05) 20%,transparent 22%) 0 0/10px 10px, linear-gradient(170deg,var(--nacht2),var(--nacht)); }
+html[data-stil="C"] .kopf { background:color-mix(in srgb,var(--nacht) 90%,transparent); }
+html[data-stil="C"] .titel { font-family:"Pacifico",cursive; letter-spacing:0; font-size:1.35rem; color:#fff; text-shadow:0 0 4px var(--neon),0 0 12px var(--neon),0 0 22px var(--neon); }
+html[data-stil="C"] h2, html[data-stil="C"] .blatt h3, html[data-stil="C"] .hilfe h3 { font-family:"Pacifico",cursive; letter-spacing:0; color:#fff; text-shadow:0 0 6px var(--neon),0 0 14px var(--neon); }
+html[data-stil="C"] .credits { background:transparent; border:1.5px solid var(--neon2); color:var(--neon2); box-shadow:0 0 8px var(--neon2) inset; }
+html[data-stil="C"] .leiste { background:color-mix(in srgb,var(--nacht) 94%,transparent); }
+html[data-stil="C"] .leiste button.an { color:var(--neon); text-shadow:0 0 8px var(--neon); }
+html[data-stil="C"] .leiste .mitte .knubbel { background:var(--neon); color:var(--nacht); box-shadow:0 0 0 4px var(--nacht), 0 0 22px var(--neon); }
+html[data-stil="C"] .modus button.an { background:var(--neon); color:var(--nacht); box-shadow:0 0 14px var(--neon); }
+html[data-stil="C"] .katwahl-punkte i { box-shadow:0 0 0 2px var(--nacht); }
+html[data-stil="C"] .automat { background:var(--creme); box-shadow:0 0 0 3px var(--neon), 0 0 26px var(--neon); }
+html[data-stil="C"] .automat.gold { box-shadow:0 0 0 4px var(--gold2,#f5dc85), 0 0 34px #f5dc85; }
+html[data-stil="C"] .schild { font-family:"Pacifico",cursive; letter-spacing:0; font-size:1.1rem; color:var(--nacht2); text-shadow:none; }
+html[data-stil="C"] .lichter i { background:var(--neon); box-shadow:0 0 6px var(--neon); }
+html[data-stil="C"] .fenster-reihe { background:transparent; box-shadow:none; padding:4px; }
+html[data-stil="C"] .fenster { border:3px solid #1a1a1a; border-radius:6px; box-shadow:3px 3px 0 #1a1a1a; }
+html[data-stil="C"] .fenster::after { background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 20%,transparent 80%,rgba(0,0,0,.2)); }
+html[data-stil="C"] .dreh, html[data-stil="C"] .knopf.gold, html[data-stil="C"] .sp-knopf { background:var(--neon2); color:var(--nacht); border:0; box-shadow:0 0 18px var(--neon2); }
+html[data-stil="C"] .dreh span { font-family:"Pacifico",cursive; text-transform:none; letter-spacing:0; font-size:1.45rem; }
+html[data-stil="C"] .blatt { background:var(--nacht2); }
+html[data-stil="C"] input[type=text], html[data-stil="C"] textarea, html[data-stil="C"] select { background:rgba(0,0,0,.25); }
+html[data-stil="C"] .toast { background:var(--nacht2); border-color:var(--neon); color:var(--creme); box-shadow:0 0 16px var(--neon); }
+html[data-stil="C"] .entwurf { background:var(--nacht2); }
+html[data-stil="C"] .kachel.rueck { background:repeating-linear-gradient(45deg,var(--nacht2) 0 7px,var(--nacht) 7px 14px); }
+html[data-stil="C"] .kachel.rueck span { border-color:var(--neon); color:#fff; box-shadow:0 0 14px var(--neon); font-family:"Pacifico",cursive; }
+html[data-stil="C"] .option b, html[data-stil="C"] .link { color:var(--neon2); }
+
+/* Sperrbildschirm folgt dem Stil */
+html[data-stil="A"] #sperre { background:var(--grund); color:var(--dunkel); }
+html[data-stil="A"] .sp-titel { font-family:"Pacifico",cursive; color:var(--haupt); letter-spacing:0; }
+html[data-stil="A"] .cs-taste { background:#fff; color:var(--dunkel); border:2px solid var(--dunkel); }
+html[data-stil="A"] .cs-punkt { border-color:var(--dunkel); }
+html[data-stil="A"] .sp-knopf.zweit { background:#fff; color:var(--dunkel); border-color:var(--dunkel); box-shadow:none; }
+html[data-stil="A"] #sperre input[type=text] { background:#fff; color:var(--dunkel); border-color:var(--dunkel); }
+html[data-stil="B"] #sperre { background:var(--grund) radial-gradient(var(--punkt) 22%,transparent 24%) 0 0/12px 12px; color:#111; }
+html[data-stil="B"] .sp-titel { font-family:"Bangers",cursive; color:var(--haupt); -webkit-text-stroke:1px #111; text-shadow:3px 3px 0 #111; letter-spacing:1px; font-size:2.4rem; }
+html[data-stil="B"] .cs-taste { background:#fff; color:#111; border:3px solid #111; box-shadow:3px 3px 0 #111; }
+html[data-stil="B"] .cs-punkt { border-color:#111; }
+html[data-stil="B"] .sp-knopf.zweit { background:#fff; color:#111; }
+html[data-stil="B"] #sperre input[type=text] { background:#fff; color:#111; border:2px solid #111; }
+html[data-stil="C"] #sperre { background:radial-gradient(rgba(255,255,255,.05) 20%,transparent 22%) 0 0/10px 10px, linear-gradient(170deg,var(--nacht2),var(--nacht)); }
+html[data-stil="C"] .sp-titel { font-family:"Pacifico",cursive; letter-spacing:0; text-shadow:0 0 4px var(--neon),0 0 14px var(--neon),0 0 24px var(--neon); }
+html[data-stil="C"] .cs-punkt.voll { background:var(--neon); border-color:var(--neon); }
+html[data-stil="C"] .sp-knopf.zweit { background:transparent; color:var(--creme); box-shadow:none; border:1px solid rgba(255,255,255,.3); }
+
+
+/* ================= Optik 2: Bilder groß, Album, Momente, Deko ================= */
+/* Detailseite: Bild über die ganze Breite */
+.blatt .gross.held { width:auto; margin:-18px -18px 14px; border-radius:20px 20px 0 0; box-shadow:none; position:relative; }
+.blatt .gross.held .kachel { aspect-ratio:1; }
+.blatt .gross.held.top { box-shadow:inset 0 0 0 4px var(--gold); }
+html[data-stil="A"] .blatt .gross.held { margin:-6px -6px 14px; border:8px solid #fff; border-bottom-width:26px; border-radius:6px; box-shadow:0 6px 18px rgba(59,42,36,.25); transform:rotate(-1deg); }
+html[data-stil="B"] .blatt .gross.held { margin:0 0 16px; border:4px solid #111; border-radius:6px; box-shadow:6px 6px 0 #111; }
+html[data-stil="C"] .blatt .gross.held { margin:0 0 16px; border-radius:14px; border:3px solid var(--creme); box-shadow:0 0 0 3px var(--neon), 0 0 22px var(--neon); }
+
+/* Fotoalbum (Erlebt und Matches) */
+.albumtitel { margin:18px 0 10px; font-size:.78rem; letter-spacing:1.6px; text-transform:uppercase; color:var(--gold); font-weight:600; }
+html[data-stil="B"] .albumtitel { font-family:"Bangers",cursive; font-size:1.3rem; letter-spacing:1px; color:var(--haupt); text-transform:none; }
+html[data-stil="A"] .albumtitel, html[data-stil="C"] .albumtitel { font-family:"Pacifico",cursive; font-size:1.15rem; letter-spacing:0; text-transform:none; }
+.album { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:0 0 14px; }
+.album-karte { border:1px solid var(--linie); background:var(--flaeche); border-radius:14px; overflow:hidden; cursor:pointer; text-align:left; display:flex; flex-direction:column; }
+.album-karte .kachel b { font-size:2.4rem; }
+.album-karte .unterschrift { padding:7px 9px 9px; font-size:.76rem; line-height:1.35; }
+.album-karte .unterschrift .txt { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.8rem; }
+.album-karte .unterschrift .meta { color:var(--leise); font-size:.7rem; margin-bottom:3px; }
+.album-karte .unterschrift .zeilchen { display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:5px; align-items:center; }
+.album-karte.gold { border-color:var(--gold); box-shadow:0 0 0 2px var(--gold), 0 0 16px rgba(212,175,55,.45); }
+.album-karte .stempel { position:absolute; top:6px; left:6px; z-index:3; padding:2px 8px; border-radius:10px; font-size:.68rem; font-weight:700; background:var(--gold); color:#1a1405; }
+.album-karte .bildteil { position:relative; }
+html[data-stil="A"] .album-karte { background:#fff; border:0; border-radius:4px; padding:7px 7px 0; box-shadow:0 4px 12px rgba(59,42,36,.22); }
+html[data-stil="A"] .album-karte:nth-child(odd) { transform:rotate(-1.4deg); } html[data-stil="A"] .album-karte:nth-child(even) { transform:rotate(1.1deg); }
+html[data-stil="A"] .album-karte .unterschrift .txt { font-family:"Pacifico",cursive; font-size:.78rem; line-height:1.45; color:var(--dunkel); }
+html[data-stil="A"] .album-karte.gold { box-shadow:0 0 0 3px var(--gold), 0 4px 12px rgba(59,42,36,.22); }
+html[data-stil="B"] .album-karte { background:#fff; border:3px solid #111; border-radius:6px; box-shadow:4px 4px 0 #111; }
+html[data-stil="B"] .album-karte .bildteil { border-bottom:3px solid #111; }
+html[data-stil="B"] .album-karte.gold { box-shadow:4px 4px 0 #111, 0 0 0 3px var(--gold); }
+html[data-stil="C"] .album-karte { background:rgba(247,236,214,.06); border:1px solid rgba(247,236,214,.22); }
+html[data-stil="C"] .album-karte.gold { border-color:#f5dc85; box-shadow:0 0 0 2px #f5dc85, 0 0 18px rgba(245,220,133,.6); }
+
+/* Kategorie-Kacheln passend zum Stil */
+html[data-stil="A"] .kachel { background:radial-gradient(circle,rgba(59,42,36,.16) 1.2px,transparent 1.7px) 0 0/8px 8px, linear-gradient(135deg,color-mix(in srgb,var(--k) 60%,#fff6dc),color-mix(in srgb,var(--k) 85%,#3b2a24)); }
+html[data-stil="B"] .kachel { background:radial-gradient(circle,rgba(0,0,0,.3) 1.4px,transparent 1.9px) 0 0/7px 7px, color-mix(in srgb,var(--k) 90%,#fff); }
+html[data-stil="B"] .kachel small { color:#fff; text-shadow:1px 1px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111; }
+html[data-stil="C"] .kachel { background:radial-gradient(circle,rgba(255,255,255,.16) 1.2px,transparent 1.7px) 0 0/8px 8px, linear-gradient(135deg,color-mix(in srgb,var(--k) 80%,#fff 8%),color-mix(in srgb,var(--k) 35%,var(--nacht))); box-shadow:inset 0 0 18px color-mix(in srgb,var(--k) 60%,transparent); }
+
+/* Leiste: Symbole kräftiger in Pop-Art-Stilen */
+html[data-stil="A"] .leiste button svg, html[data-stil="B"] .leiste button svg { stroke-width:2.4; }
+html[data-stil="B"] .leiste button.an svg { fill:var(--grund); }
+html[data-stil="A"] .leiste button.an svg { fill:color-mix(in srgb,var(--haupt) 20%,transparent); }
+
+/* Gemeinsam: Anwesenheit als Schild */
+html[data-stil="A"] .gemzeile .da { background:var(--haupt); color:#fff; padding:2px 10px; border-radius:12px; font-weight:700; }
+html[data-stil="B"] .gemzeile .da { background:#fff; color:#111; border:2.5px solid #111; padding:2px 10px; border-radius:14px; box-shadow:3px 3px 0 #111; font-weight:800; }
+html[data-stil="C"] .gemzeile .da { color:#fff; text-shadow:0 0 4px var(--neon2),0 0 12px var(--neon2); font-weight:700; animation:flacker 3s infinite; }
+@keyframes flacker { 0%,92%,100% { opacity:1; } 94% { opacity:.35; } 96% { opacity:1; } 97% { opacity:.5; } }
+
+/* Jackpot-Moment */
+.moment { position:fixed; z-index:95; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+.moment .schrift { animation:momentRein .5s cubic-bezier(.2,1.6,.4,1) both, momentRaus .5s ease 1.3s forwards; text-align:center; }
+@keyframes momentRein { from { transform:scale(.2) rotate(-12deg); opacity:0; } }
+@keyframes momentRaus { to { transform:scale(1.15); opacity:0; } }
+.moment.K .schrift { font-family:Georgia,serif; font-size:2.4rem; letter-spacing:.12em; color:#f5dc85; text-shadow:0 0 14px #d4af37, 0 0 30px #d4af37; }
+.moment.A .schrift { font-family:"Pacifico",cursive; font-size:2.8rem; color:#fff; text-shadow:3px 3px 0 var(--haupt), 6px 6px 0 #3b2a24; }
+.moment.B .schrift { width:240px; height:170px; display:grid; place-items:center; font-family:"Bangers",cursive; font-size:3.4rem; letter-spacing:2px; color:var(--haupt); -webkit-text-stroke:2px #111; text-shadow:4px 4px 0 #111;
+  background:#ffe14d; clip-path:polygon(50% 0%,61% 22%,85% 8%,78% 34%,100% 40%,80% 56%,96% 80%,70% 74%,62% 100%,48% 80%,30% 98%,28% 72%,2% 82%,18% 58%,0% 38%,24% 32%,14% 6%,40% 20%); }
+.moment.C .schrift { font-family:"Pacifico",cursive; font-size:3rem; color:#fff; text-shadow:0 0 6px var(--neon),0 0 16px var(--neon),0 0 32px var(--neon); animation:momentRein .4s ease both, neonFlacker .9s steps(1) .4s, momentRaus .5s ease 1.4s forwards; }
+@keyframes neonFlacker { 0% { opacity:1; } 15% { opacity:.2; } 25% { opacity:1; } 40% { opacity:.4; } 50%,100% { opacity:1; } }
+.automat.feier .lichter i { animation-duration:.22s; opacity:1; }
+.konfetti { position:fixed; top:-30px; z-index:96; pointer-events:none; font-size:20px; animation:fallen linear forwards; }
+@keyframes fallen { to { transform:translateY(110vh) rotate(var(--dreh,360deg)); } }
+
+/* Jahreszeit-Deko im Hintergrund */
+#deko { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+#deko i { position:absolute; top:-30px; font-style:normal; opacity:.32; animation:schweben linear infinite; }
+@keyframes schweben { to { transform:translate(var(--dx,30px),110vh) rotate(var(--dreh,200deg)); } }
+html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
+@media (prefers-reduced-motion: reduce) { #deko, .konfetti { display:none; } .moment .schrift { animation:none; } }
+
+/* Auswahl in den Einstellungen */
+.stilwahl { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.stilwahl button { border:2px solid var(--linie); border-radius:14px; padding:0 0 8px; overflow:hidden; cursor:pointer; background:var(--flaeche); color:var(--text); font-size:.82rem; font-weight:600; }
+.stilwahl button.an { border-color:var(--gold); box-shadow:0 0 0 2px var(--gold); }
+.stilwahl .muster { height:58px; margin-bottom:6px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+.stilwahl .mK { background:linear-gradient(180deg,#2b1a30,#120c16); color:#f5dc85; font-family:Georgia,serif; letter-spacing:.1em; }
+.stilwahl .mA { background:#f6eedb; color:#d6283a; font-family:"Pacifico",cursive; border-bottom:6px solid; border-image:repeating-linear-gradient(90deg,#111 0 8px,#fff 8px 16px) 6; }
+.stilwahl .mB { background:#ffe14d radial-gradient(#f2b705 22%,transparent 24%) 0 0/10px 10px; color:#e4202a; font-family:"Bangers",cursive; font-size:1.6rem; -webkit-text-stroke:1px #111; text-shadow:2px 2px 0 #111; }
+.stilwahl .mC { background:#1c1230; color:#fff; font-family:"Pacifico",cursive; text-shadow:0 0 4px #ff5fa2,0 0 12px #ff5fa2; }
+</style>
+</head>
+<body>
+<div id="hg"></div><div id="deko"></div>
+<script>
+// Aussehen: gewählter Stil (pro Gerät) und aktuelle Jahreszeit; läuft vor allem anderen, damit nichts aufblitzt
+(function () {
+  try {
+    const cfg = window.APP_CONFIG || {}, pre = "jfu-" + (cfg.umgebung === "live" ? "live" : "test") + "-";
+    const d = new Date(), m = d.getMonth(), std = d.getHours();
+    let st = localStorage.getItem(pre + "stil") || "K";
+    if (localStorage.getItem(pre + "nacht") === "1" && (std >= 21 || std < 7)) st = "C";
+    document.documentElement.dataset.stil = st;
+    document.documentElement.dataset.saison = m >= 2 && m <= 4 ? "fr" : m >= 5 && m <= 7 ? "so" : m >= 8 && m <= 10 ? "he" : "wi";
+  } catch (e) {}
+})();
+</script>
+<header class="kopf"><div class="kopf-in">
+  <button type="button" class="rund" aria-label="So funktioniert's" onclick="location.hash='#hilfe'">?</button>
+  <div class="titel">Jackpot für uns</div>
+  <div class="credits" id="creditsAnz" title="Gemeinsame Credits">🪙 <span id="creditsZahl">0</span></div>
+  <button type="button" class="rund" id="stimmungBtn" aria-label="In Stimmung" onclick="stimmungBlatt()">🔥</button>
+  <button type="button" class="rund" id="pauseBtn" aria-label="Heute nicht" onclick="pauseBlatt()">🌙</button>
+</div></header>
+<div class="testband" id="testband" onclick="zuTestWerkzeug()"></div>
+<button type="button" id="updband" onclick="updateJetzt()">Neue Version verfügbar · tippen zum Aktualisieren</button>
+
+<main id="inhalt"></main>
+
+<div class="entwurf" id="entwurfLeiste"><div class="entwurf-in">
+  <button type="button" class="knopf" onclick="entwurfVerwerfen()">Verwerfen</button>
+  <button type="button" class="knopf gold" id="entwurfKnopf" onclick="alleSpeichern()">Änderungen für alle speichern</button>
+</div></div>
+
+<nav class="leiste"><div class="leiste-in">
+  <button type="button" data-s="aufgaben" onclick="location.hash='#aufgaben'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Aufgaben</button>
+  <button type="button" data-s="matches" onclick="location.hash='#matches'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Matches</button>
+  <button type="button" class="mitte" data-s="slots" onclick="location.hash='#slots'"><span class="knubbel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="6" width="5" height="12" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/></svg></span>Slots</button>
+  <button type="button" data-s="erlebt" onclick="location.hash='#erlebt'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16l-5.1 2.7L8 13 3.7 9l5.8-.7z"/></svg>Erlebt</button>
+  <button type="button" data-s="einstellungen" onclick="location.hash='#einstellungen'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Einstellungen</button>
+</div></nav>
+
+<div class="blatt-ov" id="blattOv" onclick="if(event.target===this){blattZu();if(S&&!DREHT)zeichne();}"><div class="blatt" id="blatt"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="sperre" role="dialog" aria-label="Entsperren"><div class="sp-box" id="spBox"></div></div>
+
+<script>
+"use strict";
+// ================= Grundwerte =================
+const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
+const TEST = CFG.umgebung !== "live";
+const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
+const APP_STAND = "Grundgerüst 16 · Fenster beginnen oben";
+const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
+const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
+const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
+const KAT_FARBEN = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c", "#d2507f", "#4a8fe0", "#2fb3a6", "#b86bd6", "#e07a3a", "#9aa63c", "#7d8597", "#c9a227"];
+const KAT_SYMBOLE = ["💋", "🎲", "🕯️", "🔥", "🌹", "🍓", "🍷", "🛁", "🎭", "🖤", "✨", "🌙", "💎", "🪶", "🎀", "🌶️", "👀", "🌊", "🍑", "⛓️", "🎁", "💌", "🔒", "🌿"];
+const JZ = [["🌸", "Frühling"], ["☀️", "Sommer"], ["🍂", "Herbst"], ["❄️", "Winter"]];
+const BEW = { "1": ["👍", "Gefiel mir"], "0": ["😐", "War OK"], "-1": ["👎", "Nicht nochmal"] };
+const TAG = 864e5, TOP_PAUSE = 42 * TAG, SPERR_MS = 3 * 60 * 1000;
+const STIMMUNG = ["Ich denk gerade an dich … 🔥", "Mir ist nach dir. 💋", "Heute Abend, wir zwei? Nur wenn du magst.", "Ich hätte Lust auf uns. ✨", "Kleiner Gedanke an dich, mit Hintergedanken. 😏", "Ich will dich. Kein Druck, nur ein Gefühl."];
+const LEER_TEXT = "Heute sind keine Frei-Drehungen mehr möglich, und die Credits sind aufgebraucht. Schaut doch mal, ob nicht eine der Optionen heute etwas für euch ist. Wenn nicht, kommt einfach morgen wieder, oder an einem anderen Tag …";
+
+let S = null, SCHLUESSEL = null, ICH = "A", GERAET = null;
+const WURL = String(CFG.worker || "").replace(/\/+$/, "");
+function online() { return !!(WURL && GERAET && GERAET.paar); }
+
+// ================= Hilfen =================
+function lsGet(k, std) { try { const v = localStorage.getItem(k); return v === null ? std : JSON.parse(v); } catch (e) { return std; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+const $ = id => document.getElementById(id);
+let toastT = null;
+function toast(t, fehler) { const e = $("toast"); e.textContent = t; e.className = "toast an" + (fehler ? " fehler" : ""); clearTimeout(toastT); toastT = setTimeout(() => { e.className = "toast"; }, fehler ? 5500 : 3200); }
+function haptik(ms) { try { if (navigator.vibrate && !matchMedia("(prefers-reduced-motion: reduce)").matches) navigator.vibrate(ms || 12); } catch (e) {} }
+function zufall(n) { return Math.floor(Math.random() * n); }
+function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = zufall(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// Zeit: im TEST mit verschiebbarer Uhr
+function zeitVersatz() { return TEST ? (Number(localStorage.getItem(P + "zeit")) || 0) : 0; }
+function jetzt() { return new Date(Date.now() + zeitVersatz()); }
+function NOW() { return jetzt().getTime(); }
+function tagKey(d) { const x = new Date((d || jetzt()).getTime() - 6 * 3600e3); return x.getFullYear() + "-" + (x.getMonth() + 1) + "-" + x.getDate(); }   // ein "Tag" beginnt um 6 Uhr
+function naechste6() { const d = jetzt(), n = new Date(d); n.setHours(6, 0, 0, 0); if (n <= d) n.setDate(n.getDate() + 1); return n.getTime(); }
+function jahreszeit() { const m = jetzt().getMonth(); return m >= 2 && m <= 4 ? 0 : m >= 5 && m <= 7 ? 1 : m >= 8 && m <= 10 ? 2 : 3; }
+function datum(ms) { return new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }); }
+function datumZeit(ms) { return new Date(ms).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+
+// ================= Kategorien (feste Kennung, beliebig viele) =================
+function stdKategorien() { return STD_KAT.map((n, i) => ({ id: "k" + i, name: n, zeichen: KAT_ZEICHEN[i], farbe: KAT_FARBE[i] })); }
+function katNorm(liste) { return (liste || []).map((k, i) => typeof k === "string" ? { id: "k" + i, name: k, zeichen: KAT_ZEICHEN[i] || "✦", farbe: KAT_FARBE[i] || KAT_FARBEN[i % KAT_FARBEN.length] } : k).filter(k => k && k.id); }
+function katId(v) { return typeof v === "number" ? "k" + v : String(v); }   // alte Aufgaben merkten sich die Position
+function kat(id) { return (S && S.kategorien.find(k => k.id === id)) || { id: id, name: "Ohne Kategorie", zeichen: "✦", farbe: "#7d8597" }; }
+function katsVon(a) { const k = Array.isArray(a.kats) && a.kats.length ? a.kats : (a.kat !== undefined && a.kat !== null ? [katId(a.kat)] : []); return k.map(String); }
+function katsNorm(a) { a.kats = [...new Set(katsVon(a))]; delete a.kat; return a; }   // alte Form (eine Kategorie) → Liste
+function hk(a) { return kat(katsVon(a)[0]); }                                          // Hauptkategorie: Farbe und Symbol der Kachel
+function katNamen(a) { return katsVon(a).map(id => kat(id).name).join(" · "); }
+function hatKat(a, id) { return katsVon(a).indexOf(id) >= 0; }
+function neueKatId() { return "k" + Date.now().toString(36) + zufall(100); }
+
+// ================= Verschlüsselung (PIN -> Paarschlüssel -> Daten) =================
+const b64e = buf => { const b = new Uint8Array(buf); let s = ""; for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function pinKey(pin, salt) {
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 300000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function aesEnc(key, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(JSON.stringify(obj))); return { iv: b64e(iv), ct: b64e(ct) }; }
+async function aesDec(key, p) { const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(p.iv) }, key, b64d(p.ct)); return JSON.parse(new TextDecoder().decode(pt)); }
+const b64uE = b => b64e(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64uD = s => b64d(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+function zufallsToken() { return b64uE(crypto.getRandomValues(new Uint8Array(32))); }
+async function sha256hex(t) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+// Gerätedaten (mit der PIN verschlüsselt): k = Paarschlüssel, ich = A|B, paar = Kennung beim Worker, tok = Geräte-Token je Rolle
+async function schluesselEinpacken(pin, obj) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const w = await aesEnc(await pinKey(pin, salt), obj);
+  lsSet(P + "geraet", { salt: b64e(salt), iv: w.iv, ct: w.ct, f: 0, warte: 0 });
+}
+
+// ================= Datenstand =================
+function leererStand() {
+  return { v: 1, kategorien: stdKategorien(), aufgaben: [], erlebnisse: [], bew: {}, bewHat: {}, credits: 3, gratis: {}, pause: null, namen: { A: "", B: "" }, stimmung: null, naechsteNr: 1, wunsch: { A: {}, B: {} }, wunschSrv: {}, gem: { g: null, gwahl: null }, notizen: [], fotos: {}, lokal: { ergebnis: {}, gNr: {}, gesehen: {}, tippTop: {}, ops: [], seq: 0 } };
+}
+function migrieren() {
+  const d = leererStand();
+  Object.keys(d).forEach(k => { if (S[k] === undefined) S[k] = d[k]; });
+  ["ergebnis", "gesehen", "tippTop", "gNr"].forEach(k => { if (!S.lokal[k]) S.lokal[k] = {}; });
+  if (!Array.isArray(S.lokal.ops)) S.lokal.ops = [];
+  S.erlebnisse.forEach(e => { if (!e.best) e.best = { A: true, B: true }; });   // ältere Einträge gelten als bestätigt
+  S.kategorien = katNorm(S.kategorien); if (!S.kategorien.length) S.kategorien = stdKategorien();
+  S.aufgaben.forEach(katsNorm);
+}
+let spT = null;
+function speichern() { clearTimeout(spT); spT = setTimeout(spJetzt, 250); }
+async function spJetzt() { clearTimeout(spT); if (!S || !SCHLUESSEL) return; try { lsSet(P + "daten", await aesEnc(SCHLUESSEL, S)); } catch (e) { toast("Speichern hat gerade nicht geklappt.", true); } }
+
+function ichP() { if (TEST) { const s = localStorage.getItem(P + "sim"); if ((s === "A" || s === "B") && simMoeglich(s)) return s; } return ICH; }
+function simMoeglich(s) { return !online() || !!(GERAET.tok && GERAET.tok[s]); }
+function partnerP() { return ichP() === "A" ? "B" : "A"; }
+function name(p) { return (S && S.namen[p]) || (p === "A" ? "Person A" : "Person B"); }
+function aufgabe(id) { return S.aufgaben.find(a => a.id === id) || null; }
+// Ein Erlebnis zählt erst, wenn beide es bestätigt haben
+function bestaetigt(e) { return !!(e && e.best && e.best.A && e.best.B); }
+function erlebnisse(id) { return S.erlebnisse.filter(e => e.aufgabe === id && bestaetigt(e)).sort((x, y) => y.am - x.am); }
+function letztesErl(id) { return erlebnisse(id)[0] || null; }
+function bewVon(eid) { return S.bew[eid] || {}; }
+function hat(eid, p) { return !!((S.bewHat[eid] && S.bewHat[eid][p]) || (S.bew[eid] && S.bew[eid][p] !== undefined)); }
+
+// Paar-Status einer Aufgabe nach dem letzten gemeinsamen Erlebnis
+// top = beide 👍, match = einer 👍 und einer 😐, nogo = beide 👎
+// Maßgeblich ist das letzte Erlebnis, das beide bewertet haben (ein neues, noch unbewertetes ändert nichts)
+function bewertetErl(id) { return erlebnisse(id).find(e => { const b = bewVon(e.id); return b.A !== undefined && b.B !== undefined; }) || null; }
+function paarStatus(a) {
+  if (!letztesErl(a.id)) return null;
+  const e = bewertetErl(a.id); if (!e) return "offen";
+  const b = bewVon(e.id);
+  if (b.A === 1 && b.B === 1) return "top";
+  if ((b.A === 1 && b.B === 0) || (b.A === 0 && b.B === 1)) return "match";
+  if (b.A === -1 && b.B === -1) return "nogo";
+  return "anders";
+}
+// Heimliche Wünsche: jeder markiert still, sichtbar wird nur, was beide markiert haben
+function wunschMein(aid) { const ich = ichP(); return online() ? ((S.wunschSrv[ich] || {}).mein || []).indexOf(aid) >= 0 : !!(S.wunsch[ich] || {})[aid]; }
+function wunschBeide(aid) { return online() ? ((S.wunschSrv[ichP()] || {}).beide || []).indexOf(aid) >= 0 : !!((S.wunsch.A || {})[aid] && (S.wunsch.B || {})[aid]); }
+function wunschListe() { return S.aufgaben.filter(a => wunschBeide(a.id)); }
+async function wunschSetzen(aid, an) {
+  const ich = ichP(); let neu = false;
+  if (online()) {
+    try { const r = await api("wunsch", { aid: aid, an: !!an }); S.wunschSrv[ich] = { mein: r.mein, beide: r.beide }; neu = r.neu; }
+    catch (e) { toast(e.status ? e.message : "Dafür braucht ihr kurz Internet.", true); return; }
+  } else {
+    const vorher = wunschBeide(aid); S.wunsch[ich] = S.wunsch[ich] || {};
+    if (an) S.wunsch[ich][aid] = NOW(); else delete S.wunsch[ich][aid];
+    neu = !vorher && wunschBeide(aid);
+  }
+  if (neu) wunschGesehen(aid);
+  speichern(); haptik(12); detail(aid);
+  toast(neu ? "👀 Ihr seid euch einig!" : an ? "Still gemerkt 🤫" : "Nicht mehr markiert");
+}
+function wunschGesehen(aid) { const g = S.lokal.gesehen["w-" + ichP()] || (S.lokal.gesehen["w-" + ichP()] = []); if (g.indexOf(aid) < 0) g.push(aid); speichern(); }
+function wunschNeu() { const g = S.lokal.gesehen["w-" + ichP()] || []; return wunschListe().filter(a => g.indexOf(a.id) < 0); }
+function wunschWahl() { return wunRoh() && wunschListe().length > 0; }
+function wunschUmschalten(an) { wunSetzen(an); haptik(8); }
+// Filter für Listen: Kategorie oder eine der besonderen Auswahlen
+function filterPasst(a, f) { return !f || (f === "_wunsch" ? wunschBeide(a.id) : f === "_meins" ? wunschMein(a.id) : hatKat(a, f)); }
+function istTop(a) { return !!a && paarStatus(a) === "top"; }
+function topAnzahl() { return S.aufgaben.filter(istTop).length; }
+function nogoGesperrt(a) { if (paarStatus(a) !== "nogo") return false; const e = bewertetErl(a.id); return !(a.reaktiviert && a.reaktiviert > e.am); }
+
+// Rückkehr erlebter Aufgaben: ab 50 % erlebt kommt das älteste Viertel der ruhenden zurück
+function rueckkehr() {
+  const aktiv = S.aufgaben.filter(a => !a.pausiert);
+  const erlebt = aktiv.filter(a => letztesErl(a.id));
+  const set = new Set();
+  if (!aktiv.length || erlebt.length / aktiv.length < 0.5) return set;
+  const ruhend = erlebt.filter(a => !istTop(a) && !nogoGesperrt(a)).sort((x, y) => letztesErl(x.id).am - letztesErl(y.id).am);
+  ruhend.slice(0, Math.ceil(ruhend.length / 4)).forEach(a => set.add(a.id));
+  return set;
+}
+function verfuegbar(a, inTopKat, rk) {
+  if (!a.jz[jahreszeit()] || a.pausiert) return false;
+  const e = letztesErl(a.id);
+  if (!e) return true;
+  if (nogoGesperrt(a)) return false;
+  if (paarStatus(a) === "nogo") return true;                 // wieder aktiviert
+  if (istTop(a)) return inTopKat || NOW() - e.am >= TOP_PAUSE;
+  return (rk || rueckkehr()).has(a.id);
+}
+function poolIds(kats, top, wun) {
+  const rk = rueckkehr();
+  return S.aufgaben.filter(a => (katsVon(a).some(k => kats.indexOf(k) >= 0) && verfuegbar(a, false, rk)) || (top && istTop(a) && verfuegbar(a, true, rk)) || (wun && wunschBeide(a.id) && verfuegbar(a, true, rk))).map(a => a.id);
+}
+// Walzen: 70 % drei verschiedene, 22 % zwei gleiche, 8 % drei gleiche; nur Top-Kategorie = immer drei gleiche
+function ziehen(pool, nurTop) {
+  const m = mischen(pool), n = m.length;
+  let art = 1;
+  if (!nurTop) { const r = Math.random(); art = r < 0.70 ? 3 : r < 0.92 ? 2 : 1; }
+  art = Math.min(art, n);
+  if (art === 3) return [m[0], m[1], m[2]];
+  if (art === 2) { const w = [m[0], m[0], m[0]]; w[zufall(3)] = m[1]; return w; }
+  return [m[0], m[0], m[0]];
+}
+
+// Auswahl je Gerät und Person
+function katWahl() {
+  const ids = S.kategorien.map(x => x.id), w = gem() ? S.gem.gwahl : lsGet(P + "kat-" + ichP(), null);
+  if (!w) return ids;
+  const an = (Array.isArray(w) ? w : (w.an || [])).map(katId), bekannt = Array.isArray(w) ? ids : (w.alle || []);
+  return ids.filter(i => an.indexOf(i) >= 0 || bekannt.indexOf(i) < 0);
+}
+function katWahlSetzen(an) { if (gem()) gwahlSetzen({ an: an, alle: S.kategorien.map(x => x.id) }); else lsSet(P + "kat-" + ichP(), { an: an, alle: S.kategorien.map(x => x.id) }); }
+function topRoh() { return gem() ? !!(S.gem.gwahl && S.gem.gwahl.top) : !!lsGet(P + "top-" + ichP(), false); }
+function wunRoh() { return gem() ? !!(S.gem.gwahl && S.gem.gwahl.wun) : !!lsGet(P + "wunsch-" + ichP(), false); }
+function topSetzen(v) { if (gem()) gwahlSetzen({ top: !!v }); else lsSet(P + "top-" + ichP(), !!v); }
+function wunSetzen(v) { if (gem()) gwahlSetzen({ wun: !!v }); else lsSet(P + "wunsch-" + ichP(), !!v); }
+function topWahl() { return topRoh() && topAnzahl() >= 5; }
+function pauseAktiv() { return !!(S.pause && S.pause.bis > NOW()); }
+// ================= Gemeinsamer Modus =================
+function gem() { return lsGet(P + "modus-" + ichP(), "ueb") === "gem"; }
+function modusSetzen(x) { if (DREHT) return; lsSet(P + "modus-" + ichP(), x); haptik(8); if (x === "gem") { liveStart(); gemHolen(); } else liveStop(); zeichne(); }
+let PARTNER_DA = false, SIM_DA = false;
+function partnerDa() { return online() ? PARTNER_DA : SIM_DA; }
+function gErgebnis() { const g = S.gem.g; return g && g.tag === tagKey() ? g : null; }
+function gMein(g) { return g.mein !== undefined ? g.mein : ((g.tipp || {})[ichP()] || null); }
+function gEinig(g) { if (g.einig !== undefined && g.tipp === undefined) return g.einig; const t = g.tipp || {}; return t.A && t.A === t.B ? t.A : null; }
+function kostenG() { if ((S.gratis || {}).G !== tagKey()) return "gratis"; return S.credits > 0 ? "credit" : "leer"; }
+// Antwort des Workers (Abgleich, Live-Nachricht oder Aktion) übernehmen
+function gemAnwenden(x) {
+  if (!x || !S) return;
+  const vorher = JSON.stringify([S.gem.g, S.gem.gwahl, PARTNER_DA, S.credits, S.gratis]);
+  if (x.g !== undefined) S.gem.g = x.g;
+  if (x.gwahl !== undefined && !GWAHL_T) S.gem.gwahl = x.gwahl;
+  if (x.da !== undefined) PARTNER_DA = !!x.da;
+  if (typeof x.credits === "number") S.credits = x.credits;
+  if (x.gratis) S.gratis = x.gratis;
+  if (JSON.stringify([S.gem.g, S.gem.gwahl, PARTNER_DA, S.credits, S.gratis]) === vorher) return;   // nichts Neues: nicht neu zeichnen
+  speichern(); gemZeigen();
+}
+// Neues gemeinsames Ergebnis: Walzen laufen auch beim anderen
+function gemZeigen() {
+  if (!S) return;
+  kopfZeichnen();
+  if (seite() !== "slots" || !gem() || DREHT) return;
+  const g = gErgebnis(), ich = ichP();
+  if (g && g.nr > (S.lokal.gNr[ich] || 0) && $("automat")) {
+    S.lokal.gNr[ich] = g.nr; speichern();
+    DREHT = true; $("ergebnis").innerHTML = "";
+    const kn = $("drehKnopf"); if (kn) kn.disabled = true;
+    animiere(g.walzen).then(() => { DREHT = false; if (seite() === "slots") { zeichne(); momentNachDreh(g.walzen); } });
+    return;
+  }
+  if (g) S.lokal.gNr[ich] = Math.max(S.lokal.gNr[ich] || 0, g.nr || 0);
+  if (!$("blattOv").classList.contains("an")) zeichne();
+}
+let GWAHL_T = null;
+function gwahlSetzen(patch) {
+  const alt = S.gem.gwahl || { an: S.kategorien.map(k => k.id), alle: S.kategorien.map(k => k.id), top: false, wun: false };
+  S.gem.gwahl = Object.assign({}, alt, patch); speichern();
+  if (!online()) return;
+  clearTimeout(GWAHL_T);
+  GWAHL_T = setTimeout(() => { const w = S.gem.gwahl; GWAHL_T = null; api("gwahl", { w: { an: w.an, alle: w.alle, top: !!w.top, wun: !!w.wun } }).then(gemAnwenden).catch(() => {}); }, 500);
+}
+async function gemHolen() { if (online() && S) { try { gemAnwenden(await api("gstatus", {})); } catch (e) {} } }
+// Live-Verbindung zum Worker (WebSocket); ohne sie fragt die App alle 4 Sekunden nach
+let LIVE = null, LIVE_ROLLE = null, LIVE_PING = null, LIVE_NEU = null;
+function liveStart() {
+  if (!online() || !S || !gem() || document.hidden || !window.WebSocket) return;
+  if (LIVE && LIVE_ROLLE === ichP() && LIVE.readyState <= 1) return;
+  liveStop();
+  const tok = GERAET.tok[ichP()] || GERAET.tok[ICH]; if (!tok) return;
+  try { LIVE = new WebSocket(WURL.replace(/^http/, "ws") + "/p/" + GERAET.paar + "/live", ["jfu", tok]); } catch (e) { LIVE = null; return; }
+  LIVE_ROLLE = ichP();
+  const ws = LIVE;
+  ws.onmessage = ev => { try { const d = JSON.parse(ev.data); if (d.typ === "gem" && ws === LIVE) gemAnwenden(d); } catch (e) {} };
+  ws.onclose = () => { if (ws !== LIVE) return; LIVE = null; clearInterval(LIVE_PING); clearTimeout(LIVE_NEU); LIVE_NEU = setTimeout(liveStart, 5000); };
+  clearInterval(LIVE_PING); LIVE_PING = setInterval(() => { try { if (ws.readyState === 1) ws.send("ping"); } catch (e) {} }, 25000);
+}
+function liveStop() { clearInterval(LIVE_PING); clearTimeout(LIVE_NEU); const ws = LIVE; LIVE = null; LIVE_ROLLE = null; if (ws) { try { ws.close(); } catch (e) {} } }
+setInterval(() => { if (S && gem() && online() && !document.hidden && (!LIVE || LIVE.readyState !== 1) && !DREHT) gemHolen(); }, 4000);
+async function einladen() {
+  try { await api("geinladen", {}); toast("Einladung ist unterwegs 💌"); } catch (e) { toast(e.status ? e.message : "Dafür braucht ihr kurz Internet.", true); }
+}
+async function drehenG() {
+  const ich = ichP(), kats = katWahl(), top = topWahl(), wun = wunschWahl(), nurTop = top && !kats.length && !wun;
+  const pool = poolIds(kats, top, wun);
+  if (!kats.length && !top && !wun) { katBlatt(); toast("Wählt oben mindestens eine Kategorie."); return; }
+  if (!pool.length) { toast(S.aufgaben.length ? "Für diese Auswahl ist gerade nichts dabei. Wählt eine weitere Kategorie dazu." : "Es gibt noch keine Aufgaben. Legt welche unter „Aufgaben“ an."); return; }
+  const w = ziehen(pool, nurTop);
+  DREHT = true; const kn0 = $("drehKnopf"); if (kn0) kn0.disabled = true;
+  if (online()) {
+    let r;
+    try { r = await api("gdrehen", { tag: tagKey(), walzen: w }); }
+    catch (e) { DREHT = false; if (kn0) kn0.disabled = false; toast(e.status ? e.message : "Zum gemeinsamen Drehen braucht ihr kurz Internet.", true); return; }
+    S.credits = r.credits; S.gratis = r.gratis || S.gratis;
+    if (!r.ok) { DREHT = false; kopfZeichnen(); if (kn0) kn0.disabled = false; leerHinweis(); return; }
+    S.gem.g = r.g; PARTNER_DA = !!r.da;
+  } else {
+    const k = kostenG();
+    if (k === "leer") { DREHT = false; if (kn0) kn0.disabled = false; leerHinweis(); return; }
+    if (k === "gratis") S.gratis.G = tagKey(); else S.credits--;
+    S.gem.g = { tag: tagKey(), walzen: w, von: ich, ts: NOW(), nr: ((S.gem.g && S.gem.g.nr) || 0) + 1, tipp: {}, einig: null };
+  }
+  S.lokal.gNr[ich] = S.gem.g.nr; speichern();
+  $("ergebnis").innerHTML = "";
+  const au = $("automat"); if (au) { au.classList.add("dreht"); au.classList.toggle("gold", nurTop); }
+  kopfZeichnen();
+  await animiere(S.gem.g.walzen);
+  DREHT = false;
+  if (seite() === "slots") { zeichne(); momentNachDreh(S.gem.g.walzen); }
+}
+// Still antippen: sichtbar wird es erst, wenn ihr euch einig seid
+async function gTippen(aid) {
+  const g = gErgebnis(); if (!g) return;
+  const neu = gMein(g) === aid ? null : aid, vorher = gEinig(g);
+  if (online()) {
+    try { gemAnwenden(await api("gtipp", { nr: g.nr, aid: neu })); }
+    catch (e) { if (e.status === 409) { toast("Inzwischen wurde neu gedreht."); gemHolen(); } else toast(e.status ? e.message : "Dafür braucht ihr kurz Internet.", true); return; }
+  } else { g.tipp = g.tipp || {}; g.tipp[ichP()] = neu; g.einig = gEinig(g); speichern(); zeichne(); }
+  const jetzt = gEinig(gErgebnis() || {});
+  haptik(jetzt && jetzt !== vorher ? 40 : 10);
+  if (jetzt && jetzt !== vorher) konfetti();
+  if (!jetzt) toast(neu ? "Still gemerkt 🤫" : "Nicht mehr angetippt");
+}
+function kosten() { if (S.gratis[ichP()] !== tagKey()) return "gratis"; return S.credits > 0 ? "credit" : "leer"; }
+function ergebnisHeute() { const e = S.lokal.ergebnis[ichP()]; return e && e.tag === tagKey() ? e : null; }
+
+// ================= Darstellung =================
+// Bilder dürfen WebP, JPEG oder PNG sein, Endung auch groß geschrieben (iPhone und Gemini speichern oft „.JPG“).
+// Die App probiert die Endungen der Reihe nach und merkt sich, welche gepasst hat.
+const BILD_ENDUNGEN = ["webp", "jpg", "jpeg", "JPG", "JPEG", "png", "PNG"];
+const BILD_EXT = lsGet(P + "bildext", {}) || {};
+// Verkleinerte Kopien (600 px, JPEG) bleiben dauerhaft auf dem Gerät, auch über neue App-Versionen hinweg
+const BILD_CACHE = P + "bilder", KLEIN = {};
+async function bilderVorbereiten() {
+  if (!window.caches) return;
+  try {
+    const c = await caches.open(BILD_CACHE);
+    for (const k of await c.keys()) {
+      const b = decodeURIComponent((k.url.split("/klein/")[1] || "")); if (!b || KLEIN[b]) continue;
+      const r = await c.match(k); if (r) KLEIN[b] = URL.createObjectURL(await r.blob());
+    }
+  } catch (e) {}
+}
+bilderVorbereiten().then(() => { try { if (S && !DREHT) zeichne(); } catch (e) {} });
+function bildVerkleinern(img, b) {
+  return new Promise(ok => {
+    try {
+      if (!img.naturalWidth || KLEIN[b]) return ok();
+      const f = Math.min(1, 600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(async blob => {
+        if (!blob) return ok();
+        KLEIN[b] = URL.createObjectURL(blob);
+        try { const ca = await caches.open(BILD_CACHE); await ca.put("klein/" + encodeURIComponent(b), new Response(blob, { headers: { "Content-Type": "image/jpeg" } })); } catch (e) {}
+        ok();
+      }, "image/jpeg", 0.82);
+    } catch (e) { ok(); }
+  });
+}
+// Ein Bild über alle Endungen suchen (für das Vorab-Laden)
+function bildSuchen(b) {
+  return new Promise(ok => {
+    let i = BILD_EXT[b] ? Math.max(0, BILD_ENDUNGEN.indexOf(BILD_EXT[b])) : 0;
+    const img = new Image();
+    img.onload = () => { delete BILD_FEHLT[b]; BILD_EXT[b] = BILD_ENDUNGEN[i]; lsSet(P + "bildext", BILD_EXT); bildVerkleinern(img, b).then(() => ok(true)); };
+    img.onerror = () => { i++; if (i >= BILD_ENDUNGEN.length) { BILD_FEHLT[b] = Date.now(); return ok(false); } img.src = "bilder/" + encodeURIComponent(b) + "." + BILD_ENDUNGEN[i]; };
+    img.src = "bilder/" + encodeURIComponent(b) + "." + BILD_ENDUNGEN[i];
+  });
+}
+let BILDER_LADEN = false;
+async function bilderAlleLaden() {
+  if (BILDER_LADEN) return; BILDER_LADEN = true;
+  const offen = [...new Set(S.aufgaben.map(a => a.bild || String(a.nr).padStart(3, "0")))].filter(b => !KLEIN[b]);
+  let n = 0, da = 0; toast("Lade " + offen.length + " Bilder …");
+  for (const b of offen) { if (await bildSuchen(b)) da++; n++; if (n % 20 === 0) toast(n + " von " + offen.length + " geprüft …"); }
+  BILDER_LADEN = false; toast(da + " Bilder sind jetzt auf dem Handy gespeichert ✓"); zeichne();
+}
+async function bilderNeu() {
+  if (!confirm("Alle gespeicherten Bilder löschen und neu vom Server laden?")) return;
+  try { await caches.delete(BILD_CACHE); } catch (e) {}
+  Object.keys(KLEIN).forEach(k => { URL.revokeObjectURL(KLEIN[k]); delete KLEIN[k]; });
+  Object.keys(BILD_EXT).forEach(k => delete BILD_EXT[k]); lsSet(P + "bildext", BILD_EXT);
+  Object.keys(BILD_FEHLT).forEach(k => delete BILD_FEHLT[k]); 
+  toast("Bilder werden neu geladen."); zeichne();
+}
+// Noch nicht hochgeladene Bilder nur einmal je App-Start suchen (nicht bei jedem Anzeigen). Beim nächsten Öffnen wird neu geschaut.
+const BILD_FEHLT = {}; try { localStorage.removeItem(P + "bildfehlt"); } catch (e) {}
+// ---- Aussehen ----
+function stil() { return document.documentElement.dataset.stil || "K"; }
+function stilGewaehlt() { try { return localStorage.getItem(P + "stil") || "K"; } catch (e) { return "K"; } }
+function nachtAn() { try { return localStorage.getItem(P + "nacht") === "1"; } catch (e) { return false; } }
+function istNacht() { const h = new Date().getHours(); return h >= 21 || h < 7; }
+const STIL_FARBE = { K: "#07060b", A: "#f6eedb", B: "#ffe14d", C: "#1c1230" };
+// Wirksamer Stil: der gewählte, nachts (21–7 Uhr) auf Wunsch das Neon-Motel
+function stilAnwenden() {
+  const x = nachtAn() && istNacht() ? "C" : stilGewaehlt(), alt = stil();
+  document.documentElement.dataset.stil = x;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = STIL_FARBE[x] || "#07060b";
+  return x !== alt;
+}
+function stilSetzen(x) { try { localStorage.setItem(P + "stil", x); } catch (e) {} stilAnwenden(); haptik(10); zeichne(); }
+function nachtSetzen(an) { try { localStorage.setItem(P + "nacht", an ? "1" : "0"); } catch (e) {} stilAnwenden(); zeichne(); }
+function saisonTest(x) { document.documentElement.dataset.saison = x; dekoBauen(); zeichne(); }
+function dekoAn() { try { return localStorage.getItem(P + "deko") !== "0"; } catch (e) { return true; } }
+function dekoSetzen(an) { try { localStorage.setItem(P + "deko", an ? "1" : "0"); } catch (e) {} dekoBauen(); zeichne(); }
+const SAISON_ZEICHEN = { fr: ["🌸", "🌼", "🌸"], so: ["🍒", "✨", "🍒"], he: ["🍂", "🍁", "🍂"], wi: ["❄️", "❄", "✨"] };
+// Ein paar langsam schwebende Zeichen der Jahreszeit im Hintergrund
+function dekoBauen() {
+  const d = $("deko"); if (!d) return;
+  d.innerHTML = "";
+  if (!dekoAn() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const z = SAISON_ZEICHEN[document.documentElement.dataset.saison] || SAISON_ZEICHEN.wi;
+  let h = "";
+  for (let i = 0; i < 14; i++) {
+    const dauer = 16 + Math.random() * 18, gr = 12 + Math.random() * 12;
+    h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + gr.toFixed(0) + 'px;animation-duration:' + dauer.toFixed(1) + 's;animation-delay:-' + (Math.random() * dauer).toFixed(1) + 's;--dx:' + (Math.random() * 80 - 40).toFixed(0) + 'px;--dreh:' + (Math.random() * 400 - 200).toFixed(0) + 'deg">' + z[i % z.length] + '</i>';
+  }
+  d.innerHTML = h;
+}
+stilAnwenden(); dekoBauen();
+setInterval(() => { if (stilAnwenden() && S) zeichne(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && stilAnwenden() && S) zeichne(); });
+
+// ---- Jackpot-Moment nach dem Drehen ----
+const MOMENT_WORTE = { K: ["JACKPOT"], A: ["Jackpot!", "Oh là là!", "Ooh!"], B: ["POW!", "BÄM!", "WOW!", "ZACK!"], C: ["Jackpot", "Oh yes", "Hot!"] };
+function moment(gross) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const au = $("automat"); if (!au) return;
+  const r = au.getBoundingClientRect(), st = stil(), worte = MOMENT_WORTE[st] || MOMENT_WORTE.K;
+  const d = document.createElement("div"); d.className = "moment " + st;
+  d.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
+  d.innerHTML = '<div class="schrift">' + esc(gross && st !== "B" ? worte[0] : worte[zufall(worte.length)]) + '</div>';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 2000);
+  au.classList.add("feier"); setTimeout(() => au.classList.remove("feier"), 1600);
+  if (gross) konfetti();
+}
+function konfetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const z = SAISON_ZEICHEN[document.documentElement.dataset.saison] || SAISON_ZEICHEN.wi;
+  for (let i = 0; i < 26; i++) {
+    const k = document.createElement("span"); k.className = "konfetti"; k.textContent = z[i % z.length];
+    const dauer = 1.6 + Math.random() * 1.4;
+    k.style.cssText = "left:" + (Math.random() * 100).toFixed(1) + "vw;font-size:" + (16 + Math.random() * 14).toFixed(0) + "px;animation-duration:" + dauer.toFixed(2) + "s;animation-delay:" + (Math.random() * .5).toFixed(2) + "s;--dreh:" + (Math.random() * 720 - 360).toFixed(0) + "deg";
+    document.body.appendChild(k); setTimeout(() => k.remove(), (dauer + .6) * 1000);
+  }
+}
+// Großer Moment: ein Top-Match dabei oder dreimal dasselbe
+function momentNachDreh(w) { const ids = [...new Set(w)]; moment(ids.length === 1 || w.some(id => aufgabe(id) && istTop(aufgabe(id)))); }
+function bildImg(bild) {
+  if (KLEIN[bild]) return '<img src="' + KLEIN[bild] + '" alt="">';
+  if (BILD_FEHLT[bild]) return "";
+  const e = BILD_EXT[bild], i = e ? Math.max(0, BILD_ENDUNGEN.indexOf(e)) : 0;
+  return '<img src="bilder/' + encodeURIComponent(bild) + '.' + BILD_ENDUNGEN[i] + '" data-b="' + esc(bild) + '" data-v="' + i + '" alt="" onerror="bildAusweich(this)" onload="bildGut(this)">';
+}
+function bildAusweich(img) {
+  const i = Number(img.dataset.v || 0) + 1;
+  if (i >= BILD_ENDUNGEN.length) { const b = img.dataset.b; if (BILD_EXT[b]) { delete BILD_EXT[b]; lsSet(P + "bildext", BILD_EXT); } if (b) { BILD_FEHLT[b] = Date.now(); } img.remove(); return; }
+  img.dataset.v = i; img.src = img.src.replace(/\.[a-z]+$/i, "." + BILD_ENDUNGEN[i]);
+}
+function bildGut(img) { const b = img.dataset.b, e = BILD_ENDUNGEN[Number(img.dataset.v || 0)]; if (!b) return; if (BILD_EXT[b] !== e) { BILD_EXT[b] = e; lsSet(P + "bildext", BILD_EXT); } bildVerkleinern(img, b); }
+function kachelHtml(id) {
+  const a = id ? aufgabe(id) : null;
+  if (!a) return '<div class="kachel rueck"><span>?</span></div>';
+  const bild = a.bild || String(a.nr).padStart(3, "0");
+  return '<div class="kachel" style="--k:' + hk(a).farbe + '"><b>' + hk(a).zeichen + '</b><small>#' + esc(bild) + '</small>' +
+    bildImg(bild) + (istTop(a) ? '<em class="stern">🌟</em>' : "") + '</div>';
+}
+function jzHtml(a) { return '<span class="jz">' + JZ.map((j, i) => '<i class="' + (a.jz[i] ? "an" : "") + '" title="' + j[1] + '">' + j[0] + '</i>').join("") + '</span>'; }
+
+const SEITEN = { slots: slotsSeite, aufgaben: aufgabenSeite, matches: matchesSeite, erlebt: erlebtSeite, einstellungen: einstellungenSeite, hilfe: hilfeSeite };
+function seite() { const h = location.hash.slice(1); return SEITEN[h] ? h : "slots"; }
+let DREHT = false;
+function zeichne() {
+  if (!S) return;
+  const s = seite();
+  document.querySelectorAll(".leiste button").forEach(b => b.classList.toggle("an", b.dataset.s === s));
+  kopfZeichnen(); testbandZeichnen(); entwurfLeiste();
+  const m = $("inhalt"); m.innerHTML = "";
+  SEITEN[s](m);
+}
+function kopfZeichnen() {
+  $("creditsZahl").textContent = S.credits;
+  $("pauseBtn").classList.toggle("an", pauseAktiv());
+}
+function testbandZeichnen() {
+  if (!TEST) return;
+  const v = zeitVersatz(), t = v ? " · Zeit: " + datumZeit(NOW()) : "";
+  $("testband").textContent = "TEST · Ansicht: " + name(ichP()) + " (" + ichP() + ")" + t + " · Werkzeuge ›";
+}
+function zuTestWerkzeug() { location.hash = "#einstellungen"; setTimeout(() => { const t = $("testWerkzeug"); if (t) t.scrollIntoView({ block: "start", behavior: "smooth" }); }, 80); }
+window.addEventListener("hashchange", () => { blattZu(); zeichne(); window.scrollTo(0, 0); });
+
+// ---------- Slots ----------
+function slotsSeite(m) {
+  const ich = ichP(), G = gem(), kats = katWahl(), top = topWahl(), wun = wunschWahl(), topFrei = topAnzahl() >= 5, wunFrei = wunschListe().length > 0, erg = G ? gErgebnis() : ergebnisHeute(), ruht = pauseAktiv();
+  if (G) liveStart();
+  let h = "";
+  const st = S.stimmung;
+  if (st && st.von !== ich && S.lokal.gesehen["st-" + ich] !== st.ts) h += '<div class="banner" onclick="stimmungGesehen()"><span style="font-size:1.6rem">💌</span><div>' + esc(st.text) + '<small>' + esc(name(st.von)) + ' · ' + datumZeit(st.ts) + ' · tippen zum Schließen</small></div></div>';
+  if (wunschNeu().length) h += '<div class="banner" onclick="wunschNeu().forEach(a=>wunschGesehen(a.id));MF=\'_wunsch\';location.hash=\'#matches\'"><span style="font-size:1.6rem">👀</span><div>Ihr seid euch bei etwas einig …<small>Tippen zum Ansehen</small></div></div>';
+  if (S.erlebnisse.some(e => !bestaetigt(e) && !(e.best && e.best[ich]) && aufgabe(e.aufgabe))) h += '<div class="banner" style="border-color:rgba(212,175,55,.6);background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(120,40,90,.15))" onclick="location.hash=\'#erlebt\'"><span style="font-size:1.6rem">💛</span><div>' + esc(name(partnerP())) + ' sagt, ihr habt etwas erlebt.<small>Tippen zum Bestätigen</small></div></div>';
+  {
+    const gew = S.kategorien.filter(k => kats.indexOf(k.id) >= 0), namen = (top ? ["🌟 Top-Matches"] : []).concat(wun ? ["👀 Gemeinsame Wünsche"] : []).concat(gew.map(k => k.zeichen + " " + k.name));
+    const txt = gew.length === S.kategorien.length && !top && !wun ? "Alle Kategorien" : namen.length ? namen.slice(0, 2).join(", ") + (namen.length > 2 ? " +" + (namen.length - 2) : "") : "Noch nichts gewählt";
+    h += '<button type="button" class="katwahl' + (top ? " top" : "") + '" onclick="katBlatt()"><span class="katwahl-punkte">' + (top ? '<i style="background:var(--gold)"></i>' : "") + (wun ? '<i style="background:#e06aa8"></i>' : "") + gew.slice(0, 8).map(k => '<i style="background:' + k.farbe + '"></i>').join("") + '</span><span class="katwahl-txt">' + esc(txt) + '</span><span class="katwahl-n">' + (gew.length + (top ? 1 : 0) + (wun ? 1 : 0)) + '/' + (S.kategorien.length + (topFrei ? 1 : 0) + (wunFrei ? 1 : 0)) + ' ▾</span></button>';
+  }
+  if (topFrei && !S.lokal.tippTop[ich]) h += '<div class="tipp"><span>🌟 <b>Neu:</b> Eure Top-Matches sind jetzt eine eigene Kategorie. Allein gewählt, entscheiden sich die Walzen für genau eines davon.</span><button type="button" onclick="tippTopWeg()">OK</button></div>';
+  h += '<div class="modus"><button type="button" class="' + (G ? "" : "an") + '" onclick="modusSetzen(\'ueb\')">🤫 Überraschung</button><button type="button" class="' + (G ? "an" : "") + '" onclick="modusSetzen(\'gem\')">👀 Gemeinsam</button></div>';
+  if (G) {
+    const da = partnerDa(), pa = partnerP();
+    h += '<div class="gemzeile"><span class="' + (da ? "da" : "") + '">' + (da ? "● " + esc(name(pa)) + " ist da" : "○ " + esc(name(pa)) + " ist gerade nicht da") + '</span>' +
+      (!da && online() ? '<button type="button" class="link" onclick="einladen()">Einladen 💌</button>' : "") + '</div>';
+  }
+  const walzen = erg ? erg.walzen : null;
+  const gold = (top && !kats.length) || (walzen && walzen.some(id => istTop(aufgabe(id))));
+  h += '<div class="automat' + (gold ? " gold" : "") + (ruht ? " ruht" : "") + '" id="automat"><div class="lichter">' + Array.from({ length: 11 }, (_, i) => '<i style="--n:' + i + '"></i>').join("") + '</div><div class="schild">JACKPOT FÜR UNS</div><div class="fenster-reihe">' +
+    [0, 1, 2].map(i => '<div class="fenster" id="f' + i + '"><div class="streifen" id="s' + i + '">' + kachelHtml(walzen ? walzen[i] : null) + '</div></div>').join("") + '</div></div>';
+  if (ruht) {
+    h += '<div class="ruhe"><b>Die Walzen ruhen heute.</b>Ab morgen früh drehen sie wieder.</div>';
+  } else {
+    const k = G ? kostenG() : kosten();
+    h += '<button type="button" class="dreh" id="drehKnopf" onclick="drehen()"><span>' + (erg ? "Nochmal drehen" : G ? "Gemeinsam drehen" : "Drehen") + '</span><small>' +
+      (k === "gratis" ? (G ? "Gemeinsamer Gratis-Dreh" : "Gratis-Dreh") : k === "credit" ? "1 Credit · ihr habt " + S.credits : "Heute schon gedreht") + '</small></button>';
+  }
+  h += '<div id="ergebnis">' + (erg ? optionenHtml(erg.walzen, G ? erg : null) : "") + '</div>';
+  m.innerHTML = h;
+}
+function optionenHtml(w, g) {
+  const ids = [...new Set(w)].filter(id => aufgabe(id));
+  if (!ids.length) return "";
+  const satz = ids.length === 3 ? "Drei Optionen – sucht euch eine aus." : ids.length === 2 ? "Zwei Optionen – ihr habt die Wahl." : "Die Walzen sind sich einig.";
+  const mein = g ? gMein(g) : null, einig = g ? gEinig(g) : null;
+  return '<div class="erg">' + (g ? '<p class="hinweis" style="text-align:center;margin:0 0 4px">' + (g.von === ichP() ? "Du hast gedreht" : esc(name(g.von)) + " hat gedreht") + ' · ' + datumZeit(g.ts) + '</p>' : "") +
+    (einig && aufgabe(einig) ? '<div class="einig" onclick="detail(\'' + einig + '\')">✨ <b>Ihr seid euch einig!</b><small>' + esc(aufgabe(einig).text.slice(0, 80)) + (aufgabe(einig).text.length > 80 ? " …" : "") + '</small></div>' : "") +
+    '<p class="erg-satz">' + satz + '</p><div class="optionen n' + ids.length + '">' + ids.map(id => {
+    const a = aufgabe(id);
+    return '<div class="optwrap"><button type="button" class="option' + (istTop(a) ? " top" : "") + (einig === id ? " einig" : "") + '" onclick="detail(\'' + id + '\')">' + kachelHtml(id) + '<span>' + esc(katNamen(a)) + '</span><b>Ansehen ›</b></button>' +
+      (g ? '<button type="button" class="tipp-knopf' + (mein === id ? " an" : "") + '" onclick="gTippen(\'' + id + '\')">' + (mein === id ? "♥ Gemerkt" : "♡ Das wär was") + '</button>' : "") + '</div>';
+  }).join("") + '</div>' + (g && !einig ? '<p class="hinweis" style="text-align:center">Was der andere antippt, seht ihr erst, wenn ihr euch einig seid.</p>' : "") + '</div>';
+}
+// Auswahl zum Durchscrollen und Anhaken, für beliebig viele Kategorien
+function katBlatt() {
+  const kats = katWahl(), top = topWahl(), wun = wunschWahl(), topFrei = topAnzahl() >= 5, wl = wunschListe(), rk = rueckkehr(), gesp = filterListe();
+  const anz = id => S.aufgaben.filter(a => hatKat(a, id) && verfuegbar(a, false, rk)).length;
+  const zeile = (an, punkt, nm, n, aktion) => '<label class="katzeile"><span class="sw"><input type="checkbox"' + (an ? " checked" : "") + ' onchange="' + aktion + '"><i></i></span>' + punkt + '<span class="katname">' + nm + '</span><small>' + n + '</small></label>';
+  blatt('<h3>Was darf es sein?</h3>' +
+    (gesp.length ? '<div class="gespeichert">' + gesp.map((f, i) => '<span class="gesp"><button type="button" onclick="filterLaden(' + i + ')">' + esc(f.n) + '</button><button type="button" class="weg" onclick="filterWeg(' + i + ')" aria-label="entfernen">✕</button></span>').join("") + '</div>' : "") +
+    '<div class="knopfreihe" style="margin:0 0 10px"><button type="button" class="knopf" onclick="katAlle(true)">Alle</button><button type="button" class="knopf" onclick="katAlle(false)">Keine</button></div><div class="katliste">' +
+    (wl.length ? zeile(wun, '<span class="katpunkt" style="background:#e06aa8">👀</span>', "Gemeinsame Wünsche", wl.filter(a => verfuegbar(a, true, rk)).length, "wunschUmschalten(this.checked)") : "") +
+    (topFrei ? zeile(top, '<span class="katpunkt" style="background:var(--gold)">🌟</span>', "Top-Matches", S.aufgaben.filter(a => istTop(a) && verfuegbar(a, true, rk)).length, "topUmschalten(this.checked)") : "") +
+    S.kategorien.map(k => zeile(kats.indexOf(k.id) >= 0, '<span class="katpunkt" style="background:' + k.farbe + '">' + k.zeichen + '</span>', esc(k.name), anz(k.id), "katUmschalten('" + k.id + "',this.checked)")).join("") +
+    '</div><p class="hinweis">Die Zahl zeigt, wie viele Aufgaben gerade gezogen werden können.' + (topFrei ? " Top-Matches allein gewählt: Die Walzen entscheiden sich für genau eines." : "") + '</p>' +
+    '<div class="filterspeichern"><input type="text" id="filterName" maxlength="30" placeholder="Name für diese Auswahl"><button type="button" class="knopf" onclick="filterSpeichern()">Auswahl speichern</button></div>' +
+    '<button type="button" class="knopf gold breit" onclick="blattZu();zeichne()">Fertig</button>');
+}
+function katUmschalten(id, an) { let k = katWahl().filter(x => x !== id); if (an) k.push(id); katWahlSetzen(k); haptik(8); }
+function topUmschalten(an) { topSetzen(an); haptik(8); }
+function katAlle(an) { katWahlSetzen(an ? S.kategorien.map(k => k.id) : []); if (!an) { topSetzen(false); wunSetzen(false); } katBlatt(); }
+// Gespeicherte Auswahlen (je Person auf diesem Gerät)
+function filterListe() { const l = lsGet(P + "filter-" + ichP(), []); return Array.isArray(l) ? l : []; }
+function filterSpeichern() {
+  const n = ($("filterName").value || "").trim();
+  if (!n) { toast("Gib der Auswahl einen Namen."); $("filterName").focus(); return; }
+  const l = filterListe().filter(f => f.n.toLowerCase() !== n.toLowerCase());
+  l.push({ n: n, kats: katWahl(), top: topWahl(), wun: wunRoh() });
+  lsSet(P + "filter-" + ichP(), l); toast("„" + n + "“ gespeichert ✓"); katBlatt();
+}
+function filterLaden(i) {
+  const f = filterListe()[i]; if (!f) return;
+  const fehlt = f.kats.filter(id => !S.kategorien.some(k => k.id === id)).length;
+  katWahlSetzen(f.kats.filter(id => S.kategorien.some(k => k.id === id))); topSetzen(f.top); wunSetzen(f.wun);
+  haptik(8); katBlatt(); toast("„" + f.n + "“ geladen" + (fehlt ? " (" + fehlt + " Kategorie gibt es nicht mehr)" : ""));
+}
+function filterWeg(i) { const l = filterListe(); const f = l.splice(i, 1)[0]; lsSet(P + "filter-" + ichP(), l); katBlatt(); if (f) toast("„" + f.n + "“ entfernt"); }
+function tippTopWeg() { S.lokal.tippTop[ichP()] = true; speichern(); zeichne(); }
+function stimmungGesehen() { S.lokal.gesehen["st-" + ichP()] = S.stimmung.ts; speichern(); zeichne(); }
+
+async function drehen() {
+  if (DREHT || pauseAktiv()) return;
+  if (gem()) return drehenG();
+  const ich = ichP(), kats = katWahl(), top = topWahl(), wun = wunschWahl(), nurTop = top && !kats.length && !wun;
+  const pool = poolIds(kats, top, wun);
+  if (!kats.length && !top && !wun) { katBlatt(); toast("Wählt oben mindestens eine Kategorie."); return; }
+  if (!pool.length) { toast(S.aufgaben.length ? "Für diese Auswahl ist gerade nichts dabei. Wählt eine weitere Kategorie dazu." : "Es gibt noch keine Aufgaben. Legt welche unter „Aufgaben“ an."); return; }
+  if (online()) {
+    // Credits werden beim Worker in einem Schritt abgebucht (gemeinsamer Topf)
+    DREHT = true; const kn0 = $("drehKnopf"); if (kn0) kn0.disabled = true;
+    let r = null;
+    try { r = await api("drehen", { tag: tagKey() }); }
+    catch (e) {
+      if (kosten() !== "gratis") { DREHT = false; if (kn0) kn0.disabled = false; toast("Zum Drehen mit Credits braucht ihr kurz Internet.", true); return; }
+      S.gratis[ich] = tagKey(); opMerken("drehen", { tag: tagKey() });
+    }
+    DREHT = false;
+    if (r) { S.credits = r.credits; S.gratis = r.gratis || S.gratis; if (!r.ok) { kopfZeichnen(); if (kn0) kn0.disabled = false; leerHinweis(); return; } }
+  } else {
+    const k = kosten();
+    if (k === "leer") { leerHinweis(); return; }
+    if (k === "gratis") S.gratis[ich] = tagKey(); else S.credits--;
+  }
+  const w = ziehen(pool, nurTop);
+  S.lokal.ergebnis[ich] = { walzen: w, tag: tagKey(), ts: NOW() };
+  speichern();
+  DREHT = true;
+  $("ergebnis").innerHTML = "";
+  const kn = $("drehKnopf"); if (kn) kn.disabled = true;
+  const au = $("automat"); if (au) { au.classList.add("dreht"); au.classList.toggle("gold", nurTop); }
+  kopfZeichnen();
+  await animiere(w);
+  DREHT = false;
+  if (seite() === "slots") { zeichne(); momentNachDreh(w); }
+}
+function leerHinweis() { blatt('<h3>Für heute ist Schluss mit Drehen</h3><p style="line-height:1.6">' + esc(LEER_TEXT) + '</p><button type="button" class="knopf gold breit" onclick="blattZu()">Alles klar</button>'); }
+function animiere(w) {
+  return new Promise(res => {
+    const alle = S.aufgaben.map(a => a.id), red = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let fertig = 0;
+    const eins = () => { fertig++; if (fertig === 3) setTimeout(res, 300); };
+    [0, 1, 2].forEach(i => {
+      const f = $("f" + i), s = $("s" + i);
+      if (!f || !s) { eins(); return; }
+      const H = f.clientHeight, n = red ? 2 : 16 + i * 7;
+      let html = s.firstElementChild ? s.firstElementChild.outerHTML : kachelHtml(null);
+      for (let j = 1; j < n - 1; j++) html += kachelHtml(alle[zufall(alle.length)]);
+      html += kachelHtml(w[i]);
+      s.style.transition = "none"; s.style.transform = "translateY(0)"; s.innerHTML = html;
+      void s.offsetHeight;
+      const d = red ? 250 : 1500 + i * 650;
+      s.style.transition = "transform " + d + "ms cubic-bezier(.15,.7,.2,1.02)";
+      s.style.transform = "translateY(" + (-(n - 1) * H) + "px)";
+      setTimeout(() => { haptik(14); f.classList.add("stopp"); setTimeout(() => f.classList.remove("stopp"), 320); eins(); }, d + 40);
+    });
+  });
+}
+
+// ---------- Aufgabe ansehen, erleben, bewerten ----------
+function detail(id) {
+  const a = aufgabe(id); if (!a) return;
+  const st = paarStatus(a), wieder = S.erlebnisse.some(e => e.aufgabe === id && e.wieder && (e.wieder.A || e.wieder.B));
+  const anzahl = erlebnisse(id).length, offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e));
+  blatt('<div class="gross held' + (st === "top" ? " top" : "") + '">' + kachelHtml(id) + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center">' +
+    katsVon(a).map(id => '<span class="pille" style="background:' + kat(id).farbe + '33">' + kat(id).zeichen + " " + esc(kat(id).name) + '</span>').join("") + jzHtml(a) +
+    (st === "top" ? '<span class="badge top">🌟 Top-Match</span>' : st === "match" ? '<span class="badge match">💛 Match</span>' : "") + (wieder ? '<span class="pille">♥ will ich wieder</span>' : "") + (wunschBeide(id) ? '<span class="badge wunsch">👀 Gemeinsamer Wunsch</span>' : "") + '</div>' +
+    '<div class="aufgabentext">' + esc(a.text) + '</div>' +
+    (anzahl ? '<p class="hinweis" style="text-align:center">' + (anzahl === 1 ? "Schon einmal erlebt" : "Schon " + anzahl + "× erlebt") + ' · zuletzt ' + datum(erlebnisse(id)[0].am) + '</p>' : "") +
+    (offen ? (offen.best && offen.best[ichP()] ? '<button type="button" class="knopf breit" disabled>' + esc(name(partnerP())) + ' bestätigt noch</button>' : '<button type="button" class="knopf gold breit" onclick="blattZu();bestaetigen(\'' + offen.id + '\')">✓ Stimmt, haben wir erlebt</button>')
+      : '<button type="button" class="knopf gold breit" onclick="erlebtMarkieren(\'' + id + '\')">' + (anzahl ? "✓ Haben wir nochmal erlebt" : "✓ Haben wir erlebt") + '</button>') +
+    '<div class="knopfreihe">' + (S.erlebnisse.some(e => e.aufgabe === id) ? '<button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notizen' + (notizenZu(id).length ? " · " + notizenZu(id).length : "") + '</button>' : "") +
+      '<button type="button" class="knopf' + (wunschMein(id) ? " an" : "") + '" style="flex:1" onclick="wunschSetzen(\'' + id + '\',' + !wunschMein(id) + ')">' + (wunschMein(id) ? "🤫 Von dir markiert" : "🤫 Reizt mich") + '</button></div>' +
+    '<p class="hinweis" style="text-align:center;margin-top:-4px">„Reizt mich“ sieht nur du. Markiert ihr beide dasselbe, zeigt die App es euch.</p>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bearbeiten(\'' + id + '\')">✎ Bearbeiten</button><button type="button" class="knopf" style="flex:1" onclick="blattZu()">Schließen</button></div>');
+}
+function erlebtMarkieren(id) {
+  const ich = ichP(), pa = partnerP();
+  const offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e));
+  if (offen) { if (offen.best && offen.best[ich]) { blattZu(); toast(name(pa) + " bestätigt noch."); } else { blattZu(); bestaetigen(offen.id); } return; }
+  const e = { id: "e" + Date.now().toString(36) + zufall(1000), aufgabe: id, am: NOW(), von: ich, wieder: {}, best: {} };
+  e.best[ich] = true;
+  S.erlebnisse.push(e);
+  const erg = S.lokal.ergebnis[ich]; if (erg && erg.walzen.indexOf(id) >= 0) delete S.lokal.ergebnis[ich];
+  speichern(); haptik(20);
+  if (online()) recSenden("e", e.id, { aufgabe: id, am: e.am }, 0);
+  blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, könnt ihr bewerten, und ihr habt wieder einen Gratis-Dreh.</p>' +
+    (TEST && simMoeglich(pa) ? '<p class="hinweis" style="text-align:center">Im TEST: über das orange Band die Ansicht wechseln und unter „Erlebt“ bestätigen.</p>' : "") +
+    '<button type="button" class="knopf gold breit" onclick="blattZu();zeichne()">Schön</button>');
+}
+async function bestaetigen(eid) {
+  const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
+  e.best = e.best || {};
+  if (online()) {
+    try { const r = await api("bestaetigen", { eid: eid }); e.best = r.best || e.best; if (r.gratis) S.gratis = r.gratis; }
+    catch (x) { toast(x.status ? x.message : "Zum Bestätigen braucht ihr kurz Internet.", true); return; }
+  } else { e.best[ichP()] = true; if (bestaetigt(e)) S.gratis = {}; }
+  speichern(); haptik(20); zeichne();
+  if (bestaetigt(e)) { toast("Bestätigt ✓ Ihr habt wieder einen Gratis-Dreh."); setTimeout(() => bewertenBlatt(eid, true), 450); }
+}
+async function nichtErlebt(eid) {
+  if (!confirm("Diesen Eintrag entfernen?")) return;
+  if (online()) { try { await api("erlebtNein", { eid: eid }); } catch (x) { toast(x.status ? x.message : "Gerade nicht möglich, bitte gleich noch einmal.", true); return; } }
+  S.erlebnisse = S.erlebnisse.filter(x => x.id !== eid); speichern(); zeichne(); toast("Entfernt.");
+}
+function bewertenBlatt(eid, frisch) {
+  const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
+  if (!bestaetigt(e)) { toast("Bewerten geht, sobald ihr beide bestätigt habt."); return; }
+  const a = aufgabe(e.aufgabe), ich = ichP(), b = bewVon(eid);
+  blatt((frisch ? '<p style="text-align:center;margin:0 0 6px;color:var(--gold2)">Schön! 💛</p>' : "") +
+    '<h3 style="text-align:center">Wie war\'s für dich?</h3>' +
+    (a ? '<p class="hinweis" style="text-align:center;margin-bottom:6px">' + esc(a.text.slice(0, 120)) + (a.text.length > 120 ? " …" : "") + '</p>' : "") +
+    '<div class="bewknoepfe">' + ["1", "0", "-1"].map(w => '<button type="button" class="' + (String(b[ich]) === w ? "an" : "") + '" onclick="bewSetzen(\'' + eid + '\',' + w + ')"><span>' + BEW[w][0] + '</span>' + BEW[w][1] + '</button>').join("") + '</div>' +
+    '<label class="schalter"><span class="sw"><input type="checkbox" ' + (e.wieder && e.wieder[ich] ? "checked" : "") + ' onchange="wiederSetzen(\'' + eid + '\',this.checked)"><i></i></span> ♥ Das will ich wieder</label>' +
+    '<p class="hinweis">Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
+    '<button type="button" class="knopf breit" onclick="blattZu();zeichne()">' + (b[ich] === undefined ? "Später" : "Schließen") + '</button>');
+}
+function bewSetzen(eid, wert) {
+  const ich = ichP(), b = S.bew[eid] || (S.bew[eid] = {}), e = S.erlebnisse.find(x => x.id === eid);
+  b[ich] = wert;
+  if (online()) { speichern(); haptik(12); blattZu(); zeichne(); bewertenOnline(eid); return; }
+  if (e && !e.belohnt && b.A !== undefined && b.B !== undefined) {
+    e.belohnt = true;
+    const top = b.A === 1 && b.B === 1, plus = top ? 3 : 1;
+    S.credits += plus;
+    setTimeout(() => toast(top ? "🌟 Top-Match! +3 Credits" : "Ihr habt beide bewertet · +1 Credit"), 300);
+    if (top) setTimeout(konfetti, 350);
+  } else setTimeout(() => toast("Gespeichert ✓"), 200);
+  speichern(); haptik(12); blattZu(); zeichne();
+}
+function wiederSetzen(eid, an) {
+  const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
+  e.wieder = e.wieder || {}; e.wieder[ichP()] = !!an; speichern();
+  if (online() && S.bew[eid] && S.bew[eid][ichP()] !== undefined) bewertenOnline(eid, true);   // sonst geht es mit der Bewertung mit
+}
+// Bewertung verschlüsselt senden. Der Worker gibt die des anderen erst heraus, wenn die eigene da ist.
+async function bewertenOnline(eid, still) {
+  const ich = ichP(), e = S.erlebnisse.find(x => x.id === eid);
+  const body = { eid: eid, enc: await aesEnc(SCHLUESSEL, { w: S.bew[eid][ich], wieder: !!(e && e.wieder && e.wieder[ich]) }) };
+  let r;
+  try { r = await api("bewerten", body); }
+  catch (x) { opMerken("bewerten", body); if (!still) toast("Gespeichert ✓ Wird gesendet, sobald Internet da ist."); return; }
+  if (r.partner) await partnerBewEintragen(eid, r.partner);
+  const b = S.bew[eid] || {};
+  if (b.A !== undefined && b.B !== undefined && !(e && e.belohnt)) await belohnen(eid);
+  else if (!still) toast("Gespeichert ✓");
+  speichern(); if (!$("blattOv").classList.contains("an")) zeichne();
+}
+async function partnerBewEintragen(eid, enc) {
+  try {
+    const d = await aesDec(SCHLUESSEL, enc), pa = partnerP();
+    (S.bew[eid] = S.bew[eid] || {})[pa] = d.w; (S.bewHat[eid] = S.bewHat[eid] || {})[pa] = true;
+    const e = S.erlebnisse.find(x => x.id === eid); if (e) { e.wieder = e.wieder || {}; e.wieder[pa] = !!d.wieder; }
+  } catch (x) {}
+}
+async function belohnen(eid, ohne) {
+  const b = S.bew[eid] || {}, e = S.erlebnisse.find(x => x.id === eid);
+  const art = b.A === 1 && b.B === 1 ? "top" : ((b.A === 1 && b.B === 0) || (b.A === 0 && b.B === 1)) ? "match" : "sonst";
+  try {
+    const r = await api("belohnen", { eid: eid, art: art, ohne: !!ohne });
+    S.credits = r.credits; if (e) e.belohnt = true;
+    if (!ohne) toast(r.schon ? "Gespeichert ✓" : art === "top" ? "🌟 Top-Match! +3 Credits" : "Ihr habt beide bewertet · +1 Credit");
+    if (!ohne && !r.schon && art === "top") konfetti();
+  } catch (x) { if (x.status !== 409) opMerken("belohnen", { eid: eid, art: art }); }
+  kopfZeichnen();
+}
+
+// ---------- Notizen und Fotos zu gemeinsamen Momenten (verschlüsselt) ----------
+const FOTOS = {};   // entschlüsselte Fotos nur im Speicher, solange entsperrt
+function notizenZu(aid) { return S.notizen.filter(n => n.aufgabe === aid).sort((x, y) => x.am - y.am); }
+function notizenBlatt(aid) {
+  const a = aufgabe(aid); if (!a) return; const ich = ichP(), liste = notizenZu(aid);
+  blatt('<h3>💬 Notizen</h3><p class="hinweis" style="margin:0 0 8px">' + esc(a.text.slice(0, 90)) + (a.text.length > 90 ? " …" : "") + '</p>' +
+    '<div class="notizen">' + (liste.length ? liste.map(n => '<div class="notiz' + (n.von === ich ? " meins" : "") + '"><small>' + esc(name(n.von)) + ' · ' + datumZeit(n.am) + (n.von === ich ? ' · <button type="button" class="link" onclick="notizWeg(\'' + n.id + '\',\'' + aid + '\')">entfernen</button>' : "") + '</small>' +
+      (n.foto ? '<div class="foto" id="foto-' + n.foto + '" onclick="fotoGross(\'' + n.foto + '\')">' + (FOTOS[n.foto] ? '<img src="' + FOTOS[n.foto] + '" alt="Foto">' : "📷 Foto wird geladen …") + '</div>' : "") +
+      (n.text ? '<div>' + esc(n.text).replace(/\n/g, "<br>") + '</div>' : "") + '</div>').join("") : '<p class="leer" style="margin:8px 0">Noch keine Notizen. Ein Gedanke, ein Lieblingsmoment, ein Foto …</p>') + '</div>' +
+    '<textarea id="notizText" maxlength="1000" placeholder="Was möchtest du dazu sagen?" style="min-height:70px"></textarea>' +
+    '<div class="knopfreihe"><label class="knopf" id="fotoKnopf">📷 Foto<input type="file" accept="image/*" style="display:none" onchange="fotoWaehlen(this)"></label><button type="button" class="knopf gold" style="flex:1" onclick="notizSenden(\'' + aid + '\')">Senden</button></div>' +
+    '<p class="hinweis">Notizen und Fotos sind verschlüsselt und nur für euch beide lesbar.</p><button type="button" class="knopf breit" onclick="blattZu();zeichne()">Schließen</button>');
+  liste.filter(n => n.foto && !FOTOS[n.foto]).forEach(n => fotoLaden(n.foto));
+}
+let FOTO_NEU = null;
+async function fotoWaehlen(inp) {
+  const f = inp.files[0]; if (!f) return;
+  try { FOTO_NEU = await fotoVerkleinern(f); const k = $("fotoKnopf"); if (k) k.firstChild.textContent = "📷 Foto ✓ "; toast("Foto ist dabei."); }
+  catch (e) { FOTO_NEU = null; toast("Das Foto konnte nicht gelesen werden.", true); }
+}
+// Auf höchstens 1600 px und etwa 250 KB verkleinern, damit es verschlüsselt gut durchpasst
+function fotoVerkleinern(datei) {
+  return new Promise((ok, nein) => {
+    const url = URL.createObjectURL(datei), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let max = 1600, q = 0.8, d = "";
+      for (let i = 0; i < 8; i++) {
+        const f = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * f); c.height = Math.round(img.height * f);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        d = c.toDataURL("image/jpeg", q);
+        if (d.length < 340000) return ok(d);
+        if (q > 0.55) q -= 0.1; else max = Math.round(max * 0.8);
+      }
+      nein(new Error("zu groß"));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); nein(new Error("kein Bild")); };
+    img.src = url;
+  });
+}
+async function notizSenden(aid) {
+  const text = ($("notizText").value || "").trim();
+  if (!text && !FOTO_NEU) { toast("Schreib etwas oder wähle ein Foto."); return; }
+  const ich = ichP(), le = S.erlebnisse.filter(e => e.aufgabe === aid).sort((x, y) => y.am - x.am)[0];
+  const n = { id: "n" + Date.now().toString(36) + zufall(1000), aufgabe: aid, eid: le ? le.id : "", text: text.slice(0, 1000), foto: null, am: NOW(), von: ich };
+  if (FOTO_NEU) {
+    n.foto = "f" + Date.now().toString(36) + zufall(1000);
+    const enc = await aesEnc(SCHLUESSEL, { d: FOTO_NEU });
+    if (online()) { try { await api("foto", { id: n.foto, enc: enc }); } catch (e) { toast(e.status ? e.message : "Fürs Foto braucht ihr kurz Internet.", true); return; } }
+    else S.fotos[n.foto] = enc;
+    FOTOS[n.foto] = FOTO_NEU;
+  }
+  FOTO_NEU = null;
+  S.notizen.push(n); speichern(); haptik(12);
+  if (online()) recSenden("n", n.id, { aufgabe: n.aufgabe, eid: n.eid, text: n.text, foto: n.foto, am: n.am }, 0);
+  notizenBlatt(aid);
+}
+async function notizWeg(nid, aid) {
+  const n = S.notizen.find(x => x.id === nid); if (!n || !confirm("Diese Notiz entfernen?")) return;
+  if (online()) {
+    try { await schreibAntwort(await api("schreiben", { recs: [{ typ: "n", id: nid, del: true }] })); if (n.foto) await api("fotoweg", { id: n.foto }); }
+    catch (e) { toast(e.status ? e.message : "Gerade nicht möglich, bitte gleich noch einmal.", true); return; }
+  } else if (n.foto) delete S.fotos[n.foto];
+  if (n.foto) delete FOTOS[n.foto];
+  S.notizen = S.notizen.filter(x => x.id !== nid); speichern(); notizenBlatt(aid);
+}
+async function fotoLaden(fid) {
+  try {
+    let enc = S.fotos[fid];
+    if (!enc && online()) enc = (await api("foto?id=" + encodeURIComponent(fid))).enc;
+    if (!enc) throw 0;
+    FOTOS[fid] = (await aesDec(SCHLUESSEL, enc)).d;
+  } catch (e) { const el = $("foto-" + fid); if (el) el.textContent = "📷 Foto nicht verfügbar"; return; }
+  const el = $("foto-" + fid); if (el) el.innerHTML = '<img src="' + FOTOS[fid] + '" alt="Foto">';
+}
+function fotoGross(fid) {
+  if (!FOTOS[fid]) return;
+  const o = document.createElement("div"); o.className = "fotogross"; o.innerHTML = '<img src="' + FOTOS[fid] + '" alt="Foto">'; o.onclick = () => o.remove();
+  document.body.appendChild(o);
+}
+
+// ---------- Erlebt ----------
+function erlebtSeite(m) {
+  const ich = ichP(), pa = partnerP();
+  let h = '<h2>Unsere Momente</h2><p class="unter">Was ihr zusammen erlebt habt.</p>';
+  const offen = S.erlebnisse.filter(e => !bestaetigt(e) && aufgabe(e.aufgabe)).sort((x, y) => y.am - x.am);
+  if (offen.length) h += '<div class="karte"><h3>Gerade erlebt</h3>' + offen.map(e => {
+    const a = aufgabe(e.aufgabe), meins = e.best && e.best[ich];
+    return '<div class="zeile" style="cursor:default"><div class="mini">' + kachelHtml(a.id) + '</div><div class="rumpf"><div class="meta">' + datum(e.am) + '</div><div class="txt">' + esc(a.text) + '</div>' +
+      (meins ? '<div class="bewzeile"><span class="partner">' + esc(name(pa)) + ' bestätigt noch.</span><button type="button" class="link" onclick="nichtErlebt(\'' + e.id + '\')">zurücknehmen</button></div>'
+        : '<div class="bewzeile"><span class="du">' + esc(name(e.von)) + ' sagt: Das habt ihr erlebt.</span></div><div class="knopfreihe"><button type="button" class="knopf gold" onclick="bestaetigen(\'' + e.id + '\')">✓ Stimmt</button><button type="button" class="knopf" onclick="nichtErlebt(\'' + e.id + '\')">Noch nicht</button></div>') +
+      '</div></div>';
+  }).join("") + '</div>';
+  const zaehler = {}, letzte = {};
+  S.erlebnisse.filter(bestaetigt).forEach(e => { zaehler[e.aufgabe] = (zaehler[e.aufgabe] || 0) + 1; if (!letzte[e.aufgabe] || letzte[e.aufgabe].am < e.am) letzte[e.aufgabe] = e; });
+  const liste = Object.values(letzte).sort((x, y) => y.am - x.am);
+  if (!liste.length) { m.innerHTML = h + (offen.length ? "" : '<p class="leer">Hier sammeln sich eure Momente, ganz von selbst.</p>'); return; }
+  h += '<div class="album">' + liste.map(e => {
+    const a = aufgabe(e.aufgabe); if (!a) return "";
+    const b = bewVon(e.id), du = b[ich], er = b[pa], beide = du !== undefined && er !== undefined;
+    const ps = paarStatus(a), st = ps === "top" ? '<span class="stempel">🌟 Top-Match</span>' : ps === "match" ? '<span class="stempel" style="background:rgba(212,175,55,.85)">💛 Match</span>' : "";
+    return '<div class="album-karte' + (ps === "top" ? " gold" : "") + '" onclick="detail(\'' + a.id + '\')"><div class="bildteil">' + kachelHtml(a.id) + st + '</div><div class="unterschrift"><div class="meta">' + datum(e.am) + (zaehler[a.id] > 1 ? ' · ' + zaehler[a.id] + '×' : "") + '</div><div class="txt">' + esc(a.text) + '</div>' +
+      '<div class="zeilchen"><span>' + (du !== undefined ? BEW[du][0] : '<button type="button" class="link" onclick="event.stopPropagation();bewertenBlatt(\'' + e.id + '\')">Wie war\'s?</button>') + '</span>' +
+      (beide ? '<span class="partner">' + esc(name(pa)) + ' ' + BEW[er][0] + '</span>' : hat(e.id, pa) ? '<span class="partner">✓ ' + esc(name(pa)) + '</span>' : "") +
+      (e.wieder && (e.wieder[ich] || (beide && e.wieder[pa])) ? '<span>♥</span>' : "") +
+      '<button type="button" class="link" onclick="event.stopPropagation();notizenBlatt(\'' + a.id + '\')">💬' + (notizenZu(a.id).length ? " " + notizenZu(a.id).length : "") + '</button>' +
+      (du !== undefined ? '<button type="button" class="link" onclick="event.stopPropagation();bewertenBlatt(\'' + e.id + '\')">ändern</button>' : "") + '</div></div></div>';
+  }).join("") + '</div>';
+  m.innerHTML = h;
+}
+
+// ---------- Matches ----------
+let MF = "";
+function katFilterHtml(wert, name) { return '<select class="katfilter" onchange="' + name + '=this.value;zeichne()"><option value="">Alle Kategorien</option>' +
+  '<option value="_wunsch"' + (wert === "_wunsch" ? " selected" : "") + '>👀 Gemeinsame Wünsche</option><option value="_meins"' + (wert === "_meins" ? " selected" : "") + '>🤫 Von mir markiert (nur ich)</option>' + S.kategorien.map(k => '<option value="' + k.id + '"' + (wert === k.id ? " selected" : "") + '>' + k.zeichen + " " + esc(k.name) + '</option>').join("") + '</select>'; }
+function matchesSeite(m) {
+  const top = S.aufgaben.filter(a => paarStatus(a) === "top" && filterPasst(a, MF));
+  const mat = S.aufgaben.filter(a => paarStatus(a) === "match" && filterPasst(a, MF));
+  const wl = wunschListe().filter(a => filterPasst(a, MF));
+  wl.forEach(a => wunschGesehen(a.id));
+  let h = '<h2>Eure Matches</h2><p class="unter">🌟 Top-Match: beide 👍 · 💛 Match: 👍 und 😐</p>';
+  h += katFilterHtml(MF, "MF");
+  const zeile = (a, gold) => {
+    const w = S.erlebnisse.filter(e => e.aufgabe === a.id && e.wieder).reduce((o, e) => { if (e.wieder.A) o.A = 1; if (e.wieder.B) o.B = 1; return o; }, {});
+    const le = letztesErl(a.id);
+    return '<div class="album-karte' + (gold ? " gold" : "") + '" onclick="detail(\'' + a.id + '\')"><div class="bildteil">' + kachelHtml(a.id) + '</div><div class="unterschrift"><div class="meta">' + (le ? "zuletzt " + datum(le.am) : "noch nicht erlebt") + (Object.keys(w).length ? " · ♥" : "") + '</div><div class="txt">' + esc(a.text) + '</div></div></div>';
+  };
+  const raster = (titel, l, gold) => '<h3 class="albumtitel">' + titel + ' · ' + l.length + '</h3><div class="album">' + l.map(a => zeile(a, gold)).join("") + '</div>';
+  if (wl.length) h += raster("👀 Gemeinsame Wünsche", wl, false);
+  if (!top.length && !mat.length) { m.innerHTML = h + (wl.length || MF ? (wl.length ? "" : '<p class="leer">Hier ist gerade nichts.</p>') : '<p class="leer">Noch keine Matches. Das kommt ganz von selbst.</p>'); return; }
+  if (top.length) h += raster("🌟 Top-Matches", top, true);
+  if (mat.length) h += raster("💛 Matches", mat, false);
+  if (topAnzahl() < 5) h += '<p class="hinweis" style="text-align:center">Ab 5 Top-Matches gibt es sie auch als eigene Kategorie in den Slots.</p>';
+  m.innerHTML = h;
+}
+
+// ---------- Aufgaben (mit Entwürfen, gespeichert wird für beide gemeinsam) ----------
+let AF = "", ENTWURF = {};
+function aktuelleAufgaben() {
+  const liste = S.aufgaben.map(a => ENTWURF[a.id] || a);
+  Object.keys(ENTWURF).forEach(id => { if (!aufgabe(id)) liste.push(ENTWURF[id]); });
+  return liste;
+}
+function statusPille(a) {
+  if (ENTWURF[a.id] && ENTWURF[a.id]._loeschen) return '<span class="pille neu">wird gelöscht</span>';
+  if (a.pausiert) return '<span class="pille aus">pausiert</span>';
+  if (!aufgabe(a.id)) return '<span class="pille neu">neu</span>';
+  if (nogoGesperrt(a)) return '<span class="pille aus">ruht (👎👎)</span>';
+  if (!a.jz[jahreszeit()]) return '<span class="pille aus">andere Jahreszeit</span>';
+  if (istTop(a)) return '<span class="pille top">🌟 Top-Match</span>';
+  return verfuegbar(a, false) ? '<span class="pille bereit">bereit</span>' : '<span class="pille aus">ruht gerade</span>';
+}
+function aufgabenSeite(m) {
+  const alle = aktuelleAufgaben(), liste = alle.filter(a => filterPasst(a, AF)).sort((x, y) => (aufgabe(x.id) ? 1 : 0) - (aufgabe(y.id) ? 1 : 0) || x.nr - y.nr);   // neue, noch nicht gespeicherte zuerst
+  let h = '<h2>Eure Aufgaben</h2><p class="unter">' + alle.length + ' Aufgaben · beide können ändern und ergänzen</p>';
+  h += '<button type="button" class="knopf gold breit" style="margin:0 0 12px" onclick="neueAufgabe()">＋ Neue Aufgabe</button>';
+  h += katFilterHtml(AF, "AF");
+  if (!liste.length) h += '<p class="leer">' + (alle.length ? "Hier gibt es gerade keine Aufgaben." : "Noch keine Aufgaben. Legt die erste an" + (TEST ? " oder ladet in den TEST-Werkzeugen Beispiele." : ".")) + '</p>';
+  h += liste.map(a => '<div class="zeile' + (ENTWURF[a.id] ? " geaendert" : "") + '" onclick="bearbeiten(\'' + a.id + '\')"><div class="mini">' + kachelHtmlEntwurf(a) + '</div><div class="rumpf"><div class="txt">' + (esc(a.text) || "<i>(noch ohne Text)</i>") + '</div><div class="meta">#' + String(a.nr).padStart(3, "0") + " " + jzHtml(a) + statusPille(a) + '</div></div></div>').join("");
+  m.innerHTML = h;
+}
+// Bild oben im Bearbeiten-Fenster; folgt der eingetippten Bild-Nummer
+function bildVorschau(d) {
+  const bild = d.bild || String(d.nr).padStart(3, "0");
+  return '<div class="kachel" style="--k:' + hk(d).farbe + '"><b>' + hk(d).zeichen + '</b><small>#' + esc(bild) + '</small>' + bildImg(bild) + '</div>';
+}
+let BILD_T = null;
+// ---- Neues Bild mit Google erzeugen (über den Worker), Vorschau, dann ins Repo ----
+let BILD_NEU = null;
+async function bildMalen(id) {
+  const d = ENTWURF[id]; if (!d) return;
+  const idee = ((($("edIdee") || {}).value) || d.bildIdee || "").trim();
+  if (idee.length < 5) { toast("Beschreibt zuerst kurz, was auf dem Bild zu sehen sein soll."); const f = $("edIdee"); if (f) f.focus(); return; }
+  d.bildIdee = idee;
+  const w = $("bildWahl"), el = $("edBild");
+  if (w) w.innerHTML = '<button type="button" class="knopf breit" disabled>🎨 Wird gemalt … (bis zu 30 Sekunden)</button>';
+  if (el) el.classList.add("malt");
+  let r;
+  try { r = await api("bild", { idee: idee }); }
+  catch (e) {
+    if (el) el.classList.remove("malt");
+    if (w) w.innerHTML = '<button type="button" class="knopf breit" onclick="bildMalen(\'' + id + '\')">🎨 Nochmal versuchen</button>';
+    toast(e.status ? e.message : "Dafür braucht ihr kurz Internet.", true); return;
+  }
+  if (el) el.classList.remove("malt", "klein");
+  BILD_NEU = "data:" + r.mime + ";base64," + r.daten;
+  if (!$("edBild")) return;   // Fenster wurde inzwischen geschlossen
+  $("edBild").innerHTML = '<div class="kachel"><img src="' + BILD_NEU + '" alt="Neues Bild"></div>';
+  try { $("edBild").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  $("bildWahl").innerHTML = '<div class="knopfreihe"><button type="button" class="knopf gold" style="flex:1" onclick="bildNehmen(\'' + id + '\')">✓ Nehmen</button><button type="button" class="knopf" onclick="bildMalen(\'' + id + '\')">↻ Nochmal</button><button type="button" class="knopf" onclick="bildVerwerfen(\'' + id + '\')">Verwerfen</button></div>' +
+    '<p class="hinweis">Heute gemalt: ' + r.heute + ' von höchstens ' + r.grenze + '.</p>';
+}
+function bildVerwerfen(id) { BILD_NEU = null; const d = ENTWURF[id]; if ($("edBild") && d) { $("edBild").classList.add("klein"); $("edBild").innerHTML = bildVorschau(d); } if ($("bildWahl")) $("bildWahl").innerHTML = '<button type="button" class="knopf breit" onclick="bildMalen(\'' + id + '\')">🎨 Bild erzeugen</button>'; }
+async function bildNehmen(id) {
+  const d = ENTWURF[id]; if (!d || !BILD_NEU) return;
+  const bild = (d.bild || String(d.nr).padStart(3, "0")).trim();
+  if (!/^[0-9A-Za-z_-]{1,12}$/.test(bild)) { toast("Die Bild-Nummer ist ungültig.", true); return; }
+  if ($("bildWahl")) $("bildWahl").innerHTML = '<button type="button" class="knopf breit" disabled>Wird gespeichert …</button>';
+  try {
+    const img = new Image(); img.src = BILD_NEU; await img.decode();
+    const c = document.createElement("canvas"), f = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+    c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    let q = 0.82, url = c.toDataURL("image/jpeg", q);
+    while (url.length > 560000 && q > 0.5) { q -= 0.08; url = c.toDataURL("image/jpeg", q); }
+    await api("bildspeichern", { repo: CFG.repo, bild: bild, daten: url.split(",")[1] });
+    // sofort auf diesem Handy zeigen, ohne auf GitHub Pages zu warten
+    if (KLEIN[bild]) { try { URL.revokeObjectURL(KLEIN[bild]); } catch (e) {} delete KLEIN[bild]; }
+    delete BILD_FEHLT[bild]; BILD_EXT[bild] = "jpg"; lsSet(P + "bildext", BILD_EXT);
+    await bildVerkleinern(img, bild);
+    d.bild = bild; BILD_NEU = null;
+    if ($("bildWahl")) $("bildWahl").innerHTML = '<p class="hinweis" style="text-align:center">✓ Gespeichert. Auf dem anderen Handy erscheint es in ein, zwei Minuten (dort einmal „Bilder neu laden“, falls vorher schon ein Bild da war).</p>';
+    toast("Bild gespeichert ✓"); zeichne();
+  } catch (e) {
+    toast(e.status ? e.message : "Das Bild konnte nicht gespeichert werden.", true);
+    if ($("bildWahl")) $("bildWahl").innerHTML = '<div class="knopfreihe"><button type="button" class="knopf gold" style="flex:1" onclick="bildNehmen(\'' + id + '\')">✓ Nochmal speichern</button><button type="button" class="knopf" onclick="bildVerwerfen(\'' + id + '\')">Verwerfen</button></div>';
+  }
+}
+function bildVorschauNeu(id) { clearTimeout(BILD_T); BILD_T = setTimeout(() => { const el = $("edBild"); if (el && ENTWURF[id]) el.innerHTML = bildVorschau(ENTWURF[id]); }, 400); }
+function kachelHtmlEntwurf(a) { return aufgabe(a.id) ? kachelHtml(a.id) : '<div class="kachel" style="--k:' + hk(a).farbe + '"><b>' + hk(a).zeichen + '</b><small>neu</small></div>'; }
+function neueAufgabe() {
+  const nr = S.naechsteNr++; speichern();
+  const id = "a" + String(nr).padStart(3, "0") + Date.now().toString(36).slice(-3);
+  ENTWURF[id] = { id: id, nr: nr, text: "", kats: [AF || S.kategorien[0].id], jz: [1, 1, 1, 1], bild: String(nr).padStart(3, "0"), pausiert: false, v: 0 };
+  bearbeiten(id);
+}
+function bearbeiten(id) {
+  if (!ENTWURF[id]) { const a = aufgabe(id); if (!a) return; ENTWURF[id] = JSON.parse(JSON.stringify(a)); }
+  const d = ENTWURF[id], neu = !aufgabe(id);
+  blatt('<h3>' + (neu ? "Neue Aufgabe" : "Aufgabe #" + String(d.nr).padStart(3, "0")) + '</h3>' +
+    '<div class="gross klein" id="edBild">' + bildVorschau(d) + '</div>' +
+    '<label class="feld">Text</label><textarea id="edText" oninput="ENTWURF[\'' + id + '\'].text=this.value" placeholder="Was erwartet euch?">' + esc(d.text) + '</textarea>' +
+    '<label class="feld">Kategorien (eine oder mehrere, die erste bestimmt Farbe und Symbol)</label><div class="katwahl-edit" id="edKats">' + katChipsHtml(id) + '</div>' +
+    '<label class="feld">Jahreszeiten (wird nur in den markierten gezogen)</label><div class="jzwahl" id="jzwahl">' + JZ.map((j, i) => '<button type="button" class="' + (d.jz[i] ? "an" : "") + '" onclick="jzUmschalten(\'' + id + '\',' + i + ',this)">' + j[0] + '<br>' + j[1] + '</button>').join("") + '</div>' +
+    (online() && CFG.repo ? '<label class="feld">Bild-Idee für ein neues Bild (geht an Google, der Aufgabentext nicht)</label><textarea id="edIdee" style="min-height:64px" maxlength="700" oninput="ENTWURF[\'' + id + '\'].bildIdee=this.value" placeholder="z. B. sie überrascht ihn mit Champagner in der Badewanne, Schaum und Gummiente">' + esc(d.bildIdee || "") + '</textarea>' +
+      '<div id="bildWahl"><button type="button" class="knopf breit" onclick="bildMalen(\'' + id + '\')">🎨 Bild erzeugen</button></div>' : "") +
+    '<label class="feld">Bild-Nummer (Datei bilder/NUMMER.jpg, .webp oder .png)</label><input type="text" inputmode="numeric" value="' + esc(d.bild) + '" oninput="ENTWURF[\'' + id + '\'].bild=this.value.trim();bildVorschauNeu(\'' + id + '\')">' +
+    '<label class="schalter"><span class="sw"><input type="checkbox"' + (d.pausiert ? " checked" : "") + ' onchange="ENTWURF[\'' + id + '\'].pausiert=this.checked"><i></i></span> Pausieren (wird vorerst nicht gezogen)</label>' +
+    (!neu && nogoGesperrt(aufgabe(id)) ? '<p class="hinweis">Ihr habt beide 👎 gegeben, darum ruht diese Aufgabe.</p><button type="button" class="knopf breit" onclick="ENTWURF[\'' + id + '\'].reaktiviert=NOW();toast(\'Wird beim Speichern wieder aktiviert.\')">Wieder aktivieren</button>' : "") +
+    '<button type="button" class="knopf gold breit" onclick="entwurfFertig(\'' + id + '\')">Fertig</button>' +
+    (neu ? '<button type="button" class="knopf breit" onclick="delete ENTWURF[\'' + id + '\'];blattZu();zeichne()">Verwerfen</button>' : '<button type="button" class="knopf breit" onclick="ENTWURF[\'' + id + '\']._loeschen=true;blattZu();zeichne()">Aufgabe löschen</button>') +
+    '<p class="hinweis">Änderungen werden erst mit „Änderungen für alle speichern“ übernommen.</p>');
+}
+function katChipsHtml(id) {
+  const d = ENTWURF[id], k = katsVon(d);
+  return S.kategorien.map(x => '<button type="button" class="chip' + (k.indexOf(x.id) >= 0 ? " an" : "") + '" style="--k:' + x.farbe + '" onclick="katChip(\'' + id + '\',\'' + x.id + '\')">' + x.zeichen + " " + esc(x.name) + (k[0] === x.id && k.length > 1 ? " ★" : "") + '</button>').join("");
+}
+function katChip(id, kid) {
+  const d = ENTWURF[id]; let k = katsVon(d);
+  if (k.indexOf(kid) >= 0) { if (k.length === 1) { toast("Mindestens eine Kategorie bleibt."); return; } k = k.filter(x => x !== kid); } else k.push(kid);
+  d.kats = k; delete d.kat; $("edKats").innerHTML = katChipsHtml(id);
+}
+function jzUmschalten(id, i, el) { const d = ENTWURF[id]; d.jz[i] = d.jz[i] ? 0 : 1; el.classList.toggle("an", !!d.jz[i]); }
+function entwurfFertig(id) {
+  const d = ENTWURF[id], a = aufgabe(id);
+  if (!a) setTimeout(() => window.scrollTo(0, 0), 30);   // neue Aufgabe: Liste von oben zeigen
+  if (a) { const sauber = o => JSON.stringify({ t: o.text, k: katsVon(o), j: o.jz, b: o.bild, p: !!o.pausiert, r: o.reaktiviert || 0, i: o.bildIdee || "" }); if (sauber(a) === sauber(d)) delete ENTWURF[id]; }
+  blattZu(); zeichne();
+}
+function entwurfLeiste() {
+  const n = Object.keys(ENTWURF).length;
+  $("entwurfLeiste").classList.toggle("an", n > 0);
+  document.body.classList.toggle("hatentwurf", n > 0);
+  $("entwurfKnopf").textContent = "Änderungen für alle speichern (" + n + ")";
+}
+function entwurfVerwerfen() { if (!confirm("Alle noch nicht gespeicherten Änderungen verwerfen?")) return; ENTWURF = {}; zeichne(); }
+function aufgabeInhalt(a) { return { nr: a.nr, text: a.text, kats: katsVon(a), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert, reaktiviert: a.reaktiviert || 0, bildIdee: a.bildIdee || "" }; }
+let SPEICHERT = false;
+async function alleSpeichern() {
+  if (SPEICHERT) return; SPEICHERT = true;
+  const ich = ichP(), recs = []; let n = 0, leer = 0;
+  for (const id of Object.keys(ENTWURF)) {
+    const d = ENTWURF[id], alt = aufgabe(id);
+    if (d._loeschen) { S.aufgaben = S.aufgaben.filter(a => a.id !== id); n++; if (alt) recs.push({ typ: "a", id: id, basis: alt.v || 0, del: true }); continue; }
+    if (!String(d.text || "").trim()) { leer++; continue; }
+    const x = Object.assign({}, d, { text: d.text.trim(), v: (d.v || 0) + 1, geaendert: NOW(), von: ich });
+    delete x._loeschen;
+    const i = S.aufgaben.findIndex(a => a.id === id);
+    if (i >= 0) S.aufgaben[i] = x; else S.aufgaben.push(x);
+    if (online()) recs.push({ typ: "a", id: id, basis: alt ? (alt.v || 0) : 0, enc: await aesEnc(SCHLUESSEL, aufgabeInhalt(x)) });
+    n++;
+  }
+  ENTWURF = {}; speichern(); zeichne(); window.scrollTo(0, 0);
+  const zusatz = leer ? " · " + leer + " ohne Text wurde nicht übernommen" : "";
+  if (!online() || !recs.length) { SPEICHERT = false; toast("Gespeichert ✓ Ab jetzt für euch beide." + zusatz); return; }
+  let r;
+  try { r = await api("schreiben", { recs: recs }); }
+  catch (e) { opMerken("schreiben", { recs: recs }); SPEICHERT = false; toast("Gespeichert ✓ Wird für euch beide übernommen, sobald Internet da ist." + zusatz); return; }
+  const konflikte = await schreibAntwort(r);
+  SPEICHERT = false;
+  if (!konflikte) toast("Gespeichert ✓ Ab jetzt für euch beide." + zusatz);
+  repoSichern();
+}
+// Antwort auf "schreiben": neue Versionsnummern übernehmen, Konflikte als Entwurf zurücklegen
+async function schreibAntwort(r) {
+  Object.keys(r.versionen || {}).forEach(k => {
+    const [typ, id] = k.split(":"); const liste = typ === "a" ? S.aufgaben : typ === "e" ? S.erlebnisse : null;
+    const x = liste && liste.find(y => y.id === id); if (x) x.v = r.versionen[k];
+  });
+  let n = 0;
+  for (const cur of r.konflikte || []) {
+    if (cur.typ !== "a") continue;
+    const mein = aufgabe(cur.id);
+    if (cur.del) { if (mein) ENTWURF[cur.id] = Object.assign({}, mein, { v: cur.v }); S.aufgaben = S.aufgaben.filter(a => a.id !== cur.id); n++; continue; }
+    try {
+      const d = await aesDec(SCHLUESSEL, cur.enc), fremd = Object.assign({ jz: [1, 1, 1, 1] }, d, { id: cur.id, v: cur.v, von: cur.von, geaendert: cur.t }); katsNorm(fremd);
+      if (mein) ENTWURF[cur.id] = Object.assign({}, mein, { v: cur.v });
+      const i = S.aufgaben.findIndex(a => a.id === cur.id); if (i >= 0) S.aufgaben[i] = fremd; else S.aufgaben.push(fremd);
+      n++;
+    } catch (e) {}
+  }
+  speichern(); zeichne();
+  if (n) blatt('<h3>Zwischendurch geändert</h3><p style="line-height:1.6">' + (n === 1 ? "Eine Aufgabe wurde" : n + " Aufgaben wurden") + ' gerade auch auf dem anderen Gerät geändert. Angezeigt wird jetzt der andere Stand. Deine Fassung liegt als Entwurf bereit (orange markiert).</p><p class="hinweis">Mit „Änderungen für alle speichern“ gilt deine Fassung, mit „Verwerfen“ bleibt die andere.</p><button type="button" class="knopf gold breit" onclick="blattZu();location.hash=\'#aufgaben\'">Ansehen</button>');
+  return n;
+}
+// Verschlüsselte Kopie aller Aufgaben ins Repository (über den Worker, kein Token auf dem Handy)
+async function repoSichern() {
+  if (!online() || !CFG.repo) return;
+  try {
+    const paket = await aesEnc(SCHLUESSEL, { v: 1, t: Date.now(), kategorien: S.kategorien, aufgaben: S.aufgaben.map(a => Object.assign({ id: a.id }, aufgabeInhalt(a))) });
+    await api("repo", { repo: CFG.repo, inhalt: JSON.stringify(Object.assign({ art: "jackpot-aufgaben", v: 1 }, paket)) });
+  } catch (e) {}
+}
+
+// ---------- In Stimmung / Heute nicht ----------
+function stimmungBlatt() {
+  blatt('<h3>In Stimmung</h3><p class="hinweis" style="margin:0 0 10px">' + esc(name(partnerP())) + ' bekommt eine Mitteilung. Such dir einen Text aus.</p><div class="stimmungsliste">' +
+    STIMMUNG.map((t, i) => '<button type="button" onclick="stimmungSenden(' + i + ')">' + esc(t) + '</button>').join("") + '<button type="button" onclick="stimmungSenden(-1)">🎲 Überrasch mich</button></div>' +
+    '<button type="button" class="knopf breit" onclick="blattZu()">Doch nicht</button>');
+}
+function stimmungSenden(i) {
+  const text = STIMMUNG[i >= 0 ? i : zufall(STIMMUNG.length)];
+  S.stimmung = { von: ichP(), text: text, ts: NOW() }; speichern(); blattZu(); haptik(20);
+  if (!online()) { toast(TEST ? "Gesendet 💌 (ohne Worker nur simuliert: Ansicht wechseln, um sie zu sehen)" : "Gesendet 💌"); return; }
+  aesEnc(SCHLUESSEL, { text: text }).then(enc => api("stimmung", { enc: enc })).then(() => toast("Gesendet 💌")).catch(() => toast("Konnte gerade nicht gesendet werden. Bitte gleich noch einmal.", true));
+}
+function pauseBlatt() {
+  const ich = ichP();
+  if (pauseAktiv()) {
+    const meine = S.pause.von === ich;
+    blatt('<h3>🌙 Heute nicht</h3><p>Die Walzen ruhen bis ' + datumZeit(S.pause.bis) + ' Uhr.</p>' +
+      (meine ? '<button type="button" class="knopf gold breit" onclick="pauseAufheben()">Pause aufheben</button>' : '<p class="hinweis">Gesetzt von ' + esc(name(S.pause.von)) + '.</p>') +
+      '<button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
+    return;
+  }
+  blatt('<h3>🌙 Heute nicht</h3><p style="line-height:1.6">Die Walzen ruhen dann für euch beide bis morgen früh um 6 Uhr. Einen Grund braucht es nicht. Du kannst die Pause jederzeit wieder aufheben.</p>' +
+    '<button type="button" class="knopf gold breit" onclick="pauseSetzen()">Pause setzen</button><button type="button" class="knopf breit" onclick="blattZu()">Doch nicht</button>');
+}
+function pauseSetzen() { S.pause = { von: ichP(), bis: naechste6(), ts: NOW() }; speichern(); blattZu(); zeichne(); toast("Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: S.pause.bis }); }
+function pauseAufheben() { S.pause = null; speichern(); blattZu(); zeichne(); toast("Pause aufgehoben."); if (online()) apiOderMerken("pause", { aus: true }); }
+function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, { kategorien: S.kategorien, namen: S.namen }).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
+
+// ---------- Einstellungen ----------
+function einstellungenSeite(m) {
+  const ich = ichP(), pa = partnerP(), pp = lsGet(P + "push-" + ich, {});
+  const PUSH = [["erlebt", "Erlebnis bestätigen"], ["bewertet", "Partner hat bewertet"], ["match", "Neues Match"], ["zieht", "Partner zieht gerade (gemeinsamer Modus)"], ["neu", "Neue Aufgabe hinzugefügt"], ["stimmung", "In Stimmung"], ["pause", "Heute nicht"], ["wunsch", "Gemeinsamer Wunsch"], ["notiz", "Neue Notiz"], ["gemeinsam", "Einladung zum gemeinsamen Drehen"], ["einig", "Ihr seid euch einig"]];
+  let h = '<h2>Einstellungen</h2><p class="unter">' + APP_STAND + (TEST ? " · TEST" : "") + ' · <button type="button" class="link" onclick="updSuchen()">Nach neuer Version suchen</button></p>';
+  h += '<div class="karte"><h3>Namen</h3><p class="hinweis" style="margin:0">Nur Spitznamen, sie werden verschlüsselt gespeichert.</p>' +
+    '<label class="feld">Du</label><input type="text" id="nameIch" value="' + esc(S.namen[ich]) + '" placeholder="' + (ich === "A" ? "Person A" : "Person B") + '">' +
+    '<label class="feld">Dein Partner / deine Partnerin</label><input type="text" id="namePa" value="' + esc(S.namen[pa]) + '" placeholder="' + (pa === "A" ? "Person A" : "Person B") + '">' +
+    '<button type="button" class="knopf breit" onclick="namenSpeichern()">Namen speichern</button></div>';
+  h += katKarte();
+  if (online()) h += '<div class="karte"><h3>Kopplung</h3><p style="margin:0 0 6px">' + (S.lokal.gekoppelt ? "✓ Ihr seid beide gekoppelt." : "Das zweite Gerät ist noch nicht gekoppelt.") + '</p><button type="button" class="knopf breit" onclick="einladen()">' + (S.lokal.gekoppelt ? "Neues Gerät für " + esc(name(pa)) + " koppeln" : "Gerät von " + esc(name(pa)) + " koppeln") + '</button>' +
+    '<p class="hinweis">Stand: ' + (S.lokal.syncT ? "abgeglichen " + datumZeit(S.lokal.syncT) : "noch nicht abgeglichen") + (S.lokal.ops.length ? " · " + S.lokal.ops.length + " warten auf Internet" : "") + '</p></div>';
+  const pushAn = !!lsGet(P + "pushan", false), standalone = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
+  h += '<div class="karte"><h3>Mitteilungen</h3><p class="hinweis" style="margin:0 0 4px">Jede einzeln ein- und ausschaltbar. Keine täglichen Erinnerungen.</p>' +
+    (online() ? '<label class="schalter"><span class="sw"><input type="checkbox"' + (pushAn ? " checked" : "") + ' onchange="pushUmschalten(this.checked,this)"><i></i></span><b>Mitteilungen auf diesem Gerät</b></label>' + (!standalone ? '<p class="hinweis">Auf dem iPhone nur in der App vom Home-Bildschirm.</p>' : "") : '<p class="hinweis"><b>Wirken erst mit Worker.</b></p>') +
+    PUSH.map(p => '<label class="schalter"><span class="sw"><input type="checkbox"' + (pp[p[0]] !== false ? " checked" : "") + ' onchange="pushSetzen(\'' + p[0] + '\',this.checked)"><i></i></span>' + p[1] + '</label>').join("") +
+    '<label class="schalter"><span class="sw"><input type="checkbox"' + (pp.diskret ? " checked" : "") + ' onchange="pushSetzen(\'diskret\',this.checked)"><i></i></span>Diskrete Texte (auf dem Sperrbildschirm nur „Neue Nachricht“)</label>' +
+    (online() && pushAn ? '<button type="button" class="knopf breit" onclick="pushTest()">Testnachricht senden</button>' : "") + '</div>';
+  {
+    const st = stilGewaehlt(), wahl = [["K", "Klassisch", "mK", "JACKPOT"], ["A", "Diner & Jukebox", "mA", "Jackpot"], ["B", "Comic & Raster", "mB", "JACKPOT!"], ["C", "Neon-Motel", "mC", "Jackpot"]];
+    h += '<div class="karte"><h3>Aussehen</h3><div class="stilwahl">' + wahl.map(w => '<button type="button" class="' + (st === w[0] ? "an" : "") + '" onclick="stilSetzen(\'' + w[0] + '\')"><div class="muster ' + w[2] + '">' + w[3] + '</div>' + w[1] + '</button>').join("") +
+      '</div><p class="hinweis">Gilt nur auf diesem Handy, jeder kann sich seinen Stil aussuchen. Die Farben wechseln mit der Jahreszeit.</p>' +
+      '<label class="schalter"><span class="sw"><input type="checkbox"' + (nachtAn() ? " checked" : "") + ' onchange="nachtSetzen(this.checked)"><i></i></span>Abends automatisch Neon-Motel (21–7 Uhr)</label>' +
+      '<label class="schalter"><span class="sw"><input type="checkbox"' + (dekoAn() ? " checked" : "") + ' onchange="dekoSetzen(this.checked)"><i></i></span>Jahreszeit im Hintergrund (' + (SAISON_ZEICHEN[document.documentElement.dataset.saison] || ["❄️"])[0] + ')</label>' +
+      (TEST ? '<div class="knopfreihe">' + [["fr", "🌸"], ["so", "☀️"], ["he", "🍂"], ["wi", "❄️"]].map(x => '<button type="button" class="knopf' + (document.documentElement.dataset.saison === x[0] ? " an" : "") + '" onclick="saisonTest(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div><p class="hinweis">TEST: Jahreszeit vorübergehend umschalten.</p>' : "") + '</div>';
+  }
+  h += '<div class="karte"><h3>Sicherheit</h3><div class="knopfreihe"><button type="button" class="knopf" onclick="pinAendern()">PIN ändern</button><button type="button" class="knopf" onclick="sperren()">Jetzt sperren</button></div><p class="hinweis">Nach 3 Minuten im Hintergrund sperrt sich die App.</p>' + bioKarte() + '</div>';
+  {
+    const alle = [...new Set(S.aufgaben.map(a => a.bild || String(a.nr).padStart(3, "0")))], gesp = alle.filter(b => KLEIN[b]).length;
+    h += '<div class="karte"><h3>Bilder</h3><p class="hinweis" style="margin:0">' + gesp + ' von ' + alle.length + ' Bildern sind verkleinert auf diesem Handy gespeichert und erscheinen sofort.</p>' +
+      '<div class="knopfreihe"><button type="button" class="knopf" onclick="bilderAlleLaden()">Alle Bilder jetzt laden</button><button type="button" class="knopf" onclick="bilderNeu()">Bilder neu laden</button></div>' +
+      '<p class="hinweis">Neu hochgeladene Bilder erscheinen, sobald ihr die App neu öffnet, oder sofort mit „Alle Bilder jetzt laden“. „Bilder neu laden“ braucht ihr nur, wenn ein Bild im Repo ausgetauscht wurde.</p></div>';
+  }
+  h += '<div class="karte"><h3>Aufgaben exportieren</h3><p class="hinweis" style="margin:0">Alle gespeicherten Aufgaben mit ihren Kategorien. Die JSON-Datei lässt sich in der anderen Version (TEST oder LIVE) wieder importieren, die CSV-Datei öffnet sich als Tabelle.</p>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" onclick="exportieren(\'json\')">Als JSON</button><button type="button" class="knopf" onclick="exportieren(\'csv\')">Als Tabelle (CSV)</button></div><p class="hinweis">Die Datei ist <b>nicht verschlüsselt</b>. Nur aufs Handy, nicht ins Repo, und nach dem Import löschen.</p></div>';
+  h += '<div class="karte"><h3>Aufgaben importieren</h3><p class="hinweis" style="margin:0">Eine Aufgabenliste (JSON, CSV oder Text) übernehmen. Was schon vorhanden ist, wird übersprungen. Danach gilt die Liste für euch beide.</p><div class="knopfreihe"><label class="knopf">Datei auswählen …<input type="file" accept=".json,.csv,.txt" style="display:none" onchange="importieren(this)"></label></div></div>';
+  h += '<div class="karte"><h3>Sicherung</h3><p class="hinweis" style="margin:0">Verschlüsselt, nur mit eurer PIN lesbar.</p><div class="knopfreihe"><button type="button" class="knopf" onclick="sicherungLaden()">Sicherung herunterladen</button><label class="knopf">Sicherung einspielen<input type="file" accept=".json" style="display:none" onchange="sicherungEinspielen(this)"></label></div></div>';
+  if (TEST) {
+    h += '<div class="karte" id="testWerkzeug" style="border-color:rgba(233,135,58,.6)"><h3 style="color:var(--test)">TEST-Werkzeuge</h3>' +
+      '<label class="feld">Ansicht als (Partner-Simulation)</label><div class="modus" style="margin:0"><button type="button" class="' + (ichP() === "A" ? "an" : "") + '" onclick="simSetzen(\'A\')">' + esc(name("A")) + ' (A)</button><button type="button" class="' + (ichP() === "B" ? "an" : "") + '" onclick="simSetzen(\'B\')">' + esc(name("B")) + ' (B)</button></div>' +
+      '<label class="feld">Test-Zeit: <b>' + datumZeit(NOW()) + '</b> · ' + JZ[jahreszeit()].join(" ") + '</label><div class="knopfreihe">' +
+      [[3600e3, "+1 Std"], [6 * 3600e3, "+6 Std"], [TAG, "+1 Tag"], [7 * TAG, "+1 Woche"], [42 * TAG, "+6 Wochen"], [91 * TAG, "+1 Jahreszeit"]].map(z => '<button type="button" class="knopf" onclick="zeitPlus(' + z[0] + ')">' + z[1] + '</button>').join("") +
+      '<button type="button" class="knopf" onclick="zeitPlus(0)">Echte Zeit</button></div>' +
+      '<label class="feld">Daten</label><div class="knopfreihe"><button type="button" class="knopf" onclick="demoAufgaben()">16 Beispiel-Aufgaben laden</button><button type="button" class="knopf" onclick="demoErlebnisse()">Beispiel-Erlebnisse erzeugen</button>' +
+      '<button type="button" class="knopf" onclick="testCredits()">+5 Credits</button><button type="button" class="knopf" onclick="testGratis()">Gratis-Drehs zurück</button>' +
+      '<button type="button" class="knopf" onclick="testReset()" style="border-color:var(--rot)">Alles zurücksetzen</button></div>' +
+      '<label class="feld">Gemeinsamer Modus: Partner spielen</label><div class="knopfreihe">' +
+      '<button type="button" class="knopf" onclick="simDa()">Partner ist da</button><button type="button" class="knopf" onclick="simDreht()">Partner dreht</button>' +
+      [1, 2, 3].map(i => '<button type="button" class="knopf" onclick="simTippt(' + i + ')">Partner tippt ' + i + '</button>').join("") + '</div></div>';
+  }
+  m.innerHTML = h;
+}
+function namenSpeichern() { S.namen[ichP()] = $("nameIch").value.trim().slice(0, 30); S.namen[partnerP()] = $("namePa").value.trim().slice(0, 30); speichern(); zeichne(); toast("Namen gespeichert ✓"); kSenden(); }
+// ---- Kategorien verwalten (Entwurf KE, gespeichert wird für beide) ----
+let KE = null;
+function katEntwurf() { if (!KE) KE = JSON.parse(JSON.stringify(S.kategorien)); return KE; }
+function katKarte() {
+  const liste = KE || S.kategorien, anz = id => S.aufgaben.filter(a => hatKat(a, id)).length, aktiv = liste.filter(k => !k._weg);
+  return '<div class="karte" id="katKarte"><h3>Kategorien</h3><p class="hinweis" style="margin:0 0 8px">Beliebig viele. Tippe auf das Symbol, um Symbol und Farbe zu ändern.</p>' + liste.map((k, i) => {
+    if (k._weg) return '<div class="katedit weg"><div class="katedit-kopf"><span class="katpunkt" style="background:' + k.farbe + '">' + k.zeichen + '</span><s style="flex:1">' + esc(k.name) + '</s><button type="button" class="link" onclick="katRueck(' + i + ')">doch behalten</button></div>' +
+      (anz(k.id) ? '<label class="feld">' + anz(k.id) + ' Aufgaben verschieben nach</label><select onchange="KE[' + i + '].ziel=this.value">' + aktiv.map(x => '<option value="' + x.id + '"' + (k.ziel === x.id ? " selected" : "") + '>' + x.zeichen + " " + esc(x.name) + '</option>').join("") + '</select>' : "") + '</div>';
+    return '<div class="katedit"><div class="katedit-kopf"><button type="button" class="katpunkt gross" style="background:' + k.farbe + '" onclick="katSymbolBlatt(' + i + ')" aria-label="Symbol und Farbe">' + k.zeichen + '</button>' +
+      '<input type="text" value="' + esc(k.name) + '" maxlength="40" oninput="katEntwurf()[' + i + '].name=this.value">' +
+      '<button type="button" class="rund klein" onclick="katSchieben(' + i + ',-1)"' + (i === 0 ? " disabled" : "") + ' aria-label="nach oben">↑</button><button type="button" class="rund klein" onclick="katSchieben(' + i + ',1)"' + (i === liste.length - 1 ? " disabled" : "") + ' aria-label="nach unten">↓</button><button type="button" class="rund klein" onclick="katWeg(' + i + ')" aria-label="löschen">✕</button></div>' +
+      '<small class="hinweis" style="margin-left:52px">' + anz(k.id) + (anz(k.id) === 1 ? " Aufgabe" : " Aufgaben") + '</small></div>';
+  }).join("") + '<button type="button" class="knopf breit" onclick="katNeu()">＋ Neue Kategorie</button>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" onclick="KE=null;katKarteNeu()">Verwerfen</button><button type="button" class="knopf gold" style="flex:1" onclick="katSpeichern()">Kategorien für alle speichern</button></div></div>';
+}
+function katKarteNeu() { const c = $("katKarte"); if (c) c.outerHTML = katKarte(); }
+function katSchieben(i, d) { const L = katEntwurf(), j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; katKarteNeu(); }
+function katWeg(i) {
+  const L = katEntwurf(), k = L[i];
+  if (L.filter(x => !x._weg).length <= 1) { toast("Mindestens eine Kategorie braucht es.", true); return; }
+  if (!S.kategorien.some(x => x.id === k.id)) L.splice(i, 1);
+  else { k._weg = true; k.ziel = L.find(x => !x._weg && x.id !== k.id).id; }
+  katKarteNeu();
+}
+function katRueck(i) { const k = katEntwurf()[i]; delete k._weg; delete k.ziel; katKarteNeu(); }
+function katNeu() {
+  const L = katEntwurf(), n = L.length;
+  const frei = (liste, feld) => liste.find(x => !L.some(k => k[feld] === x)) || liste[n % liste.length];   // noch unbenutztes Symbol und Farbe
+  L.push({ id: neueKatId(), name: "", zeichen: frei(KAT_SYMBOLE, "zeichen"), farbe: frei(KAT_FARBEN, "farbe") });
+  katKarteNeu();
+  setTimeout(() => { const f = document.querySelectorAll("#katKarte .katedit:not(.weg) input"); if (f.length) { f[f.length - 1].placeholder = "Name der Kategorie"; f[f.length - 1].focus(); } }, 50);
+}
+function katSymbolBlatt(i) {
+  const k = katEntwurf()[i];
+  blatt('<h3><span class="katpunkt gross" style="background:' + k.farbe + ';display:inline-grid;vertical-align:middle;margin-right:8px">' + k.zeichen + '</span>' + esc(k.name || "Neue Kategorie") + '</h3>' +
+    '<label class="feld">Symbol</label><div class="symbolraster">' + KAT_SYMBOLE.map(z => '<button type="button" class="' + (z === k.zeichen ? "an" : "") + '" onclick="katEntwurf()[' + i + '].zeichen=\'' + z + '\';katSymbolBlatt(' + i + ')">' + z + '</button>').join("") + '</div>' +
+    '<label class="feld">Farbe</label><div class="farbraster">' + KAT_FARBEN.map(f => '<button type="button" class="' + (f === k.farbe ? "an" : "") + '" style="background:' + f + '" onclick="katEntwurf()[' + i + '].farbe=\'' + f + '\';katSymbolBlatt(' + i + ')" aria-label="Farbe"></button>').join("") + '</div>' +
+    '<button type="button" class="knopf gold breit" onclick="blattZu();katKarteNeu()">Fertig</button>');
+}
+async function katSpeichern() {
+  const L = katEntwurf();
+  if (L.some(k => !k._weg && !String(k.name || "").trim())) { toast("Jede Kategorie braucht einen Namen.", true); return; }
+  const bleiben = L.filter(k => !k._weg).map(k => ({ id: k.id, name: k.name.trim().slice(0, 40), zeichen: k.zeichen, farbe: k.farbe }));
+  const umzug = {}; L.filter(k => k._weg).forEach(k => { umzug[k.id] = k.ziel || bleiben[0].id; });
+  const umsetzen = a => { const alt = katsVon(a); if (!alt.some(k => umzug[k])) return false; a.kats = [...new Set(alt.map(k => umzug[k] || k))]; delete a.kat; return true; };
+  const verschoben = S.aufgaben.filter(umsetzen);
+  Object.values(ENTWURF).forEach(umsetzen);
+  S.kategorien = bleiben; KE = null; speichern(); zeichne();
+  toast("Kategorien gespeichert ✓" + (verschoben.length ? " · " + verschoben.length + " Aufgaben verschoben" : ""));
+  if (!online()) return;
+  const recs = [{ typ: "k", id: "paar", enc: await aesEnc(SCHLUESSEL, { kategorien: S.kategorien, namen: S.namen }) }];
+  for (const a of verschoben) recs.push({ typ: "a", id: a.id, basis: a.v || 0, enc: await aesEnc(SCHLUESSEL, aufgabeInhalt(a)) });
+  try { await schreibAntwort(await api("schreiben", { recs: recs })); } catch (e) { opMerken("schreiben", { recs: recs }); }
+  repoSichern();
+}
+function pushSetzen(k, an) {
+  const o = lsGet(P + "push-" + ichP(), {}); o[k] = !!an; lsSet(P + "push-" + ichP(), o);
+  if (online() && lsGet(P + "pushan", false)) api("pushprefs", { prefs: o }).catch(() => toast("Konnte gerade nicht gespeichert werden.", true));
+}
+async function pushUmschalten(an, el) {
+  try {
+    const rollen = Object.keys(GERAET.tok || {});
+    if (an) {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) throw new Error("Mitteilungen gibt es nur in der App vom Home-Bildschirm.");
+      const p = await Notification.requestPermission();
+      if (p !== "granted") throw new Error("Mitteilungen sind nicht erlaubt. Das lässt sich in den Handy-Einstellungen unter Mitteilungen ändern.");
+      const reg = await navigator.serviceWorker.ready;
+      const key = ((await (await fetch(WURL + "/vapid")).json()) || {}).key;
+      if (!key) throw new Error("Im Worker fehlt noch der Push-Schlüssel.");
+      let s = await reg.pushManager.getSubscription();
+      if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uD(key) });
+      for (const r of rollen) await api("push", { sub: s.toJSON(), prefs: lsGet(P + "push-" + r, {}) }, r);
+      lsSet(P + "pushan", true); toast("Mitteilungen sind an ✓");
+    } else {
+      for (const r of rollen) { try { await api("pushaus", {}, r); } catch (e) {} }
+      lsSet(P + "pushan", false); toast("Mitteilungen sind aus.");
+    }
+  } catch (e) { if (el) el.checked = !an; toast(e.message || "Das hat gerade nicht geklappt.", true); }
+  zeichne();
+}
+function pushTest() { api("pushtest", {}).then(() => toast("Die Testnachricht ist unterwegs.")).catch(e => toast(e.status === 429 ? "Bitte einen Moment warten." : (e.message || "Nicht möglich."), true)); }
+async function einladen() {
+  try {
+    const r = await api("einladen", {});
+    const code = "JFU1." + GERAET.paar + "." + r.code + "." + b64uE(b64d(GERAET.k));
+    blatt('<h3>Partner-Gerät koppeln</h3><p style="line-height:1.6">Schick diesen Code direkt an ' + esc(name(r.fuer)) + '. Dort die App vom Home-Bildschirm öffnen, „Mit dem Gerät meines Partners koppeln“ wählen und den Code einfügen.</p>' +
+      '<textarea id="koppelCode" readonly style="min-height:90px;font-family:Menlo,monospace;font-size:.75rem">' + esc(code) + '</textarea>' +
+      '<div class="knopfreihe"><button type="button" class="knopf gold" onclick="kopieren($(\'koppelCode\').value)">Kopieren</button>' + (navigator.share ? '<button type="button" class="knopf" onclick="navigator.share({text:$(\'koppelCode\').value}).catch(()=>{})">Teilen …</button>' : "") + '</div>' +
+      '<p class="hinweis">Gilt 10 Minuten und nur einmal. Der Code enthält euren Schlüssel, darum nur direkt an deinen Partner schicken. Ein neuer Code ersetzt ein altes Gerät auf der anderen Seite.</p><button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
+  } catch (e) { toast(e.message || "Das hat gerade nicht geklappt.", true); }
+}
+function kopieren(t) { const ok = () => toast("Kopiert ✓"); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => toast("Kopieren nicht möglich.", true)); else toast("Kopieren nicht möglich.", true); }
+// TEST: Aktionen der anderen Rolle auslösen, ohne die Ansicht zu wechseln
+function simRolleOk() { const pa = partnerP(); if (online() && !(GERAET.tok && GERAET.tok[pa])) { toast("Das geht nur, wenn beide Rollen auf diesem Gerät liegen.", true); return null; } return pa; }
+async function simDa() {
+  const pa = simRolleOk(); if (!pa) return;
+  if (online()) { try { await api("gstatus", {}, pa); await gemHolen(); toast("Partner ist für 15 Sekunden „da“."); } catch (e) { toast(e.message, true); } }
+  else { SIM_DA = !SIM_DA; toast(SIM_DA ? "Partner ist jetzt „da“." : "Partner ist jetzt weg."); zeichne(); }
+}
+async function simDreht() {
+  const pa = simRolleOk(); if (!pa) return;
+  const pool = poolIds(katWahl(), topWahl(), wunschWahl()); if (!pool.length) { toast("Für die Auswahl ist nichts dabei.", true); return; }
+  const w = ziehen(pool, false);
+  if (online()) { try { const r = await api("gdrehen", { tag: tagKey(), walzen: w }, pa); if (!r.ok) { toast("Keine Credits mehr.", true); return; } await gemHolen(); } catch (e) { toast(e.message, true); return; } }
+  else { S.gem.g = { tag: tagKey(), walzen: w, von: pa, ts: NOW(), nr: ((S.gem.g && S.gem.g.nr) || 0) + 1, tipp: {}, einig: null }; speichern(); }
+  toast("Partner hat gedreht."); location.hash = "#slots"; gemZeigen();
+}
+async function simTippt(i) {
+  const pa = simRolleOk(); if (!pa) return;
+  const g = gErgebnis(); if (!g) { toast("Es gibt noch kein gemeinsames Ergebnis.", true); return; }
+  const ids = [...new Set(g.walzen)], aid = ids[i - 1]; if (!aid) { toast("Diese Option gibt es nicht.", true); return; }
+  if (online()) { try { await api("gtipp", { nr: g.nr, aid: aid }, pa); await gemHolen(); } catch (e) { toast(e.message, true); return; } }
+  else { g.tipp = g.tipp || {}; g.tipp[pa] = aid; g.einig = gEinig(g); speichern(); }
+  toast("Partner hat Option " + i + " angetippt (still)."); zeichne();
+}
+function simSetzen(p) { if (!simMoeglich(p)) { toast("Diese Rolle liegt auf dem anderen Gerät.", true); return; } localStorage.setItem(P + "sim", p); liveStop(); zeichne(); toast("Ansicht: " + name(p)); sync(); }
+function zeitPlus(ms) { lsSet(P + "zeit", ms ? zeitVersatz() + ms : 0); zeichne(); toast("Test-Zeit: " + datumZeit(NOW())); }
+function testCredits() { if (online()) api("test", { plus: 5 }).then(() => sync()).catch(e => toast(e.message, true)); else { S.credits += 5; speichern(); zeichne(); } }
+function testGratis() { if (online()) api("test", { gratisReset: true }).then(() => sync()).catch(e => toast(e.message, true)); else { S.gratis = {}; speichern(); zeichne(); } }
+async function testReset() {
+  if (!confirm("Alle TEST-Daten löschen" + (online() ? " (auch beim Worker, für beide Geräte)" : "") + "?")) return;
+  if (online()) { try { await api("test", { loeschen: true }); } catch (e) {} }
+  Object.keys(localStorage).filter(k => k.indexOf(P) === 0).forEach(k => localStorage.removeItem(k)); location.hash = ""; location.reload();
+}
+async function demoAufgaben() {
+  const vorher = S.aufgaben.length;
+  demoAufgabenLokal();
+  if (!online()) return;
+  const neu = S.aufgaben.slice(vorher), recs = [];
+  for (const a of neu) recs.push({ typ: "a", id: a.id, basis: 0, enc: await aesEnc(SCHLUESSEL, aufgabeInhalt(a)) });
+  try { await schreibAntwort(await api("schreiben", { recs: recs })); } catch (e) { opMerken("schreiben", { recs: recs }); }
+}
+function demoAufgabenLokal() {
+  let n = 0;
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 4; j++) {
+    const nr = S.naechsteNr++;
+    S.aufgaben.push({ id: "a" + String(nr).padStart(3, "0") + "d", nr: nr, kats: [S.kategorien[k % S.kategorien.length].id].concat(j === 0 ? [S.kategorien[(k + 1) % S.kategorien.length].id] : []), text: "Beispielaufgabe " + nr + " (" + S.kategorien[k % S.kategorien.length].name + "): Hier steht später der neu formulierte Text der Aufgabe.", jz: j === 3 ? [1, 1, 1, 0] : [1, 1, 1, 1], bild: String(nr).padStart(3, "0"), pausiert: false, v: 1, geaendert: NOW(), von: "A" });
+    n++;
+  }
+  speichern(); zeichne(); toast(n + " Beispiel-Aufgaben geladen (je eine ohne Winter).");
+}
+async function demoErlebnisse() {
+  const a = S.aufgaben.slice(0, 9); if (a.length < 9) { toast("Bitte zuerst Beispiel-Aufgaben laden.", true); return; }
+  if (online() && !(GERAET.tok.A && GERAET.tok.B)) { toast("Das geht nur, wenn beide Rollen auf diesem Gerät liegen.", true); return; }
+  const muster = [[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 0], [0, 1], [-1, -1], [1, -1]], neu = [];
+  a.forEach((x, i) => { const e = { id: "e" + Date.now().toString(36) + i, aufgabe: x.id, am: NOW() - (20 - i) * TAG, von: "A", wieder: i === 0 ? { A: true } : {}, belohnt: true, best: { A: true, B: true } }; S.erlebnisse.push(e); S.bew[e.id] = { A: muster[i][0], B: muster[i][1] }; neu.push(e); });
+  speichern(); zeichne();
+  if (online()) {
+    toast("Wird an den Worker gesendet …");
+    try {
+      const recs = []; for (const e of neu) recs.push({ typ: "e", id: e.id, basis: 0, enc: await aesEnc(SCHLUESSEL, { aufgabe: e.aufgabe, am: e.am }) });
+      await api("schreiben", { recs: recs });
+      for (const e of neu) await api("bestaetigen", { eid: e.id }, "B");
+      for (const e of neu) {
+        for (const p of ["A", "B"]) await api("bewerten", { eid: e.id, enc: await aesEnc(SCHLUESSEL, { w: S.bew[e.id][p], wieder: !!e.wieder[p] }) }, p);
+        const b = S.bew[e.id]; await api("belohnen", { eid: e.id, art: b.A === 1 && b.B === 1 ? "top" : (b.A + b.B === 1 && b.A >= 0 && b.B >= 0) ? "match" : "sonst", ohne: true });
+      }
+      await sync();
+    } catch (x) { toast("Senden hat nicht geklappt: " + x.message, true); return; }
+  }
+  toast("9 Erlebnisse: 5 Top-Matches, 2 Matches, 1× 👎👎, 1× verschieden.");
+}
+function importieren(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      let liste = [], katVorlage = [];
+      if (/\.json$/i.test(f.name)) {
+        const j = JSON.parse(r.result), arr = Array.isArray(j) ? j : (j.aufgaben || j.tasks || j.items || []);
+        if (!Array.isArray(j) && Array.isArray(j.kategorien)) katVorlage = j.kategorien.filter(k => k && k.name);
+        arr.forEach(x => { if (typeof x === "string") liste.push({ text: x }); else if (x && typeof x === "object") liste.push({ text: x.text || x.aufgabe || x.title || x.name || x.description || "", kat: x.kats !== undefined ? x.kats : x.kat !== undefined ? x.kat : (x.kategorie !== undefined ? x.kategorie : x.category), jz: x.jz, nr: x.nr, bild: x.bild, pausiert: x.pausiert }); });
+      } else {
+        String(r.result).split(/\r?\n/).forEach(z => { z = z.trim(); if (!z) return; const t = z.split(/;|\t/); liste.push({ text: t[0].replace(/^"|"$/g, ""), kat: t[1] }); });
+      }
+      // Kategorie nach Nummer oder Name; ein unbekannter Name legt eine neue Kategorie an
+      let katNeuAngelegt = false;
+      const katIdx = k => {
+        const L = S.kategorien; if (k === undefined || k === null || String(k).trim() === "") return L[0].id;
+        const n = Number(k); if (Number.isInteger(n) && n >= 1 && n <= L.length) return L[n - 1].id;
+        const t = String(k).trim(), tl = t.toLowerCase();
+        const f = L.find(x => x.name.toLowerCase() === tl) || (katVorlage.length ? null : L.find(x => x.name.toLowerCase().indexOf(tl) >= 0));
+        if (f) return f.id;
+        const v = katVorlage.find(x => String(x.name).trim().toLowerCase() === tl);
+        const neu = { id: neueKatId(), name: t.slice(0, 40), zeichen: (v && v.zeichen) || KAT_SYMBOLE[L.length % KAT_SYMBOLE.length], farbe: (v && /^#[0-9a-f]{6}$/i.test(v.farbe || "") && v.farbe) || KAT_FARBEN[L.length % KAT_FARBEN.length] };
+        L.push(neu); katNeuAngelegt = true; return neu.id;
+      };
+      // Noch leere App (z. B. frisch eingerichtetes LIVE): Kategorien genau wie in der Datei übernehmen
+      if (katVorlage.length && !S.aufgaben.length) { S.kategorien = katVorlage.map((v, i) => ({ id: neueKatId() + i, name: String(v.name).trim().slice(0, 40), zeichen: v.zeichen || KAT_SYMBOLE[i % KAT_SYMBOLE.length], farbe: /^#[0-9a-f]{6}$/i.test(v.farbe || "") ? v.farbe : KAT_FARBEN[i % KAT_FARBEN.length] })); katNeuAngelegt = true; }
+      katVorlage.forEach(v => katIdx(v.name));
+      const jzWert = j => Array.isArray(j) && j.length === 4 ? j.map(v => v ? 1 : 0) : [1, 1, 1, 1];
+      liste = liste.filter(x => String(x.text).trim());
+      if (!liste.length) { toast("In der Datei wurden keine Aufgaben gefunden.", true); return; }
+      // Gleicher Text schon vorhanden: nicht doppelt anlegen
+      const da = new Set(S.aufgaben.map(a => String(a.text).trim()));
+      const doppelt = liste.filter(x => da.has(String(x.text).trim())).length;
+      liste = liste.filter(x => !da.has(String(x.text).trim()));
+      if (!liste.length) { if (katNeuAngelegt) { speichern(); zeichne(); kSenden(); } toast("Alle " + doppelt + " Aufgaben sind schon vorhanden.", true); return; }
+      if (!confirm(liste.length + " Aufgaben übernehmen?" + (doppelt ? " (" + doppelt + " sind schon vorhanden und werden übersprungen.)" : ""))) return;
+      const vergeben = new Set(S.aufgaben.map(a => a.nr));
+      const vorher = S.aufgaben.length;
+      setTimeout(async () => { if (!online()) return; const recs = []; for (const a of S.aufgaben.slice(vorher)) recs.push({ typ: "a", id: a.id, basis: 0, enc: await aesEnc(SCHLUESSEL, aufgabeInhalt(a)) }); try { await schreibAntwort(await api("schreiben", { recs: recs })); repoSichern(); } catch (e) { opMerken("schreiben", { recs: recs }); } }, 0);
+      liste.forEach(x => {
+        let nr = Number(x.nr);
+        if (!Number.isInteger(nr) || nr < 1 || vergeben.has(nr)) nr = Math.max(S.naechsteNr, ...[...vergeben].map(n => (n || 0) + 1), 1);
+        vergeben.add(nr); S.naechsteNr = Math.max(S.naechsteNr, nr + 1);
+        S.aufgaben.push({ id: "a" + String(nr).padStart(3, "0") + Date.now().toString(36).slice(-3), nr: nr, kats: [...new Set((Array.isArray(x.kat) ? x.kat : String(x.kat === undefined || x.kat === null ? "" : x.kat).split("|")).map(katIdx))], text: String(x.text).trim(), jz: jzWert(x.jz), bild: x.bild ? String(x.bild).slice(0, 12) : String(nr).padStart(3, "0"), pausiert: !!x.pausiert, v: 1, geaendert: NOW(), von: ichP() });
+      });
+      speichern(); zeichne(); toast(liste.length + " Aufgaben übernommen ✓"); if (katNeuAngelegt) kSenden();
+    } catch (e) { toast("Die Datei konnte nicht gelesen werden.", true); }
+    inp.value = "";
+  };
+  r.readAsText(f);
+}
+function exportieren(art) {
+  if (Object.keys(ENTWURF).length) toast("Hinweis: Noch nicht gespeicherte Änderungen sind nicht dabei.");
+  const liste = S.aufgaben.slice().sort((x, y) => x.nr - y.nr), heute = new Date(NOW()).toISOString().slice(0, 10);
+  if (art === "json") {
+    herunterladen("jackpot-aufgaben-" + (TEST ? "test" : "live") + "-" + heute + ".json", JSON.stringify({ art: "jackpot-aufgaben", v: 2, stand: heute,
+      kategorien: S.kategorien.map(k => ({ name: k.name, zeichen: k.zeichen, farbe: k.farbe })),
+      aufgaben: liste.map(a => ({ nr: a.nr, text: a.text, kats: katsVon(a).map(id => kat(id).name), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert })) }, null, 1));
+  } else {
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const zeilen = [["Nr", "Text", "Kategorien", "Frühling", "Sommer", "Herbst", "Winter", "Bild", "Pausiert"].join(";")].concat(liste.map(a => [a.nr, q(a.text), q(katNamen(a)), a.jz[0] ? "x" : "", a.jz[1] ? "x" : "", a.jz[2] ? "x" : "", a.jz[3] ? "x" : "", a.bild, a.pausiert ? "x" : ""].join(";")));
+    herunterladen("jackpot-aufgaben-" + (TEST ? "test" : "live") + "-" + heute + ".csv", "\ufeff" + zeilen.join("\r\n"), "text/csv");
+  }
+  toast(liste.length + " Aufgaben exportiert.");
+}
+function herunterladen(name, text, typ) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: typ || "application/json" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+async function sicherungLaden() { await spJetzt(); herunterladen("jackpot-sicherung-" + (TEST ? "test" : "live") + ".json", JSON.stringify({ art: "jackpot-sicherung", v: 1, geraet: lsGet(P + "geraet", null), daten: lsGet(P + "daten", null) })); toast("Sicherung heruntergeladen."); }
+function sicherungEinspielen(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result); if (!d || d.art !== "jackpot-sicherung" || !d.geraet || !d.daten) throw 0; if (!confirm("Den Stand dieses Geräts durch die Sicherung ersetzen? Danach gilt die PIN aus der Sicherung.")) return; lsSet(P + "geraet", d.geraet); lsSet(P + "daten", d.daten); localStorage.removeItem(P + "bio"); S = null; SCHLUESSEL = null; sperreZeigen("pin"); } catch (e) { toast("Die Datei passt nicht.", true); } inp.value = ""; };
+  r.readAsText(f);
+}
+
+// ---------- How-To ----------
+function hilfeSeite(m) {
+  m.innerHTML = '<h2>So funktioniert\'s</h2><p class="unter">Nichts wird fällig. Nichts muss. Alles darf.</p><div class="karte hilfe">' +
+    '<h3>🎰 Die Slots</h3><p>Wählt oben eine oder mehrere Kategorien und dreht. Drei verschiedene Bilder heißt drei Optionen, zwei gleiche heißt zwei, drei gleiche heißt: Die Walzen sind sich einig.</p>' +
+    '<p>Jeder von euch hat jeden Tag einen Gratis-Dreh (neu ab 6 Uhr früh), und nach jedem gemeinsam bestätigten Erlebnis gibt es wieder einen. Nur wer nachdreht, weil nichts Passendes dabei war, zahlt einen Credit aus eurem gemeinsamen Topf.</p>' +
+    '<h3>👀 Gemeinsam</h3><p>Oben auf „Gemeinsam“ tippen: Dann dreht ihr zusammen. Was einer dreht, sieht der andere sofort, die Walzen laufen bei beiden. Ihr wählt die Kategorien gemeinsam, und jeden Tag gibt es dafür einen eigenen gemeinsamen Gratis-Dreh. Bei den Optionen tippt jeder still „Das wär was“. Tippt ihr dieselbe an, zeigt die App: Ihr seid euch einig.</p>' +
+    '<h3>🤫 Überraschung</h3><p>Was du ziehst, sieht dein Gegenüber nicht. Erst wenn ihr eine Aufgabe erlebt habt, taucht sie bei euch beiden auf. Was ihr nicht erlebt, verschwindet still – ganz ohne offene Liste.</p>' +
+    '<h3>✓ Erlebt und bewertet</h3><p>Einer tippt „Haben wir erlebt“, der andere bestätigt mit „Stimmt“. Erst dann zählt es, und ihr habt wieder einen Gratis-Dreh.</p><p>Danach bewertet jeder für sich: 👍 😐 👎. Die Bewertung des anderen bleibt verdeckt, bis ihr beide bewertet habt. Mit „♥ Das will ich wieder“ könnt ihr euch etwas merken.</p>' +
+    '<h3>🪙 Credits</h3><p>Habt ihr beide eine erlebte Aufgabe bewertet, gibt es 1 Credit. Ist es ein Top-Match, gibt es 3.</p>' +
+    '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie.</p>' +
+    '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile. Ist die Hälfte erlebt, kommen die ältesten nach und nach zurück. Top-Matches sind nach ein paar Wochen von selbst wieder dabei.</p>' +
+    '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht. Mit 🌙 ruhen die Walzen für euch beide bis morgen früh, ohne Begründung. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
+    '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
+    '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide.</p>' +
+    '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
+    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird.</p></div>';
+}
+
+// ---------- Blatt ----------
+// Ein neues Fenster beginnt immer oben; wird dasselbe Fenster nur neu gezeichnet, bleibt die Position
+let BLATT_KOPF = "";
+function blatt(html) {
+  const b = $("blatt"), ov = $("blattOv"), kopf = html.slice(0, 50), neu = !ov.classList.contains("an") || kopf !== BLATT_KOPF;
+  b.innerHTML = html; ov.classList.add("an"); BLATT_KOPF = kopf;
+  if (neu) b.scrollTop = 0;
+}
+function blattZu() { $("blattOv").classList.remove("an"); }
+
+// ================= Sperre, Einrichtung, PIN =================
+let PIN_EIN = "", PIN_MODUS = "", PIN_ERST = "", PIN_BUSY = false, SETUP_NAME = "", SETUP_CODE = "", SETUP_BEIDE = false, KOPPELN = false, KOPPEL_CODE = "";
+(function () { const m = /^#k=(JFU1\.[A-Za-z0-9_.-]+)$/.exec(location.hash); if (m) { KOPPEL_CODE = m[1]; KOPPELN = true; history.replaceState(null, "", location.pathname); } })();
+async function setupPruefen() {
+  SETUP_CODE = $("spSetup").value; SETUP_BEIDE = !!($("spBeide") && $("spBeide").checked);
+  if (!SETUP_CODE) { spSub("Bitte den Code eingeben."); return; }
+  spSub("Prüfe …");
+  try { const r = await fetch(WURL + "/paar/pruefen", { method: "POST", headers: { "X-Setup": SETUP_CODE } }); if (r.status === 401) { spSub("Der Code passt nicht."); return; } if (!r.ok) throw 0; }
+  catch (e) { spSub("Der Worker ist gerade nicht erreichbar."); return; }
+  sperreZeigen("neu1");
+}
+function koppelCodePruefen() {
+  const c = ($("spCode").value || "").trim().replace(/^.*#k=/, "");
+  const t = c.split(".");
+  if (t.length !== 4 || t[0] !== "JFU1" || !/^[A-Za-z0-9_-]{16,64}$/.test(t[1]) || !t[2] || t[3].length < 40) { spSub("Der Code sieht nicht vollständig aus."); return; }
+  KOPPEL_CODE = c; sperreZeigen("name");
+}
+function padHtml() {
+  return '<div class="cs-punkte" id="csPunkte">' + '<span class="cs-punkt"></span>'.repeat(4) + '</div><div class="cs-pad">' +
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button type="button" class="cs-taste" data-k="' + n + '">' + n + '</button>').join("") +
+    '<button type="button" class="cs-taste leer" tabindex="-1"></button><button type="button" class="cs-taste" data-k="0">0</button><button type="button" class="cs-taste" data-k="x" aria-label="Löschen">⌫</button></div>';
+}
+const LOGO = '<div class="sp-logo"><i>♥</i><i>♥</i><i>♥</i></div>';
+function sperreZeigen(modus) {
+  const sp = $("sperre"), box = $("spBox");
+  sp.style.display = "flex"; sp.classList.remove("weg");
+  document.body.style.overflow = "hidden";
+  PIN_EIN = ""; PIN_MODUS = modus;
+  if (modus === "start") {
+    box.innerHTML = LOGO + '<h1 class="sp-titel">Jackpot für uns</h1><p class="sp-text">Euer gemeinsames Spiel. Nichts wird fällig, nichts muss. Dreht, wenn ihr Lust habt.</p>' +
+      '<button type="button" class="sp-knopf" onclick="KOPPELN=false;sperreZeigen(\'name\')">Neu einrichten</button>' +
+      '<button type="button" class="sp-knopf zweit"' + (WURL ? "" : " disabled") + ' onclick="KOPPELN=true;sperreZeigen(\'koppeln\')">Mit dem Gerät meines Partners koppeln</button>' +
+      '<label class="sp-knopf zweit" style="display:block;text-align:center;cursor:pointer">Sicherung einspielen<input type="file" accept=".json" style="display:none" onchange="sicherungEinspielen(this)"></label>' +
+      (WURL ? "" : '<p class="sp-text" style="font-size:.8rem;margin-top:8px;opacity:.7">Ohne Worker bleiben die Daten auf diesem Gerät. Im TEST spielt ihr dann beide Rollen hier.</p>');
+    return;
+  }
+  if (modus === "koppeln") {
+    box.innerHTML = LOGO + '<h1 class="sp-titel" style="font-size:1.5rem">Koppeln</h1><p class="sp-text">Füge den Code ein, den dein Partner unter Einstellungen → Kopplung erzeugt hat.</p>' +
+      '<textarea id="spCode" style="min-height:90px;font-family:Menlo,monospace;font-size:.75rem;background:rgba(255,255,255,.08);color:#f4ecd8;border:1px solid rgba(255,255,255,.2);border-radius:12px;width:100%;padding:10px" placeholder="JFU1.…">' + esc(KOPPEL_CODE) + '</textarea>' +
+      '<button type="button" class="sp-knopf" onclick="koppelCodePruefen()">Weiter</button><button type="button" class="sp-knopf zweit" onclick="sperreZeigen(\'start\')">Zurück</button><p class="sp-sub" id="spSub"></p>';
+    return;
+  }
+  if (modus === "name") {
+    box.innerHTML = LOGO + '<h1 class="sp-titel" style="font-size:1.5rem">Wie soll die App dich nennen?</h1><p class="sp-text">Ein Spitzname reicht. Er wird verschlüsselt gespeichert.</p>' +
+      '<input type="text" id="spName" maxlength="30" placeholder="Spitzname" autocomplete="off"><button type="button" class="sp-knopf" onclick="SETUP_NAME=$(\'spName\').value.trim();sperreZeigen(WURL && !KOPPELN ? \'code\' : \'neu1\')">Weiter</button>';
+    setTimeout(() => { const i = $("spName"); if (i) i.focus(); }, 60);
+    return;
+  }
+  if (modus === "code") {
+    box.innerHTML = LOGO + '<h1 class="sp-titel" style="font-size:1.5rem">Einrichtungscode</h1><p class="sp-text">Den Code habt ihr beim Einrichten des Workers festgelegt. Er wird nur dieses eine Mal gebraucht.</p>' +
+      '<input type="text" id="spSetup" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Einrichtungscode" style="-webkit-text-security:disc">' +
+      (TEST ? '<label class="schalter" style="justify-content:center;margin-top:12px"><span class="sw"><input type="checkbox" id="spBeide" checked><i></i></span>Beide Rollen auf diesem Gerät (zum Testen allein)</label>' : "") +
+      '<button type="button" class="sp-knopf" onclick="setupPruefen()">Weiter</button><p class="sp-sub" id="spSub"></p>';
+    return;
+  }
+  const sub = { neu1: "Wähle eine 4-stellige PIN", neu2: "Bitte noch einmal zur Bestätigung", pin: "Bitte gib deine PIN ein", aendern1: "Wähle deine neue PIN", aendern2: "Neue PIN noch einmal" }[modus];
+  box.innerHTML = LOGO + '<h1 class="sp-titel">Jackpot für uns</h1><p class="sp-sub" id="spSub">' + sub + '</p>' + padHtml() +
+    (modus === "pin" && bioDa() ? '<button type="button" class="sp-knopf zweit" onclick="bioEntsperren()">Mit Face ID entsperren</button>' : "") +
+    (modus.indexOf("aendern") === 0 ? '<button type="button" class="sp-knopf zweit" onclick="sperreWeg()">Abbrechen</button>' : "");
+  if (modus === "pin" && bioDa() && !document.hidden) setTimeout(() => bioEntsperren(true), 300);
+}
+function spSub(t) { const e = $("spSub"); if (e) e.textContent = t; }
+function punkte() { document.querySelectorAll("#csPunkte .cs-punkt").forEach((p, i) => p.classList.toggle("voll", i < PIN_EIN.length)); }
+function wackeln() { const pb = $("csPunkte"); if (!pb) return; pb.classList.add("falsch"); haptik(60); setTimeout(() => { pb.classList.remove("falsch"); PIN_EIN = ""; punkte(); }, 520); }
+$("spBox").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-k]"); if (b) padTaste(b.getAttribute("data-k")); });
+document.addEventListener("keydown", e => { if ($("sperre").style.display === "none" || !$("csPunkte")) return; if (/^[0-9]$/.test(e.key)) padTaste(e.key); else if (e.key === "Backspace") padTaste("x"); });
+function padTaste(k) {
+  if (PIN_BUSY) return;
+  if (k === "x") PIN_EIN = PIN_EIN.slice(0, -1); else if (PIN_EIN.length < 4) PIN_EIN += k;
+  punkte();
+  if (PIN_EIN.length === 4) setTimeout(pinFertig, 150);
+}
+async function pinFertig() {
+  const p = PIN_EIN;
+  if (PIN_MODUS === "neu1" || PIN_MODUS === "aendern1") { PIN_ERST = p; PIN_EIN = ""; PIN_MODUS = PIN_MODUS === "neu1" ? "neu2" : "aendern2"; spSub(PIN_MODUS === "neu2" ? "Bitte noch einmal zur Bestätigung" : "Neue PIN noch einmal"); punkte(); return; }
+  if (PIN_MODUS === "neu2" || PIN_MODUS === "aendern2") {
+    if (p !== PIN_ERST) { wackeln(); spSub("Die beiden PINs waren verschieden. Bitte neu wählen."); PIN_MODUS = PIN_MODUS === "neu2" ? "neu1" : "aendern1"; return; }
+    PIN_BUSY = true; spSub("Einen Moment …");
+    try {
+      if (PIN_MODUS === "neu2") { if (KOPPELN) await koppelnAusfuehren(SETUP_NAME, p); else await einrichten(SETUP_NAME, p); }
+      else { await schluesselEinpacken(p, GERAET); toast("Neue PIN gilt ab jetzt ✓"); }
+      PIN_BUSY = false; sperreWeg(); sync();
+    } catch (e) { PIN_BUSY = false; spSub((e && e.message) || "Das hat nicht geklappt. Bitte noch einmal."); PIN_MODUS = PIN_MODUS === "neu2" ? "neu1" : "aendern1"; PIN_EIN = ""; punkte(); }
+    return;
+  }
+  if (PIN_MODUS === "pin") {
+    PIN_BUSY = true; spSub("Einen Moment …");
+    try { await entsperren(p); PIN_BUSY = false; location.hash = "#slots"; sperreWeg(); sync(); }
+    catch (e) { PIN_BUSY = false; wackeln(); spSub(e.message || "Das hat nicht geklappt."); }
+  }
+}
+async function einrichten(nm, pin) {
+  const raw = crypto.getRandomValues(new Uint8Array(32));
+  const g = { k: b64e(raw), ich: "A", paar: "", tok: {} };
+  if (WURL) {
+    g.tok.A = zufallsToken(); if (TEST && SETUP_BEIDE) g.tok.B = zufallsToken();
+    let r, d = {};
+    try { r = await fetch(WURL + "/paar/neu", { method: "POST", headers: { "Content-Type": "application/json", "X-Setup": SETUP_CODE }, body: JSON.stringify({ A: await sha256hex(g.tok.A), B: g.tok.B ? await sha256hex(g.tok.B) : null, test: TEST }) }); d = await r.json().catch(() => ({})); }
+    catch (e) { throw new Error("Der Worker ist gerade nicht erreichbar."); }
+    if (!r.ok) throw new Error(d.fehler || "Einrichten beim Worker hat nicht geklappt.");
+    g.paar = d.paar;
+  }
+  await schluesselEinpacken(pin, g); GERAET = g; localStorage.removeItem(P + "bio");
+  SCHLUESSEL = await crypto.subtle.importKey("raw", raw, "AES-GCM", true, ["encrypt", "decrypt"]);
+  ICH = "A"; S = leererStand(); S.namen.A = nm || "";
+  await spJetzt();
+  location.hash = "#slots";
+  kSenden();
+}
+async function koppelnAusfuehren(nm, pin) {
+  const t = KOPPEL_CODE.split("."), tok = zufallsToken();
+  let r, d = {};
+  try { r = await fetch(WURL + "/p/" + t[1] + "/koppeln", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: t[2], tokenHash: await sha256hex(tok) }) }); d = await r.json().catch(() => ({})); }
+  catch (e) { throw new Error("Der Worker ist gerade nicht erreichbar."); }
+  if (!r.ok) throw new Error(d.fehler || "Koppeln hat nicht geklappt.");
+  const raw = b64uD(t[3]);
+  const g = { k: b64e(raw), ich: d.ich, paar: t[1], tok: {} }; g.tok[d.ich] = tok;
+  await schluesselEinpacken(pin, g); GERAET = g; localStorage.removeItem(P + "bio");
+  SCHLUESSEL = await crypto.subtle.importKey("raw", raw, "AES-GCM", true, ["encrypt", "decrypt"]);
+  ICH = d.ich; S = leererStand(); await spJetzt();
+  location.hash = "#slots";
+  await sync(true);
+  if (nm) { S.namen[ICH] = nm; speichern(); kSenden(); }
+  KOPPELN = false; KOPPEL_CODE = "";
+  toast("Gekoppelt ✓ Ihr seht jetzt denselben Stand.");
+}
+async function entsperren(pin) {
+  const g = lsGet(P + "geraet", null);
+  if (!g) throw new Error("Auf diesem Gerät ist noch nichts eingerichtet.");
+  if (g.warte && Date.now() < g.warte) throw new Error("Bitte warte noch " + Math.ceil((g.warte - Date.now()) / 1000) + " Sekunden.");
+  let o;
+  try { o = await aesDec(await pinKey(pin, b64d(g.salt)), g); }
+  catch (e) {
+    g.f = (g.f || 0) + 1;
+    if (g.f >= 5) g.warte = Date.now() + Math.min(15 * 60e3, 30e3 * Math.pow(2, g.f - 5));
+    lsSet(P + "geraet", g);
+    throw new Error(g.f >= 5 ? "Das war nicht die richtige PIN. Kurze Pause, dann noch einmal." : "Das war nicht die richtige PIN.");
+  }
+  g.f = 0; g.warte = 0; lsSet(P + "geraet", g);
+  await geraetOeffnen(o);
+}
+async function geraetOeffnen(o) {
+  SCHLUESSEL = await crypto.subtle.importKey("raw", b64d(o.k), "AES-GCM", true, ["encrypt", "decrypt"]);
+  GERAET = Object.assign({ paar: "", tok: {} }, o);
+  ICH = o.ich || "A";
+  const d = lsGet(P + "daten", null);
+  try { S = d ? await aesDec(SCHLUESSEL, d) : leererStand(); } catch (e) { throw new Error("Die gespeicherten Daten lassen sich nicht öffnen."); }
+  migrieren();
+}
+function sperreWeg() {
+  const sp = $("sperre"); sp.classList.add("weg"); document.body.style.overflow = "";
+  setTimeout(() => { sp.style.display = "none"; }, 460);
+  zeichne();
+}
+async function sperren() { liveStop(); await spJetzt(); Object.keys(FOTOS).forEach(k => delete FOTOS[k]); document.querySelectorAll(".fotogross").forEach(o => o.remove()); S = null; SCHLUESSEL = null; GERAET = null; ENTWURF = {}; blattZu(); $("inhalt").innerHTML = ""; sperreZeigen("pin"); }
+function pinAendern() { sperreZeigen("aendern1"); }
+
+// ---- Face ID: ein Passkey dieses Geräts liefert einen geheimen Wert (PRF), der den Geräteschlüssel zusätzlich einpackt. Die PIN bleibt immer als Weg. ----
+let BIO_OK = false, BIO_LAEUFT = false;
+(async () => { try { BIO_OK = !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) {} })();
+function bioDa() { return !!lsGet(P + "bio", null); }
+function bioKarte() {
+  if (bioDa()) return '<p class="hinweis" style="margin-top:10px">✓ Face ID ist auf diesem Gerät eingerichtet.</p><button type="button" class="knopf breit" onclick="bioEntfernen()">Face ID ausschalten</button>';
+  return BIO_OK ? '<button type="button" class="knopf breit" style="margin-top:10px" onclick="bioEinrichten()">Face ID einrichten</button>' : "";
+}
+async function bioSchluessel(prf) {
+  const b = await crypto.subtle.importKey("raw", prf, "HKDF", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: new TextEncoder().encode("jackpot-bio"), info: new TextEncoder().encode(P) }, b, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function bioPrf(idB64, salt) {
+  const c = await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname, allowCredentials: [{ type: "public-key", id: b64d(idB64) }], userVerification: "required", timeout: 60000, extensions: { prf: { eval: { first: salt } } } } });
+  const x = c.getClientExtensionResults(); if (!x.prf || !x.prf.results || !x.prf.results.first) throw new Error("prf");
+  return x.prf.results.first;
+}
+async function bioEinrichten() {
+  if (!GERAET) return;
+  try {
+    const salt = crypto.getRandomValues(new Uint8Array(32));
+    const c = await navigator.credentials.create({ publicKey: {
+      rp: { name: "Jackpot" + (TEST ? " TEST" : ""), id: location.hostname },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "jackpot-" + (TEST ? "test" : "live") + "-" + ICH, displayName: "Jackpot" + (TEST ? " TEST" : "") },
+      challenge: crypto.getRandomValues(new Uint8Array(32)), pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" }, timeout: 60000,
+      extensions: { prf: { eval: { first: salt } } } } });
+    const x = c.getClientExtensionResults(), id = b64e(c.rawId);
+    if (!x.prf || x.prf.enabled === false) throw new Error("prf");
+    const prf = (x.prf.results && x.prf.results.first) || await bioPrf(id, salt);   // manche Geräte liefern den Wert erst beim ersten Entsperren
+    const w = await aesEnc(await bioSchluessel(prf), GERAET);
+    lsSet(P + "bio", { id: id, salt: b64e(salt), iv: w.iv, ct: w.ct });
+    toast("Face ID ist eingerichtet ✓"); zeichne();
+  } catch (e) {
+    toast(e && e.name === "NotAllowedError" ? "Abgebrochen." : "Face ID ließ sich hier nicht einrichten. Die PIN funktioniert weiter.", true);
+  }
+}
+function bioEntfernen() { localStorage.removeItem(P + "bio"); toast("Face ID ist ausgeschaltet. Den Passkey kannst du in den iPhone-Einstellungen unter Passwörter löschen."); zeichne(); }
+async function bioEntsperren(still) {
+  const b = lsGet(P + "bio", null); if (!b || BIO_LAEUFT || PIN_BUSY) return;
+  BIO_LAEUFT = true;
+  try {
+    const o = await aesDec(await bioSchluessel(await bioPrf(b.id, b64d(b.salt))), b);
+    await geraetOeffnen(o); BIO_LAEUFT = false; location.hash = "#slots"; sperreWeg(); sync();
+  } catch (e) { BIO_LAEUFT = false; if (!still) spSub(e && e.name === "NotAllowedError" ? "Bitte gib deine PIN ein" : "Face ID hat nicht geklappt. Bitte gib deine PIN ein."); }
+}
+
+let verstecktSeit = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { verstecktSeit = Date.now(); spJetzt(); liveStop(); }
+  else if (verstecktSeit && Date.now() - verstecktSeit > 10 * 60e3) Object.keys(BILD_FEHLT).forEach(k => delete BILD_FEHLT[k]);
+  else {
+    if (S && verstecktSeit && Date.now() - verstecktSeit > SPERR_MS) sperren();
+    else if (S && !DREHT) { zeichne(); sync(); }
+    verstecktSeit = 0;
+    updPruefen();
+  }
+});
+window.addEventListener("pagehide", () => { spJetzt(); });
+
+// ================= Abgleich mit dem Worker =================
+async function api(pfad, body, rolle) {
+  const tok = (GERAET.tok && (GERAET.tok[rolle || ichP()] || GERAET.tok[ICH])) || "";
+  const o = { method: body === undefined ? "GET" : "POST", headers: { "Authorization": "Bearer " + tok }, cache: "no-store" };
+  if (body !== undefined) { o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(body); }
+  let r;
+  try { r = await fetch(WURL + "/p/" + GERAET.paar + "/" + pfad, o); } catch (e) { const x = new Error("Keine Verbindung zum Worker."); x.status = 0; throw x; }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const x = new Error(d.fehler || ("Der Worker antwortete mit " + r.status + ".")); x.status = r.status; throw x; }
+  return d;
+}
+// Was ohne Internet nicht ankam, wird beim nächsten Abgleich nachgeschickt
+function opMerken(pfad, body) { S.lokal.ops.push({ p: pfad, b: body, r: ichP() }); speichern(); }
+async function opsSenden() {
+  while (S.lokal.ops.length) {
+    const o = S.lokal.ops[0]; let r;
+    try { r = await api(o.p, o.b, o.r); }
+    catch (e) { if (e.status && e.status !== 429 && e.status < 500) { S.lokal.ops.shift(); continue; } throw e; }
+    S.lokal.ops.shift();
+    if (o.p === "schreiben") await schreibAntwort(r);
+  }
+}
+function apiOderMerken(pfad, body) { return api(pfad, body).catch(e => { if (!e.status || e.status >= 500 || e.status === 429) opMerken(pfad, body); else toast(e.message, true); }); }
+function recSenden(typ, id, inhalt, basis) {
+  return aesEnc(SCHLUESSEL, inhalt).then(enc => { const b = { recs: [{ typ: typ, id: id, basis: basis, enc: enc }] }; return api("schreiben", b).then(schreibAntwort).catch(() => opMerken("schreiben", b)); });
+}
+async function recsAnwenden(recs) {
+  for (const r of recs.sort((x, y) => x.seq - y.seq)) {
+    if (r.typ === "k") {
+      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); } catch (e) {} }
+      continue;
+    }
+    if (r.typ === "n") {
+      const i = S.notizen.findIndex(x => x.id === r.id);
+      if (r.del) { if (i >= 0) S.notizen.splice(i, 1); continue; }
+      try { const d = await aesDec(SCHLUESSEL, r.enc), n = { id: r.id, aufgabe: d.aufgabe, eid: d.eid, text: d.text || "", foto: d.foto || null, am: d.am, von: r.von, v: r.v }; if (i >= 0) S.notizen[i] = n; else S.notizen.push(n); } catch (e) {}
+      continue;
+    }
+    const liste = r.typ === "a" ? S.aufgaben : S.erlebnisse, i = liste.findIndex(x => x.id === r.id);
+    if (r.del) { if (i >= 0) liste.splice(i, 1); continue; }
+    let d; try { d = await aesDec(SCHLUESSEL, r.enc); } catch (e) { continue; }
+    if (r.typ === "a") { const a = Object.assign({ jz: [1, 1, 1, 1] }, d, { id: r.id, v: r.v, von: r.von, geaendert: r.t }); katsNorm(a); if (i >= 0) liste[i] = a; else liste.push(a); }
+    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
+  }
+  S.naechsteNr = Math.max(S.naechsteNr || 1, 1, ...S.aufgaben.map(a => (a.nr || 0) + 1));
+}
+async function metaAnwenden(d) {
+  const m = d.meta, ich = ichP(), pa = partnerP();
+  if (d.wunsch) S.wunschSrv[ich] = { mein: d.wunsch.mein || [], beide: d.wunsch.beide || [] };
+  if (d.gem) { if (d.gem.g !== undefined) S.gem.g = d.gem.g; if (d.gem.gwahl !== undefined && !GWAHL_T) S.gem.gwahl = d.gem.gwahl; PARTNER_DA = !!d.gem.da; }
+  S.credits = m.credits; S.gratis = m.gratis || {}; S.pause = m.pause || null;
+  S.lokal.gekoppelt = !!m.gekoppelt;
+  if (m.stimmung && (!S.stimmung || S.stimmung.ts !== m.stimmung.ts)) { try { const t = await aesDec(SCHLUESSEL, m.stimmung.enc); S.stimmung = { von: m.stimmung.von, ts: m.stimmung.ts, text: t.text }; } catch (e) {} }
+  const bestS = d.best || {};
+  // Erlebnisse aus der Zeit vor dem Bestätigen (beim Worker ohne Eintrag) gelten als bestätigt
+  S.erlebnisse.forEach(e => { if (bestS[e.id]) e.best = bestS[e.id]; else if (e.v) e.best = { A: true, B: true }; });
+  const offen = [];
+  for (const eid of Object.keys(d.bew || {})) {
+    const x = d.bew[eid], b = S.bew[eid] = {}; S.bewHat[eid] = x.hat || {};
+    const e = S.erlebnisse.find(y => y.id === eid), altW = e && e.wieder ? e.wieder : {};
+    if (e) { e.belohnt = !!x.belohnt; e.wieder = {}; if (!x.mein && altW[ich]) e.wieder[ich] = true; }
+    for (const [p, enc] of [[ich, x.mein], [pa, x.partner]]) { if (!enc) continue; try { const v = await aesDec(SCHLUESSEL, enc); b[p] = v.w; if (e) e.wieder[p] = !!v.wieder; } catch (z) {} }
+    if (b.A !== undefined && b.B !== undefined && !x.belohnt) offen.push(eid);
+  }
+  for (const eid of offen) await belohnen(eid);
+}
+let SYNC_LAEUFT = false;
+async function sync(voll) {
+  if (!online() || !S || SYNC_LAEUFT) return;
+  SYNC_LAEUFT = true;
+  try {
+    await opsSenden();
+    const d = await api("sync?seit=" + (voll ? 0 : (S.lokal.seq || 0)));
+    if (!S) return;
+    await recsAnwenden(d.recs || []); S.lokal.seq = d.seq; await metaAnwenden(d);
+    S.lokal.syncT = Date.now(); speichern();
+    const fokus = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (gem() && seite() === "slots" && gErgebnis() && gErgebnis().nr > (S.lokal.gNr[ichP()] || 0) && !DREHT) gemZeigen();
+    else if (!DREHT && !SPEICHERT && !fokus && !$("blattOv").classList.contains("an")) zeichne(); else kopfZeichnen();
+  } catch (e) {
+    if (e.status === 401) toast("Dieses Gerät ist nicht mehr gekoppelt. Bitte neu koppeln.", true);
+  } finally { SYNC_LAEUFT = false; }
+}
+setInterval(() => { if (!document.hidden) sync(); }, 20000);
+
+// ================= Service Worker und Update-Hinweis =================
+let SWREG = null;
+function updZeigen() { $("updband").style.display = "block"; }
+function updateJetzt() { if (SWREG && SWREG.waiting) SWREG.waiting.postMessage("skip"); else location.reload(); }
+function updPruefen() { if (SWREG) SWREG.update().catch(() => {}); }
+// Von Hand nach einer neuen Version fragen (statt die App ganz zu schließen)
+async function updSuchen() {
+  if (!SWREG) { toast("Das geht nur in der installierten App.", true); return; }
+  toast("Suche nach neuer Version …");
+  try { await SWREG.update(); } catch (e) { toast("Gerade keine Verbindung.", true); return; }
+  const warte = ms => new Promise(r => setTimeout(r, ms));
+  for (let i = 0; i < 20 && SWREG.installing; i++) await warte(500);
+  if (SWREG.waiting) { updZeigen(); toast("Neue Version gefunden. Oben auf das Band tippen."); }
+  else toast("Du hast schon die neueste Version ✓");
+}
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  let neuGeladen = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (neuGeladen) return; neuGeladen = true; location.reload(); });
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    SWREG = reg;
+    if (reg.waiting && navigator.serviceWorker.controller) updZeigen();
+    reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) updZeigen(); }); });
+    setInterval(updPruefen, 30 * 60 * 1000);
+  }).catch(() => {});
+}
+
+// ================= Start =================
+if (TEST) document.body.classList.add("test");
+if (!window.crypto || !crypto.subtle) { $("spBox").innerHTML = LOGO + '<p class="sp-text">Diese Seite braucht eine sichere Verbindung (https).</p>'; }
+else sperreZeigen(lsGet(P + "geraet", null) ? "pin" : (KOPPELN && WURL ? "koppeln" : "start"));
+</script>
+</body>
+</html>
