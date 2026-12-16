@@ -570,7 +570,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 19 · Klang, Hebel und Willkommen";
+const APP_STAND = "Grundgerüst 20 · Erlebtes nachtragen";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -658,6 +658,7 @@ function tagKey(d) { const x = new Date((d || jetzt()).getTime() - 6 * 3600e3); 
 function naechste6() { const d = jetzt(), n = new Date(d); n.setHours(6, 0, 0, 0); if (n <= d) n.setDate(n.getDate() + 1); return n.getTime(); }
 function jahreszeit() { const m = jetzt().getMonth(); return m >= 2 && m <= 4 ? 0 : m >= 5 && m <= 7 ? 1 : m >= 8 && m <= 10 ? 2 : 3; }
 function datum(ms) { return new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }); }
+function eDatum(e) { return !e ? "" : e.ca === "frueher" ? "früher" : (e.ca ? "etwa " : "") + datum(e.am); }   // nachgetragene Erlebnisse: ungefähres Datum
 function datumZeit(ms) { return new Date(ms).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
 
 // ================= Kategorien (feste Kennung, beliebig viele) =================
@@ -1304,7 +1305,7 @@ function detail(id) {
     katsVon(a).map(id => '<span class="pille" style="background:' + kat(id).farbe + '33">' + kat(id).zeichen + " " + esc(kat(id).name) + '</span>').join("") + jzHtml(a) +
     (st === "top" ? '<span class="badge top">🌟 Top-Match</span>' : st === "match" ? '<span class="badge match">💛 Match</span>' : "") + (wieder ? '<span class="pille">♥ will ich wieder</span>' : "") + (wunschBeide(id) ? '<span class="badge wunsch">👀 Gemeinsamer Wunsch</span>' : "") + '</div>' +
     '<div class="aufgabentext">' + esc(a.text) + '</div>' +
-    (anzahl ? '<p class="hinweis" style="text-align:center">' + (anzahl === 1 ? "Schon einmal erlebt" : "Schon " + anzahl + "× erlebt") + ' · zuletzt ' + datum(erlebnisse(id)[0].am) + '</p>' : "") +
+    (anzahl ? '<p class="hinweis" style="text-align:center">' + (anzahl === 1 ? "Schon einmal erlebt" : "Schon " + anzahl + "× erlebt") + ' · zuletzt ' + eDatum(erlebnisse(id)[0]) + '</p>' : "") +
     (offen ? (offen.best && offen.best[ichP()] ? '<button type="button" class="knopf breit" disabled>' + esc(name(partnerP())) + ' bestätigt noch</button>' : '<button type="button" class="knopf gold breit" onclick="blattZu();bestaetigen(\'' + offen.id + '\')">✓ Stimmt, haben wir erlebt</button>')
       : '<button type="button" class="knopf gold breit" onclick="erlebtMarkieren(\'' + id + '\')">' + (anzahl ? "✓ Haben wir nochmal erlebt" : "✓ Haben wir erlebt") + '</button>') +
     '<div class="knopfreihe">' + (S.erlebnisse.some(e => e.aufgabe === id) ? '<button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notizen' + (notizenZu(id).length ? " · " + notizenZu(id).length : "") + '</button>' : "") +
@@ -1312,29 +1313,38 @@ function detail(id) {
     '<p class="hinweis" style="text-align:center;margin-top:-4px">„Reizt mich“ sieht nur du. Markiert ihr beide dasselbe, zeigt die App es euch.</p>' +
     '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bearbeiten(\'' + id + '\')">✎ Bearbeiten</button><button type="button" class="knopf" style="flex:1" onclick="blattZu()">Schließen</button></div>');
 }
-function erlebtMarkieren(id) {
+function erlebtMarkieren(id, am, ca) {
   const ich = ichP(), pa = partnerP();
   const offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e));
   if (offen) { if (offen.best && offen.best[ich]) { blattZu(); toast(name(pa) + " bestätigt noch."); } else { blattZu(); bestaetigen(offen.id); } return; }
-  const e = { id: "e" + Date.now().toString(36) + zufall(1000), aufgabe: id, am: NOW(), von: ich, wieder: {}, best: {} };
+  const e = { id: "e" + Date.now().toString(36) + zufall(1000), aufgabe: id, am: am || NOW(), von: ich, wieder: {}, best: {} };
+  if (ca) e.ca = ca;
   e.best[ich] = true;
   S.erlebnisse.push(e);
   const erg = S.lokal.ergebnis[ich]; if (erg && erg.walzen.indexOf(id) >= 0) delete S.lokal.ergebnis[ich];
   speichern(); haptik(20);
-  if (online()) recSenden("e", e.id, { aufgabe: id, am: e.am }, 0);
+  if (online()) recSenden("e", e.id, ca ? { aufgabe: id, am: e.am, ca: ca } : { aufgabe: id, am: e.am }, 0);
   blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, könnt ihr bewerten, und ihr habt wieder einen Gratis-Dreh.</p>' +
     (TEST && simMoeglich(pa) ? '<p class="hinweis" style="text-align:center">Im TEST: über das orange Band die Ansicht wechseln und unter „Erlebt“ bestätigen.</p>' : "") +
     '<button type="button" class="knopf gold breit" onclick="blattZu();zeichne()">Schön</button>');
 }
-async function bestaetigen(eid) {
+async function bestaetigen(eid, still) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
   e.best = e.best || {};
   if (online()) {
     try { const r = await api("bestaetigen", { eid: eid }); e.best = r.best || e.best; if (r.gratis) S.gratis = r.gratis; }
-    catch (x) { toast(x.status ? x.message : "Zum Bestätigen braucht ihr kurz Internet.", true); return; }
+    catch (x) { toast(x.status ? x.message : "Zum Bestätigen braucht ihr kurz Internet.", true); return false; }
   } else { e.best[ichP()] = true; if (bestaetigt(e)) S.gratis = {}; }
-  speichern(); haptik(20); zeichne();
+  speichern(); if (still) return true;
+  haptik(20); zeichne();
   if (bestaetigt(e)) { toast("Bestätigt ✓ Ihr habt wieder einen Gratis-Dreh."); setTimeout(() => bewertenBlatt(eid, true), 450); }
+}
+async function alleBestaetigen() {
+  const ich = ichP(), ids = S.erlebnisse.filter(e => !bestaetigt(e) && !(e.best && e.best[ich]) && aufgabe(e.aufgabe)).map(e => e.id);
+  let n = 0;
+  for (const eid of ids) { if (await bestaetigen(eid, true) === false) break; n++; }
+  haptik(20); zeichne();
+  if (n) toast(n + (n === 1 ? " Erlebnis" : " Erlebnisse") + " bestätigt ✓ Bewerten könnt ihr jederzeit mit „Wie war’s?“.");
 }
 async function nichtErlebt(eid) {
   if (!confirm("Diesen Eintrag entfernen?")) return;
@@ -1490,9 +1500,10 @@ function erlebtSeite(m) {
   const ich = ichP(), pa = partnerP();
   let h = '<h2>Unsere Momente</h2><p class="unter">Was ihr zusammen erlebt habt.</p>';
   const offen = S.erlebnisse.filter(e => !bestaetigt(e) && aufgabe(e.aufgabe)).sort((x, y) => y.am - x.am);
-  if (offen.length) h += '<div class="karte"><h3>Gerade erlebt</h3>' + offen.map(e => {
+  const zuBest = offen.filter(e => !(e.best && e.best[ich])).length;
+  if (offen.length) h += '<div class="karte"><h3>Gerade erlebt</h3>' + (zuBest > 1 ? '<button type="button" class="knopf gold breit" style="margin:0 0 10px" onclick="alleBestaetigen()">✓ Alle bestätigen (' + zuBest + ')</button>' : "") + offen.map(e => {
     const a = aufgabe(e.aufgabe), meins = e.best && e.best[ich];
-    return '<div class="zeile" style="cursor:default"><div class="mini">' + kachelHtml(a.id) + '</div><div class="rumpf"><div class="meta">' + datum(e.am) + '</div><div class="txt">' + esc(a.text) + '</div>' +
+    return '<div class="zeile" style="cursor:default"><div class="mini">' + kachelHtml(a.id) + '</div><div class="rumpf"><div class="meta">' + eDatum(e) + '</div><div class="txt">' + esc(a.text) + '</div>' +
       (meins ? '<div class="bewzeile"><span class="partner">' + esc(name(pa)) + ' bestätigt noch.</span><button type="button" class="link" onclick="nichtErlebt(\'' + e.id + '\')">zurücknehmen</button></div>'
         : '<div class="bewzeile"><span class="du">' + esc(name(e.von)) + ' sagt: Das habt ihr erlebt.</span></div><div class="knopfreihe"><button type="button" class="knopf gold" onclick="bestaetigen(\'' + e.id + '\')">✓ Stimmt</button><button type="button" class="knopf" onclick="nichtErlebt(\'' + e.id + '\')">Noch nicht</button></div>') +
       '</div></div>';
@@ -1505,7 +1516,7 @@ function erlebtSeite(m) {
     const a = aufgabe(e.aufgabe); if (!a) return "";
     const b = bewVon(e.id), du = b[ich], er = b[pa], beide = du !== undefined && er !== undefined;
     const ps = paarStatus(a), st = ps === "top" ? '<span class="stempel">🌟 Top-Match</span>' : ps === "match" ? '<span class="stempel" style="background:rgba(212,175,55,.85)">💛 Match</span>' : "";
-    return '<div class="album-karte' + (ps === "top" ? " gold" : "") + '" onclick="detail(\'' + a.id + '\')"><div class="bildteil">' + kachelHtml(a.id) + st + '</div><div class="unterschrift"><div class="meta">' + datum(e.am) + (zaehler[a.id] > 1 ? ' · ' + zaehler[a.id] + '×' : "") + '</div><div class="txt">' + esc(a.text) + '</div>' +
+    return '<div class="album-karte' + (ps === "top" ? " gold" : "") + '" onclick="detail(\'' + a.id + '\')"><div class="bildteil">' + kachelHtml(a.id) + st + '</div><div class="unterschrift"><div class="meta">' + eDatum(e) + (zaehler[a.id] > 1 ? ' · ' + zaehler[a.id] + '×' : "") + '</div><div class="txt">' + esc(a.text) + '</div>' +
       '<div class="zeilchen"><span>' + (du !== undefined ? BEW[du][0] : '<button type="button" class="link" onclick="event.stopPropagation();bewertenBlatt(\'' + e.id + '\')">Wie war\'s?</button>') + '</span>' +
       (beide ? '<span class="partner">' + esc(name(pa)) + ' ' + BEW[er][0] + '</span>' : hat(e.id, pa) ? '<span class="partner">✓ ' + esc(name(pa)) + '</span>' : "") +
       (e.wieder && (e.wieder[ich] || (beide && e.wieder[pa])) ? '<span>♥</span>' : "") +
@@ -1529,7 +1540,7 @@ function matchesSeite(m) {
   const zeile = (a, gold) => {
     const w = S.erlebnisse.filter(e => e.aufgabe === a.id && e.wieder).reduce((o, e) => { if (e.wieder.A) o.A = 1; if (e.wieder.B) o.B = 1; return o; }, {});
     const le = letztesErl(a.id);
-    return '<div class="album-karte' + (gold ? " gold" : "") + '" onclick="detail(\'' + a.id + '\')"><div class="bildteil">' + kachelHtml(a.id) + '</div><div class="unterschrift"><div class="meta">' + (le ? "zuletzt " + datum(le.am) : "noch nicht erlebt") + (Object.keys(w).length ? " · ♥" : "") + '</div><div class="txt">' + esc(a.text) + '</div></div></div>';
+    return '<div class="album-karte' + (gold ? " gold" : "") + '" onclick="detail(\'' + a.id + '\')"><div class="bildteil">' + kachelHtml(a.id) + '</div><div class="unterschrift"><div class="meta">' + (le ? "zuletzt " + eDatum(le) : "noch nicht erlebt") + (Object.keys(w).length ? " · ♥" : "") + '</div><div class="txt">' + esc(a.text) + '</div></div></div>';
   };
   const raster = (titel, l, gold) => '<h3 class="albumtitel">' + titel + ' · ' + l.length + '</h3><div class="album">' + l.map(a => zeile(a, gold)).join("") + '</div>';
   if (wl.length) h += raster("👀 Gemeinsame Wünsche", wl, false);
@@ -1643,9 +1654,35 @@ function bearbeiten(id) {
     '<label class="feld">Bild-Nummer (Datei bilder/NUMMER.jpg, .webp oder .png)</label><input type="text" inputmode="numeric" value="' + esc(d.bild) + '" oninput="ENTWURF[\'' + id + '\'].bild=this.value.trim();bildVorschauNeu(\'' + id + '\')">' +
     '<label class="schalter"><span class="sw"><input type="checkbox"' + (d.pausiert ? " checked" : "") + ' onchange="ENTWURF[\'' + id + '\'].pausiert=this.checked"><i></i></span> Pausieren (wird vorerst nicht gezogen)</label>' +
     (!neu && nogoGesperrt(aufgabe(id)) ? '<p class="hinweis">Ihr habt beide 👎 gegeben, darum ruht diese Aufgabe.</p><button type="button" class="knopf breit" onclick="ENTWURF[\'' + id + '\'].reaktiviert=NOW();toast(\'Wird beim Speichern wieder aktiviert.\')">Wieder aktivieren</button>' : "") +
+    (neu ? "" : erlebtNachtragHtml(id)) +
     '<button type="button" class="knopf gold breit" onclick="entwurfFertig(\'' + id + '\')">Fertig</button>' +
     (neu ? '<button type="button" class="knopf breit" onclick="delete ENTWURF[\'' + id + '\'];blattZu();zeichne()">Verwerfen</button>' : '<button type="button" class="knopf breit" onclick="ENTWURF[\'' + id + '\']._loeschen=true;blattZu();zeichne()">Aufgabe löschen</button>') +
     '<p class="hinweis">Änderungen werden erst mit „Änderungen für alle speichern“ übernommen.</p>');
+}
+// ---- Erlebtes nachtragen, z. B. aus einer anderen App ----
+function erlebtNachtragHtml(id) {
+  const offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e)), heute = new Date(NOW() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  let h = '<label class="feld">Schon erlebt, zum Beispiel aus einer anderen App?</label>';
+  if (offen) return h + '<p class="hinweis">' + (offen.best && offen.best[ichP()] ? "Ist eingetragen, " + esc(name(partnerP())) + " bestätigt noch." : esc(name(offen.von)) + " hat sie als erlebt eingetragen. Bestätigen kannst du unter „Erlebt“.") + '</p>';
+  return h + '<div class="knopfreihe"><select id="edWann" style="flex:1" onchange="$(\'edTag\').style.display=this.value===\'tag\'?\'\':\'none\'">' +
+    '<option value="heute">Heute</option><option value="woche">Diese Woche</option><option value="monat">Diesen Monat</option><option value="frueher">Früher</option><option value="tag">Genaues Datum …</option></select>' +
+    '<input type="date" id="edTag" style="display:none;flex:1" max="' + heute + '" value="' + heute + '"></div>' +
+    '<button type="button" class="knopf breit" onclick="erlebtNachtragen(\'' + id + '\')">✓ Haben wir schon erlebt</button>';
+}
+function erlebtNachtragen(id) {
+  if (!aufgabe(id)) return;
+  const w = ($("edWann") || {}).value || "heute";
+  let am = NOW(), ca = null;
+  if (w === "woche") { am = NOW() - 3 * TAG; ca = "woche"; }
+  else if (w === "monat") { am = NOW() - 14 * TAG; ca = "monat"; }
+  else if (w === "frueher") { am = NOW() - 180 * TAG; ca = "frueher"; }
+  else if (w === "tag") {
+    const t = ($("edTag") || {}).value; if (!t) { toast("Bitte ein Datum wählen."); return; }
+    am = new Date(t + "T20:00:00").getTime(); if (am > NOW()) am = NOW();
+  }
+  if (ENTWURF[id] && entwurfGleich(aufgabe(id), ENTWURF[id])) delete ENTWURF[id];   // nur angesehen: kein offener Entwurf
+  else toast("Deine anderen Änderungen an der Aufgabe sind noch nicht gespeichert.");
+  erlebtMarkieren(id, am, ca);
 }
 function katChipsHtml(id) {
   const d = ENTWURF[id], k = katsVon(d);
@@ -1657,10 +1694,11 @@ function katChip(id, kid) {
   d.kats = k; delete d.kat; $("edKats").innerHTML = katChipsHtml(id);
 }
 function jzUmschalten(id, i, el) { const d = ENTWURF[id]; d.jz[i] = d.jz[i] ? 0 : 1; el.classList.toggle("an", !!d.jz[i]); }
+function entwurfGleich(a, d) { const sauber = o => JSON.stringify({ t: o.text, k: katsVon(o), j: o.jz, b: o.bild, p: !!o.pausiert, r: o.reaktiviert || 0, i: o.bildIdee || "" }); return sauber(a) === sauber(d); }
 function entwurfFertig(id) {
   const d = ENTWURF[id], a = aufgabe(id);
   if (!a) setTimeout(() => window.scrollTo(0, 0), 30);   // neue Aufgabe: Liste von oben zeigen
-  if (a) { const sauber = o => JSON.stringify({ t: o.text, k: katsVon(o), j: o.jz, b: o.bild, p: !!o.pausiert, r: o.reaktiviert || 0, i: o.bildIdee || "" }); if (sauber(a) === sauber(d)) delete ENTWURF[id]; }
+  if (a && entwurfGleich(a, d)) delete ENTWURF[id];
   blattZu(); zeichne();
 }
 function entwurfLeiste() {
@@ -2129,7 +2167,7 @@ function hilfeSeite(m) {
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
     '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide.</p>' +
     '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
-    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p>' +
+    '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p>' +
     '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert.</p>' +
     '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
     '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
@@ -2445,7 +2483,7 @@ async function recsAnwenden(recs) {
     if (r.del) { if (i >= 0) liste.splice(i, 1); continue; }
     let d; try { d = await aesDec(SCHLUESSEL, r.enc); } catch (e) { continue; }
     if (r.typ === "a") { const a = Object.assign({ jz: [1, 1, 1, 1] }, d, { id: r.id, v: r.v, von: r.von, geaendert: r.t }); katsNorm(a); if (i >= 0) liste[i] = a; else liste.push(a); }
-    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
+    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, ca: d.ca || undefined, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
   }
   S.naechsteNr = Math.max(S.naechsteNr || 1, 1, ...S.aufgaben.map(a => (a.nr || 0) + 1));
 }
