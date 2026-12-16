@@ -146,6 +146,28 @@ body.test .testband { display:block; }
 .dreh span { display:block; font-family:Georgia,serif; font-size:1.25rem; letter-spacing:.12em; text-transform:uppercase; }
 .dreh small { display:block; font-size:.78rem; opacity:.8; }
 .dreh:disabled { opacity:.6; }
+/* Hebel rechts am Automaten */
+.automat.mh { width:calc(100% - 28px); max-width:400px; margin-left:max(0px, calc((100% - 428px) / 2)); margin-right:auto; }
+.hebel { position:absolute; right:-27px; top:26px; width:24px; height:136px; touch-action:none; cursor:grab; z-index:2; --p:0; -webkit-user-select:none; user-select:none; }
+.hebel .fuss { position:absolute; left:0; top:64px; width:13px; height:26px; border-radius:0 7px 7px 0; background:linear-gradient(180deg,#f5dc85,#b8932a 50%,#6b5420); box-shadow:0 2px 4px rgba(0,0,0,.5); }
+.hebel .stange { position:absolute; left:9px; top:14px; width:6px; height:63px; border-radius:3px; transform-origin:50% 100%; transform:scaleY(calc(1 - 1.7 * var(--p))); background:linear-gradient(90deg,#7d8186,#f4f5f6 45%,#9aa0a6); }
+.hebel .kugel { position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; transform:translateY(calc(var(--p) * 107px)); background:radial-gradient(circle at 35% 30%,#ff9aa8,#d6283a 55%,#6e0d19); box-shadow:0 3px 6px rgba(0,0,0,.5); }
+html[data-stil="C"] .hebel .kugel { background:radial-gradient(circle at 35% 30%,#ffd1e6,#ff5fa2 50%,#8a1d55); box-shadow:0 0 12px #ff5fa2; }
+html[data-stil="B"] .hebel .kugel { background:#e4202a; box-shadow:0 0 0 2px #111; }
+html[data-stil="B"] .hebel .stange { background:#111; }
+html[data-stil="A"] .hebel .kugel { background:radial-gradient(circle at 35% 30%,#fff,#e9edf0 40%,#9ea3a9); box-shadow:0 0 0 2px var(--haupt); }
+.automat.ruht .hebel { display:none; }
+/* Spannung: die letzte Walze lässt sich Zeit */
+html[data-stil] .automat .fenster.spannung { box-shadow:0 0 0 2px var(--gold), 0 0 16px var(--gold); animation:spannPuls .55s ease-in-out infinite alternate; }
+@keyframes spannPuls { to { box-shadow:0 0 0 3px var(--gold2,#f5dc85), 0 0 30px var(--gold); } }
+.automat.spannung .lichter i { animation-duration:.22s; }
+/* Willkommen */
+.wk { text-align:center; }
+.wk-stufe { font-size:.75rem; color:var(--leise); margin:0 0 8px; }
+.wk-ic { font-size:2.4rem; margin:4px 0 6px; }
+.wk p { line-height:1.55; }
+.wk .knopf { margin-top:8px; }
+.wk .stilwahl { margin:10px 0 4px; text-align:center; }
 .ruhe { max-width:420px; margin:16px auto 0; padding:16px; text-align:center; border-radius:16px; border:1px solid var(--linie); background:var(--flaeche); color:var(--leise); }
 .ruhe b { display:block; color:var(--text); font-family:Georgia,serif; font-weight:400; font-size:1.1rem; margin-bottom:4px; }
 
@@ -506,7 +528,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
   try {
     const cfg = window.APP_CONFIG || {}, pre = "jfu-" + (cfg.umgebung === "live" ? "live" : "test") + "-";
     const d = new Date(), m = d.getMonth(), std = d.getHours();
-    let st = localStorage.getItem(pre + "stil") || "K";
+    let st = localStorage.getItem(pre + "stil") || "C";
     if (localStorage.getItem(pre + "nacht") === "1" && (std >= 21 || std < 7)) st = "C";
     document.documentElement.dataset.stil = st;
     document.documentElement.dataset.saison = m >= 2 && m <= 4 ? "fr" : m >= 5 && m <= 7 ? "so" : m >= 8 && m <= 10 ? "he" : "wi";
@@ -548,7 +570,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 18 · Einladung per Nachricht";
+const APP_STAND = "Grundgerüst 19 · Klang, Hebel und Willkommen";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -571,6 +593,59 @@ function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").repla
 const $ = id => document.getElementById(id);
 let toastT = null;
 function toast(t, fehler) { const e = $("toast"); e.textContent = t; e.className = "toast an" + (fehler ? " fehler" : ""); clearTimeout(toastT); toastT = setTimeout(() => { e.className = "toast"; }, fehler ? 5500 : 3200); }
+// ---- Töne: werden in der App erzeugt, keine Dateien. „playback“ lässt sie auch bei lautlos klingen (iOS 17+). ----
+let AC = null, AC_OUT = null, AC_RAUSCH = null;
+function tonAn() { return lsGet(P + "ton", true) !== false; }
+function tonSetzen(an) { lsSet(P + "ton", !!an); if (an) ton("zwei"); }
+function acHolen() {
+  if (!tonAn()) return null;
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback";
+    if (!AC) {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      AC = new C(); AC_OUT = AC.createGain(); AC_OUT.gain.value = .5; AC_OUT.connect(AC.destination);
+      AC_RAUSCH = AC.createBuffer(1, AC.sampleRate * .5, AC.sampleRate); const d = AC_RAUSCH.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (AC.state !== "running") AC.resume();
+    return AC;
+  } catch (e) { return null; }
+}
+["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (S && tonAn() && (!AC || AC.state !== "running")) acHolen(); }, { passive: true }));
+function tOsz(t, typ, f0, f1, dauer, vol, an) {
+  const o = AC.createOscillator(), g = AC.createGain(); o.type = typ;
+  o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dauer);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (an || .004)); g.gain.exponentialRampToValueAtTime(.0001, t + dauer);
+  o.connect(g); g.connect(AC_OUT); o.start(t); o.stop(t + dauer + .03);
+}
+function tRausch(t, dauer, vol, freq, q) {
+  const n = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  n.buffer = AC_RAUSCH; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q || 1;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dauer);
+  n.connect(f); f.connect(g); g.connect(AC_OUT); n.start(t, Math.random() * .4); n.stop(t + dauer + .02);
+}
+function tGlocke(t, f, dauer, vol) { tOsz(t, "sine", f, f, dauer, vol); tOsz(t, "sine", f * 2.76, f * 2.76, dauer * .45, vol * .3); tOsz(t, "sine", f * 5.4, f * 5.4, dauer * .2, vol * .12); }
+const TOENE = {
+  muenze(t) { tGlocke(t, 2093, .22, .22); tGlocke(t + .07, 2794, .35, .22); tRausch(t, .03, .25, 6000, 1); },
+  hebel(t) { for (let i = 0; i < 5; i++) tRausch(t + i * .05, .03, .5, 2600 - i * 220, 5); tOsz(t + .28, "triangle", 210, 90, .2, .3); },
+  tick(t, hoch) { tRausch(t, .02, .3, hoch || 3400, 7); tOsz(t, "square", (hoch || 3400) / 4, 0, .012, .035); },
+  klack(t) { tOsz(t, "sine", 200, 55, .17, .7); tRausch(t, .035, .5, 1700, 2); },
+  ding(t) { tGlocke(t, 1319, .9, .3); },
+  zwei(t) { tGlocke(t, 1047, .8, .28); tGlocke(t + .14, 1568, 1.1, .28); },
+  jackpot(t) {
+    [1047, 1319, 1568, 2093].forEach((f, i) => tGlocke(t + i * .11, f, .8, .28));
+    tGlocke(t + .5, 2093, 1.7, .24); tGlocke(t + .5, 2637, 1.7, .16);
+    for (let i = 0; i < 20; i++) tGlocke(t + .62 + i * .06 + Math.random() * .04, 2500 + Math.random() * 2000, .22, .1);
+  },
+  einig(t) { [[880, 0], [1109, .02], [1319, .2], [1760, .4]].forEach(x => { tOsz(t + x[1], "sine", x[0], x[0], 1.6, .18, .12); tOsz(t + x[1], "sine", x[0] * 2, x[0] * 2, .8, .04, .12); }); },
+  spannung(t, dauer) {
+    const o = AC.createOscillator(), l = AC.createOscillator(), lg = AC.createGain(), g = AC.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(220, t + dauer);
+    l.frequency.setValueAtTime(5, t); l.frequency.linearRampToValueAtTime(11, t + dauer); lg.gain.value = .05;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.1, t + .4); g.gain.setValueAtTime(.1, t + dauer - .08); g.gain.exponentialRampToValueAtTime(.0001, t + dauer);
+    l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(AC_OUT); o.start(t); l.start(t); o.stop(t + dauer + .05); l.stop(t + dauer + .05);
+  }
+};
+function ton(name, a) { const ac = acHolen(); if (!ac || !TOENE[name]) return; try { TOENE[name](ac.currentTime + .01, a); } catch (e) {} }
 function haptik(ms) { try { if (navigator.vibrate && !matchMedia("(prefers-reduced-motion: reduce)").matches) navigator.vibrate(ms || 12); } catch (e) {} }
 function zufall(n) { return Math.floor(Math.random() * n); }
 function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = zufall(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -673,7 +748,7 @@ async function wunschSetzen(aid, an) {
     if (an) S.wunsch[ich][aid] = NOW(); else delete S.wunsch[ich][aid];
     neu = !vorher && wunschBeide(aid);
   }
-  if (neu) wunschGesehen(aid);
+  if (neu) { wunschGesehen(aid); ton("einig"); }
   speichern(); haptik(12); detail(aid);
   toast(neu ? "👀 Ihr seid euch einig!" : an ? "Still gemerkt 🤫" : "Nicht mehr markiert");
 }
@@ -736,7 +811,7 @@ function wunSetzen(v) { if (gem()) gwahlSetzen({ wun: !!v }); else lsSet(P + "wu
 function topWahl() { return topRoh() && topAnzahl() >= 5; }
 function pauseAktiv() { return !!(S.pause && S.pause.bis > NOW()); }
 // ================= Gemeinsamer Modus =================
-function gem() { return lsGet(P + "modus-" + ichP(), "ueb") === "gem"; }
+function gem() { return lsGet(P + "modus-" + ichP(), "gem") === "gem"; }   // Standard: gemeinsam; Überraschung nur, wenn ausdrücklich gewählt
 function modusSetzen(x) { if (DREHT) return; lsSet(P + "modus-" + ichP(), x); haptik(8); if (x === "gem") { liveStart(); gemHolen(); } else liveStop(); zeichne(); }
 let PARTNER_DA = false, SIM_DA = false;
 function partnerDa() { return online() ? PARTNER_DA : SIM_DA; }
@@ -747,13 +822,14 @@ function kostenG() { if ((S.gratis || {}).G !== tagKey()) return "gratis"; retur
 // Antwort des Workers (Abgleich, Live-Nachricht oder Aktion) übernehmen
 function gemAnwenden(x) {
   if (!x || !S) return;
-  const vorher = JSON.stringify([S.gem.g, S.gem.gwahl, PARTNER_DA, S.credits, S.gratis]);
+  const vorher = JSON.stringify([S.gem.g, S.gem.gwahl, PARTNER_DA, S.credits, S.gratis]), e0 = S.gem.g ? gEinig(S.gem.g) : null;
   if (x.g !== undefined) S.gem.g = x.g;
   if (x.gwahl !== undefined && !GWAHL_T) S.gem.gwahl = x.gwahl;
   if (x.da !== undefined) PARTNER_DA = !!x.da;
   if (typeof x.credits === "number") S.credits = x.credits;
   if (x.gratis) S.gratis = x.gratis;
   if (JSON.stringify([S.gem.g, S.gem.gwahl, PARTNER_DA, S.credits, S.gratis]) === vorher) return;   // nichts Neues: nicht neu zeichnen
+  const e1 = S.gem.g ? gEinig(S.gem.g) : null; if (e1 && e1 !== e0) ton("einig");
   speichern(); gemZeigen();
 }
 // Neues gemeinsames Ergebnis: Walzen laufen auch beim anderen
@@ -766,7 +842,7 @@ function gemZeigen() {
     S.lokal.gNr[ich] = g.nr; speichern();
     DREHT = true; $("ergebnis").innerHTML = "";
     const kn = $("drehKnopf"); if (kn) kn.disabled = true;
-    animiere(g.walzen).then(() => { DREHT = false; if (seite() === "slots") { zeichne(); momentNachDreh(g.walzen); } });
+    animiere(g.walzen, g.nr + ":" + g.ts).then(() => { DREHT = false; if (seite() === "slots") { zeichne(); momentNachDreh(g.walzen); } });
     return;
   }
   if (g) S.lokal.gNr[ich] = Math.max(S.lokal.gNr[ich] || 0, g.nr || 0);
@@ -824,7 +900,7 @@ async function drehenG() {
   $("ergebnis").innerHTML = "";
   const au = $("automat"); if (au) { au.classList.add("dreht"); au.classList.toggle("gold", nurTop); }
   kopfZeichnen();
-  await animiere(S.gem.g.walzen);
+  await animiere(S.gem.g.walzen, S.gem.g.nr + ":" + S.gem.g.ts);
   DREHT = false;
   if (seite() === "slots") { zeichne(); momentNachDreh(S.gem.g.walzen); }
 }
@@ -835,7 +911,7 @@ async function gTippen(aid) {
   if (online()) {
     try { gemAnwenden(await api("gtipp", { nr: g.nr, aid: neu })); }
     catch (e) { if (e.status === 409) { toast("Inzwischen wurde neu gedreht."); gemHolen(); } else toast(e.status ? e.message : "Dafür braucht ihr kurz Internet.", true); return; }
-  } else { g.tipp = g.tipp || {}; g.tipp[ichP()] = neu; g.einig = gEinig(g); speichern(); zeichne(); }
+  } else { g.tipp = g.tipp || {}; g.tipp[ichP()] = neu; g.einig = gEinig(g); speichern(); zeichne(); if (g.einig && g.einig !== vorher) ton("einig"); }
   const jetzt = gEinig(gErgebnis() || {});
   haptik(jetzt && jetzt !== vorher ? 40 : 10);
   if (jetzt && jetzt !== vorher) konfetti();
@@ -908,7 +984,7 @@ async function bilderNeu() {
 const BILD_FEHLT = {}; try { localStorage.removeItem(P + "bildfehlt"); } catch (e) {}
 // ---- Aussehen ----
 function stil() { return document.documentElement.dataset.stil || "K"; }
-function stilGewaehlt() { try { return localStorage.getItem(P + "stil") || "K"; } catch (e) { return "K"; } }
+function stilGewaehlt() { try { return localStorage.getItem(P + "stil") || "C"; } catch (e) { return "C"; } }
 function nachtAn() { try { return localStorage.getItem(P + "nacht") === "1"; } catch (e) { return false; } }
 function istNacht() { const h = new Date().getHours(); return h >= 21 || h < 7; }
 const STIL_FARBE = { K: "#07060b", A: "#f6eedb", B: "#ffe14d", C: "#1c1230" };
@@ -966,7 +1042,7 @@ function konfetti() {
   }
 }
 // Großer Moment: ein Top-Match dabei oder dreimal dasselbe
-function momentNachDreh(w) { const ids = [...new Set(w)]; moment(ids.length === 1 || w.some(id => aufgabe(id) && istTop(aufgabe(id)))); }
+function momentNachDreh(w) { const ids = [...new Set(w)], gross = ids.length === 1 || w.some(id => aufgabe(id) && istTop(aufgabe(id))); ton(gross ? "jackpot" : ids.length === 2 ? "zwei" : "ding"); moment(gross); }
 function bildImg(bild) {
   if (KLEIN[bild]) return '<img src="' + KLEIN[bild] + '" alt="">';
   if (BILD_FEHLT[bild]) return "";
@@ -1026,7 +1102,7 @@ function slotsSeite(m) {
     h += '<button type="button" class="katwahl' + (top ? " top" : "") + '" onclick="katBlatt()"><span class="katwahl-punkte">' + (top ? '<i style="background:var(--gold)"></i>' : "") + (wun ? '<i style="background:#e06aa8"></i>' : "") + gew.slice(0, 8).map(k => '<i style="background:' + k.farbe + '"></i>').join("") + '</span><span class="katwahl-txt">' + esc(txt) + '</span><span class="katwahl-n">' + (gew.length + (top ? 1 : 0) + (wun ? 1 : 0)) + '/' + (S.kategorien.length + (topFrei ? 1 : 0) + (wunFrei ? 1 : 0)) + ' ▾</span></button>';
   }
   if (topFrei && !S.lokal.tippTop[ich]) h += '<div class="tipp"><span>🌟 <b>Neu:</b> Eure Top-Matches sind jetzt eine eigene Kategorie. Allein gewählt, entscheiden sich die Walzen für genau eines davon.</span><button type="button" onclick="tippTopWeg()">OK</button></div>';
-  h += '<div class="modus"><button type="button" class="' + (G ? "" : "an") + '" onclick="modusSetzen(\'ueb\')">🤫 Überraschung</button><button type="button" class="' + (G ? "an" : "") + '" onclick="modusSetzen(\'gem\')">👀 Gemeinsam</button></div>';
+  h += '<div class="modus"><button type="button" class="' + (G ? "an" : "") + '" onclick="modusSetzen(\'gem\')">👀 Gemeinsam</button><button type="button" class="' + (G ? "" : "an") + '" onclick="modusSetzen(\'ueb\')">🤫 Überraschung</button></div>';
   if (G) {
     const da = partnerDa(), pa = partnerP();
     h += '<div class="gemzeile"><span class="' + (da ? "da" : "") + '">' + (da ? "● " + esc(name(pa)) + " ist da" : "○ " + esc(name(pa)) + " ist gerade nicht da") + '</span>' +
@@ -1034,7 +1110,8 @@ function slotsSeite(m) {
   }
   const walzen = erg ? erg.walzen : null;
   const gold = (top && !kats.length) || (walzen && walzen.some(id => istTop(aufgabe(id))));
-  h += '<div class="automat' + (gold ? " gold" : "") + (ruht ? " ruht" : "") + '" id="automat"><div class="lichter">' + Array.from({ length: 11 }, (_, i) => '<i style="--n:' + i + '"></i>').join("") + '</div><div class="schild">JACKPOT FÜR UNS</div><div class="fenster-reihe">' +
+  h += '<div class="automat' + (gold ? " gold" : "") + (ruht ? " ruht" : " mh") + '" id="automat"><div class="lichter">' + Array.from({ length: 11 }, (_, i) => '<i style="--n:' + i + '"></i>').join("") + '</div><div class="schild">JACKPOT FÜR UNS</div>' +
+    (ruht ? "" : '<div class="hebel" id="hebel" onpointerdown="hebelGriff(event)" role="button" aria-label="Hebel ziehen"><span class="fuss"></span><span class="stange"></span><span class="kugel"></span></div>') + '<div class="fenster-reihe">' +
     [0, 1, 2].map(i => '<div class="fenster" id="f' + i + '"><div class="streifen" id="s' + i + '">' + kachelHtml(walzen ? walzen[i] : null) + '</div></div>').join("") + '</div></div>';
   if (ruht) {
     h += '<div class="ruhe"><b>Die Walzen ruhen heute.</b>Ab morgen früh drehen sie wieder.</div>';
@@ -1132,24 +1209,87 @@ async function drehen() {
   if (seite() === "slots") { zeichne(); momentNachDreh(w); }
 }
 function leerHinweis() { blatt('<h3>Für heute ist Schluss mit Drehen</h3><p style="line-height:1.6">' + esc(LEER_TEXT) + '</p><button type="button" class="knopf gold breit" onclick="blattZu()">Alles klar</button>'); }
-function animiere(w) {
+// Reihenfolge, in der die Walzen stoppen: zufällig, im gemeinsamen Modus aus dem Ergebnis abgeleitet (auf beiden Handys gleich)
+function reihenfolge(saat) {
+  const t = saat == null ? String(Math.random()) : String(saat); let r = 7;
+  for (let i = 0; i < t.length; i++) r = (Math.imul(r, 31) + t.charCodeAt(i)) >>> 0;
+  const o = [0, 1, 2];
+  for (let i = 2; i > 0; i--) { r = (Math.imul(r, 1103515245) + 12345) >>> 0; const j = (r >>> 8) % (i + 1); const x = o[i]; o[i] = o[j]; o[j] = x; }
+  return o;
+}
+// ---- Hebel ----
+let HEBEL_ANI = 0, HEBEL_T = 0;
+function hebelSetzen(p) { const h = $("hebel"); if (h) h.style.setProperty("--p", p.toFixed(3)); }
+function hebelAnim(von, bis, ms, feder) {
+  const id = ++HEBEL_ANI;
+  return new Promise(res => {
+    const t0 = performance.now();
+    const f = now => {
+      if (id !== HEBEL_ANI) return res();
+      const x = Math.min(1, (now - t0) / ms);
+      const e = feder ? 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2) : x * x;
+      hebelSetzen(von + (bis - von) * e);
+      if (x < 1) requestAnimationFrame(f); else res();
+    };
+    requestAnimationFrame(f);
+  });
+}
+async function hebelRunter() {
+  HEBEL_T = Date.now(); ton("hebel");
+  const h = $("hebel"); if (!h) return;
+  const p = parseFloat(h.style.getPropertyValue("--p")) || 0;
+  await hebelAnim(p, 1, Math.max(90, 260 * (1 - p)));
+  hebelAnim(1, 0, 650, true);
+}
+function hebelGriff(ev) {
+  if (DREHT || !S || pauseAktiv()) return;
+  const h = ev.currentTarget, y0 = ev.clientY; let p = 0, bewegt = false;
+  try { h.setPointerCapture(ev.pointerId); } catch (e) {}
+  HEBEL_ANI++; acHolen();
+  const mv = e => { const dy = e.clientY - y0; if (Math.abs(dy) > 6) bewegt = true; p = Math.max(0, Math.min(1, dy / 110)); hebelSetzen(p); };
+  const los = () => {
+    h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", los); h.removeEventListener("pointercancel", los);
+    if (!bewegt || p > .45) { hebelRunter(); drehen(); } else hebelAnim(p, 0, 320, true);
+  };
+  h.addEventListener("pointermove", mv); h.addEventListener("pointerup", los); h.addEventListener("pointercancel", los);
+}
+function animiere(w, saat) {
   return new Promise(res => {
     const alle = S.aufgaben.map(a => a.id), red = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let fertig = 0;
-    const eins = () => { fertig++; if (fertig === 3) setTimeout(res, 300); };
-    [0, 1, 2].forEach(i => {
-      const f = $("f" + i), s = $("s" + i);
-      if (!f || !s) { eins(); return; }
-      const H = f.clientHeight, n = red ? 2 : 16 + i * 7;
-      let html = s.firstElementChild ? s.firstElementChild.outerHTML : kachelHtml(null);
-      for (let j = 1; j < n - 1; j++) html += kachelHtml(alle[zufall(alle.length)]);
-      html += kachelHtml(w[i]);
-      s.style.transition = "none"; s.style.transform = "translateY(0)"; s.innerHTML = html;
-      void s.offsetHeight;
-      const d = red ? 250 : 1500 + i * 650;
-      s.style.transition = "transform " + d + "ms cubic-bezier(.15,.7,.2,1.02)";
-      s.style.transform = "translateY(" + (-(n - 1) * H) + "px)";
-      setTimeout(() => { haptik(14); f.classList.add("stopp"); setTimeout(() => f.classList.remove("stopp"), 320); eins(); }, d + 40);
+    const ord = reihenfolge(saat), spann = !red && w[ord[0]] === w[ord[1]];
+    const zeit = red ? [250, 330, 410] : [2400, 3200, spann ? 7400 : 4000];   // Spannung: die letzte Walze braucht gut 4 Sekunden länger
+    const au = $("automat");
+    if (Date.now() - HEBEL_T > 2500) hebelRunter();
+    ton("muenze");
+    let laufen = 3, fertig = 0, ratter = !red;
+    const t0 = performance.now();
+    const tick = () => {
+      if (!ratter) return;
+      let iv = laufen >= 3 ? 62 : laufen === 2 ? 78 : 96;
+      if (spann && laufen === 1) { const x = Math.min(1, (performance.now() - t0 - zeit[1]) / (zeit[2] - zeit[1])); iv = 100 + x * x * 260; }
+      ton("tick", spann && laufen === 1 ? 2600 : 3400); setTimeout(tick, iv);
+    };
+    setTimeout(tick, 90);
+    const eins = () => { fertig++; if (fertig === 3) { ratter = false; setTimeout(res, 300); } };
+    ord.forEach((i, k) => {
+      const f = $("f" + i), s = $("s" + i), d = zeit[k], lang = spann && k === 2;
+      if (f && s) {
+        const H = f.clientHeight, n = red ? 2 : lang ? 48 : 18 + k * 7;
+        let html = s.firstElementChild ? s.firstElementChild.outerHTML : kachelHtml(null);
+        for (let j = 1; j < n - 1; j++) html += kachelHtml(alle[zufall(alle.length)]);
+        html += kachelHtml(w[i]);
+        s.style.transition = "none"; s.style.transform = "translateY(0)"; s.innerHTML = html;
+        void s.offsetHeight;
+        s.style.transition = "transform " + d + "ms " + (lang ? "cubic-bezier(.1,.62,.06,1)" : "cubic-bezier(.15,.7,.2,1.02)");
+        s.style.transform = "translateY(" + (-(n - 1) * H) + "px)";
+      }
+      setTimeout(() => {
+        laufen--; ton("klack"); haptik(14);
+        if (f) { f.classList.add("stopp"); setTimeout(() => f.classList.remove("stopp"), 320); }
+        if (spann && k === 1) { const lf = $("f" + ord[2]); if (lf) lf.classList.add("spannung"); if (au) au.classList.add("spannung"); ton("spannung", (zeit[2] - zeit[1]) / 1000); }
+        if (k === 2) { if (f) f.classList.remove("spannung"); if (au) au.classList.remove("spannung"); }
+        eins();
+      }, d + 40);
     });
   });
 }
@@ -1620,7 +1760,8 @@ function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, { kategorien: S.k
 function einstellungenSeite(m) {
   const ich = ichP(), pa = partnerP(), pp = lsGet(P + "push-" + ich, {});
   const PUSH = [["erlebt", "Erlebnis bestätigen"], ["bewertet", "Partner hat bewertet"], ["match", "Neues Match"], ["zieht", "Partner zieht gerade (gemeinsamer Modus)"], ["neu", "Neue Aufgabe hinzugefügt"], ["stimmung", "In Stimmung"], ["pause", "Heute nicht"], ["wunsch", "Gemeinsamer Wunsch"], ["notiz", "Neue Notiz"], ["gemeinsam", "Einladung zum gemeinsamen Drehen"], ["einig", "Ihr seid euch einig"]];
-  let h = '<h2>Einstellungen</h2><p class="unter">' + APP_STAND + (TEST ? " · TEST" : "") + ' · <button type="button" class="link" onclick="updSuchen()">Nach neuer Version suchen</button></p>';
+  let h = '<h2>Einstellungen</h2><p class="unter">' + APP_STAND + (TEST ? " · TEST" : "") + ' · <button type="button" class="link" onclick="updSuchen()">Nach neuer Version suchen</button> · <button type="button" class="link" onclick="willkommen()">Einrichtung ansehen</button></p>';
+  if (sicherungFaellig()) h += '<div class="tipp" style="flex-wrap:wrap"><span style="flex:1 1 100%">💾 Magst du mal wieder eine Sicherung machen? Dauert nur eine Minute.</span><button type="button" style="margin-left:0" onclick="sicherungLaden()">Jetzt sichern</button><button type="button" onclick="sicherungSpaeter()">Später</button></div>';
   h += '<div class="karte"><h3>Namen</h3><p class="hinweis" style="margin:0">Nur Spitznamen, sie werden verschlüsselt gespeichert.</p>' +
     '<label class="feld">Du</label><input type="text" id="nameIch" value="' + esc(S.namen[ich]) + '" placeholder="' + (ich === "A" ? "Person A" : "Person B") + '">' +
     '<label class="feld">Dein Partner / deine Partnerin</label><input type="text" id="namePa" value="' + esc(S.namen[pa]) + '" placeholder="' + (pa === "A" ? "Person A" : "Person B") + '">' +
@@ -1644,6 +1785,8 @@ function einstellungenSeite(m) {
       '<label class="schalter"><span class="sw"><input type="checkbox"' + (dekoAn() ? " checked" : "") + ' onchange="dekoSetzen(this.checked)"><i></i></span>Jahreszeit im Hintergrund (' + (SAISON_ZEICHEN[document.documentElement.dataset.saison] || ["❄️"])[0] + ')</label>' +
       (TEST ? '<div class="knopfreihe">' + [["fr", "🌸"], ["so", "☀️"], ["he", "🍂"], ["wi", "❄️"]].map(x => '<button type="button" class="knopf' + (document.documentElement.dataset.saison === x[0] ? " an" : "") + '" onclick="saisonTest(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div><p class="hinweis">TEST: Jahreszeit vorübergehend umschalten.</p>' : "") + '</div>';
   }
+  h += '<div class="karte"><h3>Ton</h3><label class="schalter"><span class="sw"><input type="checkbox"' + (tonAn() ? " checked" : "") + ' onchange="tonSetzen(this.checked)"><i></i></span>Spielautomaten-Töne auf diesem Handy</label>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" onclick="tonProbe()">Probehören</button></div><p class="hinweis">Die Töne klingen auch, wenn das Handy auf lautlos steht. Leiser oder lauter geht mit den Lautstärketasten. Läuft gerade Musik, hält sie beim Drehen an.</p></div>';
   h += '<div class="karte"><h3>Sicherheit</h3><div class="knopfreihe"><button type="button" class="knopf" onclick="pinAendern()">PIN ändern</button><button type="button" class="knopf" onclick="sperren()">Jetzt sperren</button></div><p class="hinweis">Nach 3 Minuten im Hintergrund sperrt sich die App.</p>' + bioKarte() + '</div>';
   {
     const alle = [...new Set(S.aufgaben.map(a => a.bild || String(a.nr).padStart(3, "0")))], gesp = alle.filter(b => KLEIN[b]).length;
@@ -1663,6 +1806,7 @@ function einstellungenSeite(m) {
       '<button type="button" class="knopf" onclick="zeitPlus(0)">Echte Zeit</button></div>' +
       '<label class="feld">Daten</label><div class="knopfreihe"><button type="button" class="knopf" onclick="demoAufgaben()">16 Beispiel-Aufgaben laden</button><button type="button" class="knopf" onclick="demoErlebnisse()">Beispiel-Erlebnisse erzeugen</button>' +
       '<button type="button" class="knopf" onclick="testCredits()">+5 Credits</button><button type="button" class="knopf" onclick="testGratis()">Gratis-Drehs zurück</button>' +
+      '<button type="button" class="knopf" onclick="lsSet(P+\'sichSeit\',1);lsSet(P+\'sichT\',0);lsSet(P+\'sichSpaeter\',0);zeichne()">Sicherungs-Hinweis zeigen</button>' +
       '<button type="button" class="knopf" onclick="testReset()" style="border-color:var(--rot)">Alles zurücksetzen</button></div>' +
       '<label class="feld">Gemeinsamer Modus: Partner spielen</label><div class="knopfreihe">' +
       '<button type="button" class="knopf" onclick="simDa()">Partner ist da</button><button type="button" class="knopf" onclick="simDreht()">Partner dreht</button>' +
@@ -1955,7 +2099,13 @@ function exportieren(art) {
   toast(liste.length + " Aufgaben exportiert.");
 }
 function herunterladen(name, text, typ) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: typ || "application/json" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
-async function sicherungLaden() { await spJetzt(); herunterladen("jackpot-sicherung-" + (TEST ? "test" : "live") + ".json", JSON.stringify({ art: "jackpot-sicherung", v: 1, geraet: lsGet(P + "geraet", null), daten: lsGet(P + "daten", null) })); toast("Sicherung heruntergeladen."); }
+function sicherungFaellig() {
+  let seit = lsGet(P + "sichSeit", 0); if (!seit) { seit = Date.now(); lsSet(P + "sichSeit", seit); }
+  return Date.now() - Math.max(seit, lsGet(P + "sichT", 0) || 0, lsGet(P + "sichSpaeter", 0) || 0) > 30 * 864e5;
+}
+function sicherungSpaeter() { lsSet(P + "sichSpaeter", Date.now()); zeichne(); }
+function tonProbe() { if (!tonAn()) { toast("Der Ton ist gerade aus."); return; } ton("muenze"); setTimeout(() => ton("klack"), 350); setTimeout(() => ton("jackpot"), 700); }
+async function sicherungLaden() { lsSet(P + "sichT", Date.now()); await spJetzt(); herunterladen("jackpot-sicherung-" + (TEST ? "test" : "live") + ".json", JSON.stringify({ art: "jackpot-sicherung", v: 1, geraet: lsGet(P + "geraet", null), daten: lsGet(P + "daten", null) })); toast("Sicherung heruntergeladen."); if (seite() === "einstellungen" && !$("blattOv").classList.contains("an")) zeichne(); }
 function sicherungEinspielen(inp) {
   const f = inp.files[0]; if (!f) return;
   const r = new FileReader();
@@ -1966,10 +2116,11 @@ function sicherungEinspielen(inp) {
 // ---------- How-To ----------
 function hilfeSeite(m) {
   m.innerHTML = '<h2>So funktioniert\'s</h2><p class="unter">Nichts wird fällig. Nichts muss. Alles darf.</p><div class="karte hilfe">' +
-    '<h3>🎰 Die Slots</h3><p>Wählt oben eine oder mehrere Kategorien und dreht. Drei verschiedene Bilder heißt drei Optionen, zwei gleiche heißt zwei, drei gleiche heißt: Die Walzen sind sich einig.</p>' +
+    '<h3>🎰 Die Slots</h3><p>Wählt oben eine oder mehrere Kategorien und dreht. Drei verschiedene Bilder heißt drei Optionen, zwei gleiche heißt zwei, drei gleiche heißt: Die Walzen sind sich einig.</p><p>Statt auf „Drehen“ zu tippen, kannst du auch den Hebel rechts am Automaten nach unten ziehen. Die Walzen stoppen in zufälliger Reihenfolge. Zeigen die ersten beiden dasselbe, lässt sich die letzte Zeit.</p>' +
+    '<h3>🔊 Ton</h3><p>Beim Drehen gibt es kurze Spielautomaten-Töne, auch wenn das Handy auf lautlos steht. Unter Einstellungen → Ton schaltest du sie auf deinem Handy aus. Läuft gerade Musik, hält sie beim Drehen an.</p>' +
     '<p>Jeder von euch hat jeden Tag einen Gratis-Dreh (neu ab 6 Uhr früh), und nach jedem gemeinsam bestätigten Erlebnis gibt es wieder einen. Nur wer nachdreht, weil nichts Passendes dabei war, zahlt einen Credit aus eurem gemeinsamen Topf.</p>' +
-    '<h3>👀 Gemeinsam</h3><p>Oben auf „Gemeinsam“ tippen: Dann dreht ihr zusammen. Was einer dreht, sieht der andere sofort, die Walzen laufen bei beiden. Ihr wählt die Kategorien gemeinsam, und jeden Tag gibt es dafür einen eigenen gemeinsamen Gratis-Dreh. Bei den Optionen tippt jeder still „Das wär was“. Tippt ihr dieselbe an, zeigt die App: Ihr seid euch einig.</p>' +
-    '<h3>🤫 Überraschung</h3><p>Was du ziehst, sieht dein Gegenüber nicht. Erst wenn ihr eine Aufgabe erlebt habt, taucht sie bei euch beiden auf. Was ihr nicht erlebt, verschwindet still – ganz ohne offene Liste.</p>' +
+    '<h3>👀 Gemeinsam</h3><p>So startet die App: Ihr dreht zusammen. Was einer dreht, sieht der andere sofort, die Walzen laufen bei beiden. Ihr wählt die Kategorien gemeinsam, und jeden Tag gibt es dafür einen eigenen gemeinsamen Gratis-Dreh. Bei den Optionen tippt jeder still „Das wär was“. Tippt ihr dieselbe an, zeigt die App: Ihr seid euch einig.</p>' +
+    '<h3>🤫 Überraschung</h3><p>Wählst du oben „Überraschung“, drehst du für dich allein. Was du ziehst, sieht dein Gegenüber nicht. Erst wenn ihr eine Aufgabe erlebt habt, taucht sie bei euch beiden auf. Was ihr nicht erlebt, verschwindet still – ganz ohne offene Liste.</p>' +
     '<h3>✓ Erlebt und bewertet</h3><p>Einer tippt „Haben wir erlebt“, der andere bestätigt mit „Stimmt“. Erst dann zählt es, und ihr habt wieder einen Gratis-Dreh.</p><p>Danach bewertet jeder für sich: 👍 😐 👎. Die Bewertung des anderen bleibt verdeckt, bis ihr beide bewertet habt. Mit „♥ Das will ich wieder“ könnt ihr euch etwas merken.</p>' +
     '<h3>🪙 Credits</h3><p>Habt ihr beide eine erlebte Aufgabe bewertet, gibt es 1 Credit. Ist es ein Top-Match, gibt es 3.</p>' +
     '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie.</p>' +
@@ -2149,10 +2300,45 @@ async function geraetOeffnen(o) {
   try { S = d ? await aesDec(SCHLUESSEL, d) : leererStand(); } catch (e) { throw new Error("Die gespeicherten Daten lassen sich nicht öffnen."); }
   migrieren();
 }
+// ---- Willkommen: einmal pro Gerät, alles freiwillig ----
+let WK = null;
+function wkSchritte() {
+  const standalone = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone), s = ["hallo"];
+  if (BIO_OK && !bioDa()) s.push("bio");
+  if (online() && standalone && "PushManager" in window && "Notification" in window && !lsGet(P + "pushan", false)) s.push("push");
+  s.push("optik", "ton", "fertig"); return s;
+}
+function willkommen() { lsSet(P + "willkommen", Date.now()); WK = { s: wkSchritte(), i: 0 }; wkZeigen(); }
+function wkWeiter() { if (!WK) return; WK.i++; if (WK.i >= WK.s.length) return wkEnde(); wkZeigen(); }
+function wkEnde() { WK = null; blattZu(); zeichne(); }
+async function wkBio() { await bioEinrichten(); wkWeiter(); }
+async function wkPush() { await pushUmschalten(true, null); wkWeiter(); }
+function wkStil(x) { stilSetzen(x); wkZeigen(); }
+function wkTon(an) { lsSet(P + "ton", !!an); wkWeiter(); }
+function wkZeigen() {
+  if (!WK) return;
+  const k = WK.s[WK.i], nein = '<button type="button" class="knopf breit" onclick="wkWeiter()">Lieber nicht</button>';
+  let h = '<div class="wk"><p class="wk-stufe">' + (WK.i + 1) + ' von ' + WK.s.length + '</p>';
+  if (k === "hallo") h += '<div class="wk-ic">💞</div><h3>Schön, dass du da bist</h3><p>Hier dreht ihr an kleinen Ideen für euch zwei. Nichts wird fällig, nichts muss. Was passt, passt.</p><p class="hinweis">Ein paar Kleinigkeiten kannst du jetzt einstellen. Alles lässt sich später in den Einstellungen ändern.</p>' +
+    '<button type="button" class="knopf gold breit" onclick="wkWeiter()">Weiter</button><button type="button" class="knopf breit" onclick="wkEnde()">Später einrichten</button>';
+  if (k === "bio") h += '<div class="wk-ic">🙂</div><h3>Schneller hinein</h3><p>Mit Face ID statt PIN öffnen. Die PIN bleibt als Ersatz.</p><button type="button" class="knopf gold breit" onclick="wkBio()">Face ID einrichten</button>' + nein;
+  if (k === "push") h += '<div class="wk-ic">🔔</div><h3>Kleine Grüße bekommen</h3><p>Zum Beispiel, wenn ' + esc(name(partnerP())) + ' gemeinsam drehen mag. Auf dem Sperrbildschirm steht nie, worum es geht. Welche Mitteilungen du bekommst, wählst du in den Einstellungen.</p><button type="button" class="knopf gold breit" onclick="wkPush()">Mitteilungen erlauben</button>' + nein;
+  if (k === "optik") {
+    const st = stilGewaehlt(), wahl = [["C", "Neon-Motel", "mC", "Jackpot"], ["K", "Klassisch", "mK", "JACKPOT"], ["A", "Diner & Jukebox", "mA", "Jackpot"], ["B", "Comic & Raster", "mB", "JACKPOT!"]];
+    h += '<div class="wk-ic">🎨</div><h3>Wie soll es aussehen?</h3><p>Such dir einen Stil aus. Er gilt nur auf deinem Handy.</p><div class="stilwahl">' +
+      wahl.map(w => '<button type="button" class="' + (st === w[0] ? "an" : "") + '" onclick="wkStil(\'' + w[0] + '\')"><div class="muster ' + w[2] + '">' + w[3] + '</div>' + w[1] + '</button>').join("") +
+      '</div><button type="button" class="knopf gold breit" onclick="wkWeiter()">Weiter</button>';
+  }
+  if (k === "ton") h += '<div class="wk-ic">🔊</div><h3>Mit Klang?</h3><p>Kurze Spielautomaten-Töne beim Drehen, auch wenn das Handy auf lautlos steht.</p><button type="button" class="knopf breit" onclick="lsSet(P+\'ton\',true);tonProbe()">Probehören</button>' +
+    '<button type="button" class="knopf gold breit" onclick="wkTon(true)">Mit Ton</button><button type="button" class="knopf breit" onclick="wkTon(false)">Ohne Ton</button>';
+  if (k === "fertig") h += '<div class="wk-ic">✨</div><h3>Alles bereit</h3><p>Hilfe findest du jederzeit oben unter „?“. Alles lässt sich später in den Einstellungen ändern. Viel Freude miteinander.</p><button type="button" class="knopf gold breit" onclick="wkEnde()">Los geht’s</button>';
+  blatt(h + '</div>');
+}
 function sperreWeg() {
   const sp = $("sperre"); sp.classList.add("weg"); document.body.style.overflow = "";
   setTimeout(() => { sp.style.display = "none"; }, 460);
   zeichne();
+  if (S && !lsGet(P + "willkommen", null)) setTimeout(() => { if (S && !$("blattOv").classList.contains("an")) willkommen(); }, 700);
 }
 async function sperren() { liveStop(); await spJetzt(); Object.keys(FOTOS).forEach(k => delete FOTOS[k]); document.querySelectorAll(".fotogross").forEach(o => o.remove()); S = null; SCHLUESSEL = null; GERAET = null; ENTWURF = {}; blattZu(); $("inhalt").innerHTML = ""; sperreZeigen("pin"); }
 function pinAendern() { sperreZeigen("aendern1"); }
