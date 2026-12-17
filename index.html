@@ -331,6 +331,7 @@ html[data-stil="B"] .jr-punkte i.an { background:#111; }
 .kt-fuss { padding:10px 12px calc(env(safe-area-inset-bottom) + 10px); display:flex; flex-direction:column; gap:6px; }
 .kt-name { display:flex; align-items:center; gap:8px; } .kt-name input { flex:1; }
 .pin { position:relative; } .pin span { font-size:28px; line-height:1; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+.pin.heim span { font-size:26px; }
 .pin b { position:absolute; top:-6px; right:-8px; min-width:18px; height:18px; border-radius:9px; background:#e4202a; color:#fff; font-size:11px; line-height:18px; text-align:center; padding:0 4px; }
 .ortwahl { display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; align-items:center; margin:4px 0 6px; font-size:.88rem; }
 .jr-map { height:min(46vh,320px); border-radius:16px; overflow:hidden; margin:12px 0; border:1px solid var(--linie); }
@@ -767,7 +768,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 34 · Hinweise, Pausen, Orte";
+const APP_STAND = "Grundgerüst 35 · Zuhause auf der Karte";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -2460,7 +2461,8 @@ function pauseVorschau() { const b = pauseBis(), el = $("pzBis"); if (!el) retur
 function pauseSetzenDauer() { const b = pauseBis(); if (!b || b - NOW() > 365 * TAG) { pauseVorschau(); return; } pauseSetzen(b); }
 function pauseSetzen(bis) { const b = bis || naechste6(); S.pause = { von: ichP(), bis: b, ts: NOW() }; speichern(); blattZu(); zeichne(); toast(bis ? "Die Walzen ruhen bis " + datumZeit(b) + " Uhr." : "Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: b }); }
 function pauseAufheben() { S.pause = null; speichern(); blattZu(); zeichne(); toast("Pause aufgehoben."); if (online()) apiOderMerken("pause", { aus: true }); }
-function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, { kategorien: S.kategorien, namen: S.namen }).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
+function kInhalt() { return { kategorien: S.kategorien, namen: S.namen, heim: S.heim || null }; }
+function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, kInhalt()).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
 
 // ---------- Einstellungen ----------
 function einstellungenSeite(m) {
@@ -2491,6 +2493,9 @@ function einstellungenSeite(m) {
       '<label class="schalter"><span class="sw"><input type="checkbox"' + (dekoAn() ? " checked" : "") + ' onchange="dekoSetzen(this.checked)"><i></i></span>Jahreszeit im Hintergrund (' + (SAISON_ZEICHEN[document.documentElement.dataset.saison] || ["❄️"])[0] + ')</label>' +
       (TEST ? '<div class="knopfreihe">' + [["fr", "🌸"], ["so", "☀️"], ["he", "🍂"], ["wi", "❄️"]].map(x => '<button type="button" class="knopf' + (document.documentElement.dataset.saison === x[0] ? " an" : "") + '" onclick="saisonTest(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div><p class="hinweis">TEST: Jahreszeit vorübergehend umschalten.</p>' : "") + '</div>';
   }
+  h += '<div class="karte"><h3>🏠 Zuhause</h3><p class="hinweis" style="margin-top:0">Gilt für euch beide. Alles, was nicht als „📍 Nicht zu Hause“ markiert ist, zeigt die Karte im Jahresrückblick hier.</p>' +
+    (S.heim ? '<p style="margin:6px 0">🏠 ' + esc(S.heim.n || "Zuhause") + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="ortWaehlen(null,true)">Ändern</button><button type="button" class="knopf" onclick="heimWeg()">Entfernen</button></div>'
+      : '<button type="button" class="knopf breit" onclick="ortWaehlen(null,true)">🗺 Auf der Karte festlegen</button>') + '</div>';
   h += jrKarte();
   h += '<div class="karte"><h3>Ton</h3><label class="schalter"><span class="sw"><input type="checkbox"' + (tonAn() ? " checked" : "") + ' onchange="tonSetzen(this.checked)"><i></i></span>Spielautomaten-Töne auf diesem Handy</label>' +
     '<div class="knopfreihe"><button type="button" class="knopf" onclick="tonProbe()">Probehören</button></div><p class="hinweis">Die Töne klingen auch, wenn das Handy auf lautlos steht. Leiser oder lauter geht mit den Lautstärketasten. Läuft gerade Musik, hält sie beim Drehen an.</p></div>';
@@ -2574,7 +2579,7 @@ async function katSpeichern() {
   S.kategorien = bleiben; KE = null; speichern(); zeichne();
   toast("Kategorien gespeichert ✓" + (verschoben.length ? " · " + verschoben.length + " Aufgaben verschoben" : ""));
   if (!online()) return;
-  const recs = [{ typ: "k", id: "paar", enc: await aesEnc(SCHLUESSEL, { kategorien: S.kategorien, namen: S.namen }) }];
+  const recs = [{ typ: "k", id: "paar", enc: await aesEnc(SCHLUESSEL, kInhalt()) }];
   for (const a of verschoben) recs.push({ typ: "a", id: a.id, basis: a.v || 0, enc: await aesEnc(SCHLUESSEL, aufgabeInhalt(a)) });
   try { await schreibAntwort(await api("schreiben", { recs: recs })); } catch (e) { opMerken("schreiben", { recs: recs }); }
   repoSichern();
@@ -2860,7 +2865,7 @@ function hilfeSeite(m) {
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
     '<h3>✨ Erlebt durchsuchen</h3><p>Unter „Erlebt“ suchst du nach Text oder Nummer und filterst nach 🌟 Beide 👍, ♥ Wieder gewünscht, Noch nicht bewertet oder 💬 Mit Notizen. Sortieren geht nach neuesten, ältesten, am besten bewerteten oder am häufigsten erlebten Momenten. Unter „Matches“ könnt ihr nach „Lange nicht erlebt“ sortieren, das holt schöne Erinnerungen wieder hoch.</p><h3>🕰 Rückblick</h3><p>Habt ihr heute vor einem Monat oder einem Jahr etwas erlebt, erscheint es oben unter „Erlebt“. </p>' +
     '<h3>✨ Euer Jahr im Rückblick</h3><p>Vom 31. Dezember bis zum 15. Januar lädt die App beim Öffnen zu eurem Jahresrückblick ein. Wart ihr in der Zeit nicht in der App, kommt die Einladung einmal beim nächsten Öffnen. Die Karten wischt ihr seitlich durch. Unter Einstellungen → „Euer Jahr im Rückblick“ könnt ihr jedes Jahr wieder ansehen und ab dem zweiten Jahr zwei Jahre miteinander vergleichen. Am 31.12. um 18 Uhr kommt dazu eine kleine Mitteilung, die ihr unter Mitteilungen abschalten könnt. Habt ihr Orte gesetzt, zeigt eine Karte alle Pinnadeln des Jahres. Die meisten Daten zählt die App seit dem 17.12.2026.</p>' +
-    '<h3>📅 Datum und Ort ändern</h3><p>Mit dem Schalter „📍 Nicht zu Hause“ merkt ihr euch, wenn ein Moment woanders stattfand. Er zählt auch im Jahresrückblick. Datum und Ort lassen sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum, und „Doch nicht, verklickt“ nimmt den Eintrag gleich wieder zurück. Habt ihr eine Aufgabe mehrmals erlebt, stehen im Fenster der Aufgabe alle Male untereinander, jedes mit Datum, Ort und Bewertung zum Ändern. Im Slot-Ergebnis wischt du im geöffneten Fenster seitlich zur nächsten Option.</p><p>Mit „🗺 Ort wählen“ setzt ihr eine Pinnadel auf der Karte: suchen, auf die Karte tippen oder „Mein Standort“. Die Karte kommt von OpenStreetMap. Dorthin gehen nur Kartenausschnitte und eure Suchbegriffe, der gespeicherte Ort selbst ist verschlüsselt.</p>' +
+    '<h3>📅 Datum und Ort ändern</h3><p>Mit dem Schalter „📍 Nicht zu Hause“ merkt ihr euch, wenn ein Moment woanders stattfand. Er zählt auch im Jahresrückblick. Datum und Ort lassen sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum, und „Doch nicht, verklickt“ nimmt den Eintrag gleich wieder zurück. Habt ihr eine Aufgabe mehrmals erlebt, stehen im Fenster der Aufgabe alle Male untereinander, jedes mit Datum, Ort und Bewertung zum Ändern. Im Slot-Ergebnis wischt du im geöffneten Fenster seitlich zur nächsten Option.</p><p>Unter Einstellungen → „🏠 Zuhause“ legt ihr euer Zuhause fest. Alles, was nicht als „Nicht zu Hause“ markiert ist, erscheint auf der Karte dort. Mit „🗺 Ort wählen“ setzt ihr eine Pinnadel auf der Karte: suchen, auf die Karte tippen oder „Mein Standort“. Die Karte kommt von OpenStreetMap. Dorthin gehen nur Kartenausschnitte und eure Suchbegriffe, der gespeicherte Ort selbst ist verschlüsselt.</p>' +
     '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert. Die Bilderstellung läuft über Google-Gemini.</p>' +
     '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
     '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
@@ -3046,7 +3051,7 @@ function karteNeu(el, opt) {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(k);
   return k;
 }
-function pinIcon(n) { return L.divIcon({ className: "pin", html: '<span>📍</span>' + (n > 1 ? "<b>" + n + "</b>" : ""), iconSize: [30, 34], iconAnchor: [15, 32] }); }
+function pinIcon(n, heim) { return L.divIcon({ className: "pin" + (heim ? " heim" : ""), html: "<span>" + (heim ? "🏠" : "📍") + "</span>" + (n > 1 ? "<b>" + n + "</b>" : ""), iconSize: [30, 34], iconAnchor: [15, heim ? 26 : 32] }); }
 function ortZeile(e) {
   return '<div class="ortwahl" id="ow-' + e.id + '">' + (e.geo ? '<span>📍 ' + esc(e.geo.n || "Ort gesetzt") + '</span><button type="button" class="link" onclick="ortWaehlen(\'' + e.id + '\')">ändern</button><button type="button" class="link" onclick="ortEntfernen(\'' + e.id + '\')">entfernen</button>'
     : '<button type="button" class="link" onclick="ortWaehlen(\'' + e.id + '\')">🗺 Ort auf der Karte wählen</button>') + '</div>';
@@ -3056,8 +3061,8 @@ function ortAnzeigeNeu(eid) {
   const cb = document.querySelector("#blatt .schalter.ort input"); if (cb && e) cb.checked = !!e.ort;
   if (seite() !== "slots") zeichne();
 }
-async function ortWaehlen(eid) {
-  const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
+async function ortWaehlen(eid, heim) {
+  const e = heim ? { geo: S.heim } : S.erlebnisse.find(x => x.id === eid); if (!e) return;
   try { await karteLaden(); } catch (x) { toast("Die Karte lässt sich gerade nicht laden.", true); return; }
   ortZu();
   const ov = document.createElement("div"); ov.className = "kt"; ov.id = "kt";
@@ -3068,7 +3073,8 @@ async function ortWaehlen(eid) {
   document.body.appendChild(ov);
   $("ktSuche").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); ortSuchen(); } });
   const k = karteNeu($("ktMap")), g = e.geo;
-  ORT = { eid: eid, k: k, pin: null, lat: null, lng: null };
+  ORT = { eid: eid, heim: !!heim, k: k, pin: null, lat: null, lng: null };
+  if (heim) $("ktName").placeholder = "Name, z. B. Zuhause oder eure Stadt";
   if (g) { k.setView([g.lat, g.lng], 12); ortPin(g.lat, g.lng, false); $("ktName").value = g.n || ""; } else k.setView([51.2, 10.4], 5);
   k.on("click", ev => ortPin(ev.latlng.lat, ev.latlng.lng, true));
   setTimeout(() => { if (ORT) ORT.k.invalidateSize(); }, 80);
@@ -3104,6 +3110,10 @@ function ortHier() {
 }
 function ortUebernehmen() {
   if (!ORT || ORT.lat === null) { toast("Tipp auf die Karte, um den Ort zu setzen."); return; }
+  if (ORT.heim) {
+    S.heim = { lat: +ORT.lat.toFixed(5), lng: +ORT.lng.toFixed(5), n: (($("ktName") || {}).value || "").trim().slice(0, 60) || "Zuhause" };
+    speichern(); kSenden(); haptik(12); ortZu(); toast("Zuhause gespeichert 🏠"); zeichne(); return;
+  }
   const e = S.erlebnisse.find(x => x.id === ORT.eid); if (!e) return ortZu();
   e.geo = { lat: +ORT.lat.toFixed(5), lng: +ORT.lng.toFixed(5), n: (($("ktName") || {}).value || "").trim().slice(0, 60) };
   e.ort = "weg"; speichern(); haptik(12);
@@ -3111,6 +3121,7 @@ function ortUebernehmen() {
   const eid = e.id; ortZu(); toast("Ort gespeichert 📍"); ortAnzeigeNeu(eid);
 }
 function ortEntfernen(eid) { const e = S.erlebnisse.find(x => x.id === eid); if (!e) return; delete e.geo; speichern(); if (online()) recSenden("e", e.id, ePayload(e)); ortAnzeigeNeu(eid); }
+function heimWeg() { if (!confirm("Zuhause von der Karte entfernen?")) return; S.heim = null; speichern(); kSenden(); zeichne(); }
 function ortZu() { if (ORT && ORT.k) { try { ORT.k.remove(); } catch (e) {} } ORT = null; const ov = $("kt"); if (ov) ov.remove(); }
 // Karte im Jahresrückblick: alle Pinnadeln, der Ausschnitt richtet sich nach euren Orten (Stadt, Land, Europa, Welt)
 function jrOrte(es) {
@@ -3119,7 +3130,7 @@ function jrOrte(es) {
 }
 function jrKarteZeichnen(el, orte, voll) {
   const k = karteNeu(el, voll ? {} : { dragging: false, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, boxZoom: false, keyboard: false, zoomControl: false });
-  const b = []; orte.forEach(o => { L.marker([o.lat, o.lng], { icon: pinIcon(o.z) }).addTo(k).bindTooltip(esc(o.n || "") + (o.z > 1 ? " · " + o.z + "×" : ""), { direction: "top", offset: [0, -28] }); b.push([o.lat, o.lng]); });
+  const b = []; orte.forEach(o => { L.marker([o.lat, o.lng], { icon: pinIcon(o.z, o.heim), zIndexOffset: o.heim ? 500 : 0 }).addTo(k).bindTooltip(esc(o.n || "") + (o.z > 1 ? " · " + o.z + "×" : ""), { direction: "top", offset: [0, -28] }); b.push([o.lat, o.lng]); });
   if (b.length === 1) k.setView(b[0], 10); else k.fitBounds(b, { padding: [36, 36], maxZoom: 11 });
   setTimeout(() => k.invalidateSize(), 80);
   return k;
@@ -3167,7 +3178,8 @@ function jrDaten(y) {
   d.haeufig = maxA > 1 ? { n: maxA, ids: Object.keys(proA).filter(k => proA[k] === maxA) } : null;
   const kz = {}; es.forEach(e => katsVon(aufgabe(e.aufgabe)).forEach(k => { kz[k] = (kz[k] || 0) + 1; }));
   d.kats = Object.keys(kz).filter(k => S.kategorien.some(x => x.id === k)).map(k => ({ k: kat(k), n: kz[k] })).sort((a, b) => b.n - a.n);
-  d.weg = es.filter(e => e.ort === "weg").length; d.orte = jrOrte(es);
+  d.weg = es.filter(e => e.ort === "weg").length; d.orte = jrOrte(es); d.daheim = es.length - d.weg;
+  d.karte = d.orte.concat(S.heim && d.daheim ? [{ lat: S.heim.lat, lng: S.heim.lng, n: S.heim.n || "Zuhause", z: d.daheim, heim: true }] : []);
   const ersteKat = {}; alleErl.forEach(e => katsVon(aufgabe(e.aufgabe)).forEach(k => { if (!(k in ersteKat)) ersteKat[k] = jahrVon(e.am); }));
   d.neueKats = Object.keys(ersteKat).filter(k => ersteKat[k] === y && S.kategorien.some(x => x.id === k)).map(kat);
   const bw = es.map(e => ({ e: e, b: bewVon(e.id) })).filter(x => x.b.A !== undefined && x.b.B !== undefined);
@@ -3207,7 +3219,7 @@ function jrKarten(d) {
       (d.jz ? '<p>Eure Jahreszeit: <b>' + undListe(d.jz.keys.map(k => JZEITEN[k][0] + " " + JZEITEN[k][1])) + '</b></p>' : "") +
       (d.weg ? '<p>📍 <b>' + Z(d.weg) + '</b> ' + (d.weg === 1 ? "Moment fand" : "Momente fanden") + ' nicht zu Hause statt.</p>' : "") +
       (d.haeufig ? '<p class="jr-klein" style="margin-top:18px">Am häufigsten erlebt · ' + d.haeufig.n + '×</p>' + kacheln(d.haeufig.ids.slice(0, 3)) + (d.haeufig.ids.length > 3 ? '<p class="jr-hinweis">und ' + (d.haeufig.ids.length - 3) + ' weitere genauso oft</p>' : "") : ""));
-    if (d.orte.length) K.push('<p class="jr-klein">Eure Orte</p><div class="jr-map"></div><p>' + (d.orte.length === 1 ? "Ein Ort" : Z(d.orte.length) + " Orte") + (d.orte[0].z > 1 && d.orte[0].n ? ', am häufigsten: <b>' + esc(d.orte[0].n) + '</b>' : d.orte.some(o => o.n) ? ': <b>' + undListe(d.orte.filter(o => o.n).slice(0, 3).map(o => esc(o.n))) + '</b>' + (d.orte.filter(o => o.n).length > 3 ? " und mehr" : "") : "") + '</p><button type="button" class="link" onclick="jrKarteGross()">⤢ Größer ansehen</button>');
+    if (d.orte.length || (S.heim && d.daheim)) K.push('<p class="jr-klein">Eure Orte</p><div class="jr-map"></div>' + (S.heim && d.daheim ? '<p>🏠 ' + Z(d.daheim) + (d.daheim === 1 ? " Moment" : " Momente") + ' zu Hause</p>' : "") + (!d.orte.length ? "" : '<p>📍 ' + (d.orte.length === 1 ? "Ein Ort" : Z(d.orte.length) + " Orte") + (d.orte[0].z > 1 && d.orte[0].n ? ', am häufigsten: <b>' + esc(d.orte[0].n) + '</b>' : d.orte.some(o => o.n) ? ': <b>' + undListe(d.orte.filter(o => o.n).slice(0, 3).map(o => esc(o.n))) + '</b>' + (d.orte.filter(o => o.n).length > 3 ? " und mehr" : "") : "") + '</p>') + '<button type="button" class="link" onclick="jrKarteGross()">⤢ Größer ansehen</button>');
     if (d.kats.length) {
       const max = d.kats[0].n, lieb = d.kats.filter(x => x.n === max).map(x => x.k.zeichen + " " + esc(x.k.name));
       K.push('<p class="jr-klein">Eure Kategorien</p><h3>' + (lieb.length > 1 ? "Gleich beliebt: " : "Am liebsten: ") + undListe(lieb) + '</h3>' +
@@ -3242,7 +3254,7 @@ function zahlenHoch(el) {
   });
 }
 function jrZeigen(y) {
-  y = +y; JR_ORTE = jrDaten(y).orte; const hz = new Date(NOW()); if (hz.getFullYear() > y || (hz.getMonth() === 11 && hz.getDate() === 31)) lsSet(P + "jr-gesehen-" + y, Date.now());   // ein Blick vorab zählt nicht als gesehen
+  y = +y; JR_ORTE = jrDaten(y).karte; const hz = new Date(NOW()); if (hz.getFullYear() > y || (hz.getMonth() === 11 && hz.getDate() === 31)) lsSet(P + "jr-gesehen-" + y, Date.now());   // ein Blick vorab zählt nicht als gesehen
   const K = jrKarten(jrDaten(y));
   let ov = $("jr"); if (!ov) { document.body.insertAdjacentHTML("beforeend", '<div id="jr" class="jr" role="dialog" aria-label="Euer Jahr im Rückblick"></div>'); ov = $("jr"); }
   ov.innerHTML = '<button type="button" class="jr-zu" onclick="jrZu()" aria-label="Schließen">✕</button><div class="jr-band" id="jrBand">' + K.map((h, i) => '<section class="jr-karte" data-i="' + i + '"><div class="jr-inhalt">' + h + '</div></section>').join("") + '</div>' +
@@ -3428,7 +3440,7 @@ function recSenden(typ, id, inhalt, basis) {
 async function recsAnwenden(recs) {
   for (const r of recs.sort((x, y) => x.seq - y.seq)) {
     if (r.typ === "k") {
-      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); } catch (e) {} }
+      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); if ("heim" in d) S.heim = d.heim || null; } catch (e) {} }
       continue;
     }
     if (r.typ === "n") {
