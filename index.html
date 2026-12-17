@@ -337,13 +337,41 @@ html[data-stil="B"] .jr-punkte i.an { background:#111; }
 .nogos summary { cursor:pointer; color:var(--leise); font-weight:600; }
 .nogos .zeile { margin-top:8px; }
 .ruhezeile { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--linie); }
-.ruhezeile span { flex:1; } .ruhezeile input { width:72px; text-align:center; } .ruhezeile small { color:var(--leise); width:74px; line-height:1.2; } .ruhezeile b { font-weight:500; color:var(--leise); font-size:.88rem; }
+.ruhezeile span { flex:1; } .ruhezeile small { color:var(--leise); width:74px; line-height:1.2; } .ruhezeile b { font-weight:500; color:var(--leise); font-size:.88rem; }
 .ortwahl { display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; align-items:center; margin:4px 0 6px; font-size:.88rem; }
 .jr-map { height:min(46vh,320px); border-radius:16px; overflow:hidden; margin:12px 0; border:1px solid var(--linie); }
 html[data-stil="C"] .leaflet-tile, html[data-stil="K"] .leaflet-tile { filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
 html[data-stil="B"] .jr-map { border:3px solid #111; box-shadow:5px 5px 0 #111; border-radius:6px; }
 html[data-stil="K"] .jr-map { border:1px solid rgba(212,175,55,.6); }
 html[data-stil="C"] .jr-map { border:1.5px solid var(--neon2); box-shadow:0 0 14px rgba(95,242,212,.4); }
+/* Einstellungen: Übersicht und Unterseiten */
+.egruppe { margin:18px 4px 6px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--leise); font-weight:600; }
+.eliste { border:1px solid var(--linie); border-radius:16px; background:var(--flaeche); overflow:hidden; }
+.ezeile { display:flex; align-items:center; gap:12px; width:100%; padding:13px 14px; border:0; border-top:1px solid var(--linie); background:none; color:var(--text); font-size:.95rem; text-align:left; cursor:pointer; }
+.eliste .ezeile:first-child { border-top:0; }
+.ezeile:active { background:rgba(128,128,128,.12); }
+.ez-ic { width:26px; text-align:center; font-size:1.15rem; } .ez-t { flex:1; min-width:0; } .ez-w { color:var(--leise); font-size:.85rem; max-width:45%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ez-w.warn { color:var(--gold2,#f5dc85); font-weight:600; } .ez-p { color:var(--leise); font-size:1.2rem; }
+.ezurueck { border:0; background:none; color:var(--gold2,#f5dc85); font-size:.95rem; padding:4px 0; margin:0 0 4px; cursor:pointer; }
+.etitel { margin-top:0; }
+.eneu { margin-top:10px; } .eneu summary { cursor:pointer; color:var(--leise); font-size:.88rem; } .eneu[open] summary { margin-bottom:8px; }
+/* Kategorien kompakt */
+.katliste { display:flex; flex-direction:column; gap:6px; margin:6px 0; }
+.katzeile { display:flex; align-items:center; gap:6px; border:1px solid var(--linie); border-radius:12px; background:var(--flaeche); transition:transform .15s; }
+.katzeile.zieht { transition:none; z-index:5; position:relative; box-shadow:0 8px 20px rgba(0,0,0,.35); }
+.katzeile.weg { padding:8px 10px; opacity:.75; flex-wrap:wrap; } .katzeile.weg select { flex:1; min-width:120px; }
+.kz-griff { padding:12px 6px 12px 12px; color:var(--leise); font-size:1.2rem; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.kz-knopf { flex:1; display:flex; align-items:center; gap:10px; border:0; background:none; color:var(--text); padding:10px 12px 10px 0; text-align:left; font-size:.95rem; cursor:pointer; min-width:0; }
+.kz-name { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .kz-anz { color:var(--leise); font-size:.82rem; }
+/* Drehräder */
+.ruhewert { width:64px; flex:none; padding:7px 0; border-radius:10px; border:1px solid var(--linie); background:var(--flaeche); color:var(--text); font-size:1rem; font-weight:600; text-align:center; cursor:pointer; }
+.raeder { position:relative; display:flex; justify-content:center; gap:14px; margin:10px 0; }
+.raeder::before { content:""; position:absolute; left:20%; right:20%; top:88px; height:44px; border-radius:10px; background:rgba(212,175,55,.14); border:1px solid rgba(212,175,55,.45); pointer-events:none; }
+.rad { width:70px; height:220px; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent); -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent); }
+.rad::-webkit-scrollbar { display:none; }
+.rad-in { padding:88px 0; }
+.rad-z { height:44px; line-height:44px; text-align:center; font-size:1.5rem; color:var(--leise); scroll-snap-align:start; cursor:pointer; transition:color .15s, transform .15s; }
+.rad-z.an { color:var(--text); font-weight:700; transform:scale(1.15); }
+.radwert { text-align:center; margin:4px 0; } .radwert b { font-size:1.6rem; color:var(--gold2,#f5dc85); }
 /* Willkommen */
 .wk { text-align:center; }
 .wk-stufe { font-size:.75rem; color:var(--leise); margin:0 0 8px; }
@@ -759,7 +787,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
   <button type="button" data-s="matches" onclick="location.hash='#matches'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Matches</button>
   <button type="button" class="mitte" data-s="slots" onclick="location.hash='#slots'"><span class="knubbel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="5" height="12" rx="1.5"/><rect x="9.5" y="6" width="5" height="12" rx="1.5"/><rect x="16" y="6" width="5" height="12" rx="1.5"/></svg></span>Slots</button>
   <button type="button" data-s="erlebt" onclick="location.hash='#erlebt'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16l-5.1 2.7L8 13 3.7 9l5.8-.7z"/></svg>Erlebt</button>
-  <button type="button" data-s="einstellungen" onclick="location.hash='#einstellungen'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Einstellungen</button>
+  <button type="button" data-s="einstellungen" onclick="ESEITE=null;if(location.hash==='#einstellungen'){zeichne();window.scrollTo(0,0)}else location.hash='#einstellungen'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Einstellungen</button>
 </div></nav>
 
 <button type="button" id="nachOben" aria-label="Nach oben" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -773,7 +801,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 37 · Ruhezeiten in Erlebnissen";
+const APP_STAND = "Grundgerüst 38 · Neue Einstellungen";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -2506,30 +2534,102 @@ function pauseSetzenDauer() { const b = pauseBis(); if (!b || b - NOW() > 365 * 
 function pauseSetzen(bis) { const b = bis || naechste6(); S.pause = { von: ichP(), bis: b, ts: NOW() }; speichern(); blattZu(); zeichne(); toast(bis ? "Die Walzen ruhen bis " + datumZeit(b) + " Uhr." : "Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: b }); }
 function pauseAufheben() { S.pause = null; speichern(); blattZu(); zeichne(); toast("Pause aufgehoben."); if (online()) apiOderMerken("pause", { aus: true }); }
 function kInhalt() { return { kategorien: S.kategorien, namen: S.namen, heim: S.heim || null, ruhe: S.ruhe || null }; }
-function ruheSetzen(g, v) { const n = Math.max(0, Math.min(500, Math.round(+v || 0))); S.ruhe = Object.assign({}, S.ruhe || {}, { [g]: n }); if (S.ruhe[g] === RUHE_STD[g]) delete S.ruhe[g]; speichern(); kSenden(); toast("Gespeichert ✓"); zeichne(); }
+function ruheSetzen(g, v) { const n = Math.max(0, Math.min(52, Math.round(+v || 0))); S.ruhe = Object.assign({}, S.ruhe || {}, { [g]: n }); if (S.ruhe[g] === RUHE_STD[g]) delete S.ruhe[g]; speichern(); kSenden(); toast("Gespeichert ✓"); zeichne(); }
 function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, kInhalt()).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
 
 // ---------- Einstellungen ----------
+// ---------- Einstellungen: Übersicht mit Unterseiten ----------
+let ESEITE = null;
+function eOeffnen(k) { ESEITE = k; zeichne(); window.scrollTo(0, 0); }
+window.addEventListener("hashchange", () => { ESEITE = null; });
+const EU = {
+  name: ["👤", "Dein Name"], kopplung: ["💞", "Kopplung"], heim: ["🏠", "Zuhause"],
+  kat: ["🗂", "Kategorien"], ruhe: ["💤", "Ruhezeiten"],
+  stil: ["🎨", "Aussehen"], ton: ["🔊", "Ton"], push: ["🔔", "Mitteilungen"],
+  sicher: ["🔒", "PIN und Face ID"], sicherung: ["💾", "Sicherung"], datei: ["📤", "Aufgaben exportieren und importieren"], bilder: ["🖼", "Bilder"],
+  jahr: ["✨", "Euer Jahr im Rückblick"], test: ["🧪", "TEST-Werkzeuge"]
+};
+function eWert(k) {
+  const ich = ichP(), pa = partnerP();
+  if (k === "name") return esc(name(ich));
+  if (k === "kopplung") return S.lokal.gekoppelt ? "✓ " + esc(name(pa)) : online() ? "noch offen" : "nur auf diesem Gerät";
+  if (k === "heim") return S.heim ? esc(S.heim.n || "festgelegt") : "nicht festgelegt";
+  if (k === "kat") return String(S.kategorien.length);
+  if (k === "ruhe") return S.ruhe && Object.keys(S.ruhe).length ? "angepasst" : "Standard";
+  if (k === "stil") return { K: "Klassisch", A: "Diner", B: "Comic", C: "Neon-Motel" }[stilGewaehlt()] || "";
+  if (k === "ton") return tonAn() ? "an" : "aus";
+  if (k === "push") return lsGet(P + "pushan", false) ? "an" : "aus";
+  if (k === "sicher") return bioDa() ? "Face ID" : "PIN";
+  if (k === "sicherung") { const t = lsGet(P + "sichT", 0); return t ? "zuletzt " + datum(t) : "noch keine"; }
+  if (k === "bilder") { const alle = [...new Set(S.aufgaben.map(a => a.bild || String(a.nr).padStart(3, "0")))]; return alle.filter(b => KLEIN[b]).length + " / " + alle.length; }
+  return "";
+}
+function eZeile(k, warn) { return '<button type="button" class="ezeile" onclick="eOeffnen(\'' + k + '\')"><span class="ez-ic">' + EU[k][0] + '</span><span class="ez-t">' + EU[k][1] + '</span><span class="ez-w' + (warn ? " warn" : "") + '">' + eWert(k) + '</span><span class="ez-p">›</span></button>'; }
+function eGruppe(titel, zeilen) { return '<p class="egruppe">' + titel + '</p><div class="eliste">' + zeilen.join("") + '</div>'; }
 function einstellungenSeite(m) {
-  const ich = ichP(), pa = partnerP(), pp = lsGet(P + "push-" + ich, {});
-  const PUSH = [["erlebt", "Erlebnis bestätigen"], ["bewertet", "Partner hat bewertet"], ["match", "Neues Match"], ["zieht", "Partner zieht gerade (gemeinsamer Modus)"], ["neu", "Neue Aufgabe hinzugefügt"], ["stimmung", "In Stimmung"], ["pause", "Heute nicht"], ["wunsch", "Gemeinsamer Wunsch"], ["notiz", "Neue Notiz"], ["gemeinsam", "Einladung zum gemeinsamen Drehen"], ["einig", "Ihr seid euch einig"], ["jahr", "Euer Jahr im Rückblick (31.12.)"]];
-  let h = '<h2>Einstellungen</h2><p class="unter">' + APP_STAND + (TEST ? " · TEST" : "") + ' · <button type="button" class="link" onclick="updSuchen()">Nach neuer Version suchen</button> · <button type="button" class="link" onclick="willkommen()">Einrichtung ansehen</button></p>';
+  if (ESEITE && EU[ESEITE]) {
+    const f = { name: eName, kopplung: eKopplung, heim: eHeim, kat: () => katKarte(), ruhe: eRuhe, stil: eStil, ton: eTon, push: ePush, sicher: eSicher, sicherung: eSicherung, datei: eDatei, bilder: eBilder, jahr: () => jrKarte(), test: eTest }[ESEITE];
+    m.innerHTML = '<button type="button" class="ezurueck" onclick="eOeffnen(null)">‹ Einstellungen</button><h2 class="etitel">' + EU[ESEITE][0] + " " + EU[ESEITE][1] + '</h2>' + f().replace(/<div class="karte"( id="[^"]*")?><h3>[^<]*<\/h3>/, '<div class="karte"$1>');
+    return;
+  }
+  let h = '<h2>Einstellungen</h2>';
   if (sicherungFaellig()) h += '<div class="tipp" style="flex-wrap:wrap"><span style="flex:1 1 100%">💾 Magst du mal wieder eine Sicherung machen? Dauert nur eine Minute.</span><button type="button" style="margin-left:0" onclick="sicherungLaden()">Jetzt sichern</button><button type="button" onclick="sicherungSpaeter()">Später</button></div>';
-  h += '<div class="karte"><h3>Namen</h3><p class="hinweis" style="margin:0">Nur Spitznamen, sie werden verschlüsselt gespeichert.</p>' +
-    '<label class="feld">Du</label><input type="text" id="nameIch" value="' + esc(S.namen[ich]) + '" placeholder="' + (ich === "A" ? "Person A" : "Person B") + '">' +
-    '<label class="feld">Dein Partner / deine Partnerin</label><input type="text" id="namePa" value="' + esc(S.namen[pa]) + '" placeholder="' + (pa === "A" ? "Person A" : "Person B") + '">' +
-    '<button type="button" class="knopf breit" onclick="namenSpeichern()">Namen speichern</button></div>';
-  h += katKarte();
-  if (online()) h += '<div class="karte"><h3>Kopplung</h3><p style="margin:0 0 6px">' + (S.lokal.gekoppelt ? "✓ Ihr seid beide gekoppelt." : "Das zweite Gerät ist noch nicht gekoppelt.") + '</p><button type="button" class="knopf breit" onclick="einladen()">' + (S.lokal.gekoppelt ? "Neues Gerät für " + esc(name(pa)) + " koppeln" : "Gerät von " + esc(name(pa)) + " koppeln") + '</button>' +
+  if (online() && !S.lokal.gekoppelt) h += eKopplung();
+  h += eGruppe("Ihr zwei", [eZeile("name"), eZeile("kopplung", online() && !S.lokal.gekoppelt), eZeile("heim")]);
+  h += eGruppe("Spiel", [eZeile("kat"), eZeile("ruhe")]);
+  h += eGruppe("Aussehen und Gefühl", [eZeile("stil"), eZeile("ton"), eZeile("push")]);
+  h += eGruppe("Sicherheit und Daten", [eZeile("sicher"), eZeile("sicherung", sicherungFaellig()), eZeile("datei"), eZeile("bilder")]);
+  h += eGruppe("Mehr", (jrJahre().length ? [eZeile("jahr")] : []).concat(['<button type="button" class="ezeile" onclick="willkommen()"><span class="ez-ic">🧭</span><span class="ez-t">Einrichtung ansehen</span><span class="ez-p">›</span></button>',
+    '<button type="button" class="ezeile" onclick="updSuchen()"><span class="ez-ic">⬆️</span><span class="ez-t">Nach neuer Version suchen</span><span class="ez-w">' + esc(APP_STAND.replace(/^Grundgerüst (\d+).*$/, "Version $1")) + '</span></button>'], TEST ? [eZeile("test")] : []));
+  h += '<p class="hinweis" style="text-align:center;margin-top:14px">' + APP_STAND + (TEST ? " · TEST" : "") + '</p>';
+  m.innerHTML = h;
+}
+function eName() {
+  const ich = ichP(), pa = partnerP();
+  return '<div class="karte"><label class="feld">So heißt du in der App</label><input type="text" id="nameIch" maxlength="30" value="' + esc(S.namen[ich] || "") + '" placeholder="Spitzname">' +
+    '<button type="button" class="knopf gold breit" onclick="namenSpeichern()">Speichern</button><p class="hinweis">Nur ein Spitzname, verschlüsselt gespeichert. Jeder ändert nur seinen eigenen.</p>' +
+    (S.lokal.gekoppelt || S.namen[pa] ? '<p style="margin:14px 0 0">💞 ' + esc(name(pa)) + ' <span class="hinweis">nennt sich so in der App.</span></p>' : "") + '</div>';
+}
+function eKopplung() {
+  const ich = ichP(), pa = partnerP(); let h = "";
+  if (S.lokal.gekoppelt) {
+    return '<div class="karte"><p style="margin:0 0 4px;font-size:1.05rem">💞 Gekoppelt mit <b>' + esc(name(pa)) + '</b></p>' +
+      '<p class="hinweis">Stand: ' + (S.lokal.syncT ? "abgeglichen " + datumZeit(S.lokal.syncT) : "noch nicht abgeglichen") + (S.lokal.ops.length ? " · " + S.lokal.ops.length + " warten auf Internet" : "") + '</p>' +
+      '<details class="eneu"><summary>Neues Handy koppeln …</summary><p class="hinweis">Nur nötig, wenn ' + esc(name(pa)) + ' ein neues Handy hat oder die App neu einrichten muss.</p>' + kopplungKnoepfe() + '</details></div>';
+  }
+  h += '<div class="karte"><h3>Kopplung</h3><p style="margin:0 0 6px">' + (S.lokal.gekoppelt ? "✓ Ihr seid beide gekoppelt." : "Das zweite Gerät ist noch nicht gekoppelt.") + '</p><button type="button" class="knopf breit" onclick="einladen()">' + (S.lokal.gekoppelt ? "Neues Gerät für " + esc(name(pa)) + " koppeln" : "Gerät von " + esc(name(pa)) + " koppeln") + '</button>' +
     '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="einladungSenden()">💌 Einladung per Nachricht</button>' + (navigator.share ? '<button type="button" class="knopf" onclick="einladungTeilen()">Teilen …</button>' : "") + '</div>' +
     '<p class="hinweis">Die Nachricht enthält nur den Link und eine kurze Anleitung, keinen Schlüssel. Gekoppelt wird danach mit dem QR-Code.</p>' +
     '<p class="hinweis">Stand: ' + (S.lokal.syncT ? "abgeglichen " + datumZeit(S.lokal.syncT) : "noch nicht abgeglichen") + (S.lokal.ops.length ? " · " + S.lokal.ops.length + " warten auf Internet" : "") + '</p></div>';
+  return h;
+}
+function kopplungKnoepfe() {
+  const pa = partnerP();
+  return '<button type="button" class="knopf breit" onclick="einladen()">QR-Code für ' + esc(name(pa)) + ' zeigen</button>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="einladungSenden()">💌 Einladung per Nachricht</button>' + (navigator.share ? '<button type="button" class="knopf" onclick="einladungTeilen()">Teilen …</button>' : "") + '</div>' +
+    '<p class="hinweis">Die Nachricht enthält nur den Link und eine kurze Anleitung, keinen Schlüssel. Gekoppelt wird danach mit dem QR-Code.</p>';
+}
+function eHeim() {
+  const ich = ichP(), pa = partnerP(); let h = "";
+  h += '<div class="karte"><h3>🏠 Zuhause</h3><p class="hinweis" style="margin-top:0">Gilt für euch beide. Alles, was nicht als „📍 Nicht zu Hause“ markiert ist, zeigt die Karte im Jahresrückblick hier.</p>' +
+    (S.heim ? '<p style="margin:6px 0">🏠 ' + esc(S.heim.n || "Zuhause") + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="ortWaehlen(null,true)">Ändern</button><button type="button" class="knopf" onclick="heimWeg()">Entfernen</button></div>'
+      : '<button type="button" class="knopf breit" onclick="ortWaehlen(null,true)">🗺 Auf der Karte festlegen</button>') + '</div>';
+  return h;
+}
+function ePush() {
+  const ich = ichP(), pa = partnerP(); let h = "";
+  const pp = lsGet(P + "push-" + ich, {});
+  const PUSH = [["erlebt", "Erlebnis bestätigen"], ["bewertet", "Partner hat bewertet"], ["match", "Neues Match"], ["zieht", "Partner zieht gerade (gemeinsamer Modus)"], ["neu", "Neue Aufgabe hinzugefügt"], ["stimmung", "In Stimmung"], ["pause", "Heute nicht"], ["wunsch", "Gemeinsamer Wunsch"], ["notiz", "Neue Notiz"], ["gemeinsam", "Einladung zum gemeinsamen Drehen"], ["einig", "Ihr seid euch einig"], ["jahr", "Euer Jahr im Rückblick (31.12.)"]];
   const pushAn = !!lsGet(P + "pushan", false), standalone = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
   h += '<div class="karte"><h3>Mitteilungen</h3><p class="hinweis" style="margin:0 0 4px">Jede einzeln ein- und ausschaltbar. Keine täglichen Erinnerungen.</p>' +
     (online() ? '<label class="schalter"><span class="sw"><input type="checkbox"' + (pushAn ? " checked" : "") + ' onchange="pushUmschalten(this.checked,this)"><i></i></span><b>Mitteilungen auf diesem Gerät</b></label>' + (!standalone ? '<p class="hinweis">Auf dem iPhone nur in der App vom Home-Bildschirm.</p>' : "") : '<p class="hinweis"><b>Wirken erst mit Worker.</b></p>') +
     PUSH.map(p => '<label class="schalter"><span class="sw"><input type="checkbox"' + (pp[p[0]] !== false ? " checked" : "") + ' onchange="pushSetzen(\'' + p[0] + '\',this.checked)"><i></i></span>' + p[1] + '</label>').join("") +
     '<label class="schalter"><span class="sw"><input type="checkbox"' + (pp.diskret ? " checked" : "") + ' onchange="pushSetzen(\'diskret\',this.checked)"><i></i></span>Diskrete Texte (auf dem Sperrbildschirm nur „Neue Nachricht“)</label>' +
     (online() && pushAn ? '<button type="button" class="knopf breit" onclick="pushTest()">Testnachricht senden</button>' : "") + '</div>';
+  return h;
+}
+function eStil() {
+  const ich = ichP(), pa = partnerP(); let h = "";
   {
     const st = stilGewaehlt(), wahl = [["K", "Klassisch", "mK", "JACKPOT"], ["A", "Diner & Jukebox", "mA", "Jackpot"], ["B", "Comic & Raster", "mB", "JACKPOT!"], ["C", "Neon-Motel", "mC", "Jackpot"]];
     h += '<div class="karte"><h3>Aussehen</h3><div class="stilwahl">' + wahl.map(w => '<button type="button" class="' + (st === w[0] ? "an" : "") + '" onclick="stilSetzen(\'' + w[0] + '\')"><div class="muster ' + w[2] + '">' + w[3] + '</div>' + w[1] + '</button>').join("") +
@@ -2538,29 +2638,43 @@ function einstellungenSeite(m) {
       '<label class="schalter"><span class="sw"><input type="checkbox"' + (dekoAn() ? " checked" : "") + ' onchange="dekoSetzen(this.checked)"><i></i></span>Jahreszeit im Hintergrund (' + (SAISON_ZEICHEN[document.documentElement.dataset.saison] || ["❄️"])[0] + ')</label>' +
       (TEST ? '<div class="knopfreihe">' + [["fr", "🌸"], ["so", "☀️"], ["he", "🍂"], ["wi", "❄️"]].map(x => '<button type="button" class="knopf' + (document.documentElement.dataset.saison === x[0] ? " an" : "") + '" onclick="saisonTest(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div><p class="hinweis">TEST: Jahreszeit vorübergehend umschalten.</p>' : "") + '</div>';
   }
-  h += '<div class="karte"><h3>🏠 Zuhause</h3><p class="hinweis" style="margin-top:0">Gilt für euch beide. Alles, was nicht als „📍 Nicht zu Hause“ markiert ist, zeigt die Karte im Jahresrückblick hier.</p>' +
-    (S.heim ? '<p style="margin:6px 0">🏠 ' + esc(S.heim.n || "Zuhause") + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="ortWaehlen(null,true)">Ändern</button><button type="button" class="knopf" onclick="heimWeg()">Entfernen</button></div>'
-      : '<button type="button" class="knopf breit" onclick="ortWaehlen(null,true)">🗺 Auf der Karte festlegen</button>') + '</div>';
-  const rz = ruhe();
-  h += '<div class="karte"><h3>💤 Ruhezeiten</h3><p class="hinweis" style="margin-top:0">Nach wie vielen weiteren gemeinsamen Erlebnissen eine Aufgabe wieder gezogen werden kann. Gezählt werden Erlebnisse, nicht Tage. So kommt nach einer längeren Pause nicht alles auf einmal zurück. Gilt für euch beide.</p>' +
-    RUHE_REIHE.map(g => '<div class="ruhezeile"><span>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</span><input type="number" inputmode="numeric" min="0" max="500" value="' + rz[g] + '" onchange="ruheSetzen(\'' + g + '\',this.value)"><small>Erlebnisse</small></div>').join("") +
-    '<div class="ruhezeile"><span>🚫 No-Gos</span><b>bleiben draußen</b></div><p class="hinweis">Wird die Auswahl einmal knapp, kommen die Nächsten in dieser Reihenfolge etwas früher zurück. Mit „▶ Freigeben“ holt ihr jede Aufgabe jederzeit von Hand zurück.</p>' +
-    (S.ruhe && Object.keys(S.ruhe).length ? '<button type="button" class="knopf breit" onclick="S.ruhe=null;speichern();kSenden();zeichne()">Auf Standard zurücksetzen</button>' : "") + '</div>';
-  h += jrKarte();
+  return h;
+}
+function eTon() {
+  const ich = ichP(), pa = partnerP(); let h = "";
   h += '<div class="karte"><h3>Ton</h3><label class="schalter"><span class="sw"><input type="checkbox"' + (tonAn() ? " checked" : "") + ' onchange="tonSetzen(this.checked)"><i></i></span>Spielautomaten-Töne auf diesem Handy</label>' +
     '<div class="knopfreihe"><button type="button" class="knopf" onclick="tonProbe()">Probehören</button></div><p class="hinweis">Die Töne klingen auch, wenn das Handy auf lautlos steht. Leiser oder lauter geht mit den Lautstärketasten. Läuft gerade Musik, hält sie beim Drehen an.</p></div>';
+  return h;
+}
+function eSicher() {
+  const ich = ichP(), pa = partnerP(); let h = "";
   h += '<div class="karte"><h3>Sicherheit</h3><div class="knopfreihe"><button type="button" class="knopf" onclick="pinAendern()">PIN ändern</button><button type="button" class="knopf" onclick="sperren()">Jetzt sperren</button></div><p class="hinweis">Nach 3 Minuten im Hintergrund sperrt sich die App.</p>' + bioKarte() + '</div>';
+  return h;
+}
+function eBilder() {
+  const ich = ichP(), pa = partnerP(); let h = "";
   {
     const alle = [...new Set(S.aufgaben.map(a => a.bild || String(a.nr).padStart(3, "0")))], gesp = alle.filter(b => KLEIN[b]).length;
     h += '<div class="karte"><h3>Bilder</h3><p class="hinweis" style="margin:0">' + gesp + ' von ' + alle.length + ' Bildern sind verkleinert auf diesem Handy gespeichert und erscheinen sofort.</p>' +
       '<div class="knopfreihe"><button type="button" class="knopf" onclick="bilderAlleLaden()">Alle Bilder jetzt laden</button><button type="button" class="knopf" onclick="bilderNeu()">Bilder neu laden</button></div>' +
       '<p class="hinweis">Neu hochgeladene Bilder erscheinen, sobald ihr die App neu öffnet, oder sofort mit „Alle Bilder jetzt laden“. „Bilder neu laden“ braucht ihr nur, wenn ein Bild im Repo ausgetauscht wurde.</p></div>';
   }
+  return h;
+}
+function eDatei() {
+  const ich = ichP(), pa = partnerP(); let h = "";
   h += '<div class="karte"><h3>Aufgaben exportieren</h3><p class="hinweis" style="margin:0">Alle gespeicherten Aufgaben mit ihren Kategorien. Die JSON-Datei lässt sich in der anderen Version (TEST oder LIVE) wieder importieren, die CSV-Datei öffnet sich als Tabelle.</p>' +
     '<div class="knopfreihe"><button type="button" class="knopf" onclick="exportieren(\'json\')">Als JSON</button><button type="button" class="knopf" onclick="exportieren(\'csv\')">Als Tabelle (CSV)</button></div><p class="hinweis">Die Datei ist <b>nicht verschlüsselt</b>. Nur aufs Handy, nicht ins Repo, und nach dem Import löschen.</p></div>';
   h += '<div class="karte"><h3>Aufgaben importieren</h3><p class="hinweis" style="margin:0">Eine Aufgabenliste (JSON, CSV oder Text) übernehmen. Was schon vorhanden ist, wird übersprungen. Danach gilt die Liste für euch beide.</p><div class="knopfreihe"><label class="knopf">Datei auswählen …<input type="file" accept=".json,.csv,.txt" style="display:none" onchange="importieren(this)"></label></div></div>';
+  return h;
+}
+function eSicherung() {
+  const ich = ichP(), pa = partnerP(); let h = "";
   h += '<div class="karte"><h3>Sicherung</h3><p class="hinweis" style="margin:0">Verschlüsselt, nur mit eurer PIN lesbar.</p><div class="knopfreihe"><button type="button" class="knopf" onclick="sicherungLaden()">Sicherung herunterladen</button><label class="knopf">Sicherung einspielen<input type="file" accept=".json" style="display:none" onchange="sicherungEinspielen(this)"></label></div></div>';
-  if (TEST) {
+  return h;
+}
+function eTest() {
+  const ich = ichP(), pa = partnerP(); let h = "";
     h += '<div class="karte" id="testWerkzeug" style="border-color:rgba(233,135,58,.6)"><h3 style="color:var(--test)">TEST-Werkzeuge</h3>' +
       '<label class="feld">Ansicht als (Partner-Simulation)</label><div class="modus" style="margin:0"><button type="button" class="' + (ichP() === "A" ? "an" : "") + '" onclick="simSetzen(\'A\')">' + esc(name("A")) + ' (A)</button><button type="button" class="' + (ichP() === "B" ? "an" : "") + '" onclick="simSetzen(\'B\')">' + esc(name("B")) + ' (B)</button></div>' +
       '<label class="feld">Test-Zeit: <b>' + datumZeit(NOW()) + '</b> · ' + JZ[jahreszeit()].join(" ") + '</label><div class="knopfreihe">' +
@@ -2575,26 +2689,93 @@ function einstellungenSeite(m) {
       '<label class="feld">Gemeinsamer Modus: Partner spielen</label><div class="knopfreihe">' +
       '<button type="button" class="knopf" onclick="simDa()">Partner ist da</button><button type="button" class="knopf" onclick="simDreht()">Partner dreht</button>' +
       [1, 2, 3].map(i => '<button type="button" class="knopf" onclick="simTippt(' + i + ')">Partner tippt ' + i + '</button>').join("") + '</div></div>';
-  }
-  m.innerHTML = h;
+  
+  return h;
 }
-function namenSpeichern() { S.namen[ichP()] = $("nameIch").value.trim().slice(0, 30); S.namen[partnerP()] = $("namePa").value.trim().slice(0, 30); speichern(); zeichne(); toast("Namen gespeichert ✓"); kSenden(); }
+function eRuhe() {
+  const rz = ruhe();
+  return '<div class="karte"><p class="hinweis" style="margin-top:0">Nach wie vielen weiteren gemeinsamen Erlebnissen eine Aufgabe wieder gezogen werden kann. Gezählt werden Erlebnisse, nicht Tage. So kommt nach einer längeren Pause nicht alles auf einmal zurück. Gilt für euch beide.</p>' +
+    RUHE_REIHE.map(g => '<div class="ruhezeile"><span>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</span><button type="button" class="ruhewert" onclick="ruheRad(\'' + g + '\')">' + rz[g] + '</button><small>Erlebnisse</small></div>').join("") +
+    '<div class="ruhezeile"><span>🚫 No-Gos</span><b>bleiben draußen</b></div><p class="hinweis">Wird die Auswahl einmal knapp, kommen die Nächsten in dieser Reihenfolge etwas früher zurück. Mit „▶ Freigeben“ holt ihr jede Aufgabe jederzeit von Hand zurück.</p>' +
+    (S.ruhe && Object.keys(S.ruhe).length ? '<button type="button" class="knopf breit" onclick="S.ruhe=null;speichern();kSenden();zeichne()">Auf Standard zurücksetzen</button>' : "") + '</div>';
+}
+// Drehrad mit zwei Spalten (Zehner 0–5, Einer 0–9), Wert 0–52
+function radSpalte(id, n, w) { return '<div class="rad" id="' + id + '"><div class="rad-in">' + Array.from({ length: n }, (_, i) => '<div class="rad-z' + (i === w ? " an" : "") + '">' + i + '</div>').join("") + '</div></div>'; }
+function ruheRad(g) {
+  const v = ruhe()[g];
+  blatt('<h3>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</h3><p class="hinweis">Ruht für so viele gemeinsame Erlebnisse:</p><div class="raeder">' + radSpalte("radZ", 6, Math.floor(v / 10)) + radSpalte("radE", 10, v % 10) + '</div>' +
+    '<p class="radwert"><b id="radWert">' + v + '</b> Erlebnisse</p><p class="hinweis" id="radHinweis" style="text-align:center;min-height:1.2em"></p>' +
+    '<button type="button" class="knopf gold breit" onclick="ruheRadNehmen(\'' + g + '\')">Übernehmen</button><button type="button" class="knopf breit" onclick="blattZu()">Abbrechen</button>');
+  ["radZ", "radE"].forEach(id => {
+    const el = $(id), H = 44, z = +el.querySelector(".rad-z.an").textContent; el.scrollTop = z * H;
+    let t = null; el.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { const i = Math.round(el.scrollTop / H); el.querySelectorAll(".rad-z").forEach((d, j) => d.classList.toggle("an", j === i)); haptik(5); radWert(); }, 90); }, { passive: true });
+    el.querySelectorAll(".rad-z").forEach((d, j) => d.onclick = () => el.scrollTo({ top: j * H, behavior: "smooth" }));
+  });
+}
+function radWert() {
+  const z = Math.round($("radZ").scrollTop / 44), e = Math.round($("radE").scrollTop / 44), v = Math.min(52, z * 10 + e);
+  $("radWert").textContent = v; $("radHinweis").textContent = z * 10 + e > 52 ? "Höchstens 52." : v === 0 ? "0 heißt: gleich wieder dabei." : ""; return v;
+}
+function ruheRadNehmen(g) { const v = radWert(); blattZu(); ruheSetzen(g, v); }
+function namenSpeichern() { S.namen[ichP()] = $("nameIch").value.trim().slice(0, 30); speichern(); zeichne(); toast("Name gespeichert ✓"); kSenden(); }
 // ---- Kategorien verwalten (Entwurf KE, gespeichert wird für beide) ----
 let KE = null;
 function katEntwurf() { if (!KE) KE = JSON.parse(JSON.stringify(S.kategorien)); return KE; }
+let KQ = "";
 function katKarte() {
-  const liste = KE || S.kategorien, anz = id => S.aufgaben.filter(a => hatKat(a, id)).length, aktiv = liste.filter(k => !k._weg);
-  return '<div class="karte" id="katKarte"><h3>Kategorien</h3><p class="hinweis" style="margin:0 0 8px">Beliebig viele. Tippe auf das Symbol, um Symbol und Farbe zu ändern.</p>' + liste.map((k, i) => {
-    if (k._weg) return '<div class="katedit weg"><div class="katedit-kopf"><span class="katpunkt" style="background:' + k.farbe + '">' + k.zeichen + '</span><s style="flex:1">' + esc(k.name) + '</s><button type="button" class="link" onclick="katRueck(' + i + ')">doch behalten</button></div>' +
-      (anz(k.id) ? '<label class="feld">' + anz(k.id) + ' Aufgaben verschieben nach</label><select onchange="KE[' + i + '].ziel=this.value">' + aktiv.map(x => '<option value="' + x.id + '"' + (k.ziel === x.id ? " selected" : "") + '>' + x.zeichen + " " + esc(x.name) + '</option>').join("") + '</select>' : "") + '</div>';
-    return '<div class="katedit"><div class="katedit-kopf"><button type="button" class="katpunkt gross" style="background:' + k.farbe + '" onclick="katSymbolBlatt(' + i + ')" aria-label="Symbol und Farbe">' + k.zeichen + '</button>' +
-      '<input type="text" value="' + esc(k.name) + '" maxlength="40" oninput="katEntwurf()[' + i + '].name=this.value">' +
-      '<button type="button" class="rund klein" onclick="katSchieben(' + i + ',-1)"' + (i === 0 ? " disabled" : "") + ' aria-label="nach oben">↑</button><button type="button" class="rund klein" onclick="katSchieben(' + i + ',1)"' + (i === liste.length - 1 ? " disabled" : "") + ' aria-label="nach unten">↓</button><button type="button" class="rund klein" onclick="katWeg(' + i + ')" aria-label="löschen">✕</button></div>' +
-      '<small class="hinweis" style="margin-left:52px">' + anz(k.id) + (anz(k.id) === 1 ? " Aufgabe" : " Aufgaben") + '</small></div>';
-  }).join("") + '<button type="button" class="knopf breit" onclick="katNeu()">＋ Neue Kategorie</button>' +
-    '<div class="knopfreihe"><button type="button" class="knopf" onclick="KE=null;katKarteNeu()">Verwerfen</button><button type="button" class="knopf gold" style="flex:1" onclick="katSpeichern()">Kategorien für alle speichern</button></div></div>';
+  const liste = KE || S.kategorien, anz = id => S.aufgaben.filter(a => hatKat(a, id)).length, aktiv = liste.filter(k => !k._weg), q = KQ.trim().toLowerCase();
+  let h = '<div class="karte" id="katKarte"><h3>Kategorien</h3><button type="button" class="knopf gold breit" style="margin:0 0 10px" onclick="katNeu()">＋ Neue Kategorie</button>';
+  if (liste.length > 10) h += '<div class="suchfeld"><input type="search" id="katSuche" class="lsuche" placeholder="Kategorie suchen" value="' + esc(KQ) + '" oninput="KQ=this.value;katListeNeu()" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this)">✕</button></div>';
+  h += '<div class="katliste" id="katListe">' + katListeHtml() + '</div>';
+  h += '<p class="hinweis">Antippen zum Bearbeiten. Zum Sortieren am ≡ festhalten und ziehen.</p>';
+  if (KE) h += '<div class="knopfreihe katspeichern"><button type="button" class="knopf" onclick="KE=null;katKarteNeu()">Verwerfen</button><button type="button" class="knopf gold" style="flex:1" onclick="katSpeichern()">Für euch beide speichern</button></div>';
+  return h + '</div>';
 }
-function katKarteNeu() { const c = $("katKarte"); if (c) c.outerHTML = katKarte(); }
+function katListeHtml() {
+  const liste = KE || S.kategorien, anz = id => S.aufgaben.filter(a => hatKat(a, id)).length, aktiv = liste.filter(k => !k._weg), q = KQ.trim().toLowerCase();
+  return liste.map((k, i) => {
+    if (q && !String(k.name || "").toLowerCase().includes(q)) return "";
+    if (k._weg) return '<div class="katzeile weg"><span class="katpunkt" style="background:' + k.farbe + '">' + k.zeichen + '</span><s class="kz-name">' + esc(k.name) + '</s>' +
+      (anz(k.id) ? '<select onchange="KE[' + i + '].ziel=this.value" aria-label="Aufgaben verschieben nach">' + aktiv.map(x => '<option value="' + x.id + '"' + (k.ziel === x.id ? " selected" : "") + '>→ ' + x.zeichen + " " + esc(x.name) + '</option>').join("") + '</select>' : "") +
+      '<button type="button" class="link" onclick="katRueck(' + i + ')">zurück</button></div>';
+    return '<div class="katzeile" data-i="' + i + '"><span class="kz-griff"' + (q ? ' style="visibility:hidden"' : "") + ' onpointerdown="katZiehen(event,' + i + ')" aria-label="Verschieben">≡</span>' +
+      '<button type="button" class="kz-knopf" onclick="katBearbeiten(' + i + ')"><span class="katpunkt" style="background:' + k.farbe + '">' + k.zeichen + '</span><span class="kz-name">' + (esc(k.name) || "<i>ohne Namen</i>") + '</span><span class="kz-anz">' + anz(k.id) + '</span><span class="ez-p">›</span></button></div>';
+  }).join("");
+}
+function katListeNeu() { const l = $("katListe"); if (l) l.innerHTML = katListeHtml(); }
+function katBearbeiten(i) {
+  const k = katEntwurf()[i], anz = S.aufgaben.filter(a => hatKat(a, k.id)).length;
+  blatt('<h3><span class="katpunkt gross" style="background:' + k.farbe + ';display:inline-grid;width:38px;height:38px;flex:none;vertical-align:middle;margin-right:8px">' + k.zeichen + '</span>' + esc(k.name || "Neue Kategorie") + '</h3>' +
+    '<label class="feld">Name</label><input type="text" id="katName" maxlength="40" value="' + esc(k.name || "") + '" placeholder="Name der Kategorie" oninput="katEntwurf()[' + i + '].name=this.value">' +
+    '<label class="feld">Symbol</label><div class="symbolraster">' + KAT_SYMBOLE.map(z => '<button type="button" class="' + (z === k.zeichen ? "an" : "") + '" onclick="katEntwurf()[' + i + '].zeichen=\'' + z + '\';katBearbeiten(' + i + ')">' + z + '</button>').join("") + '</div>' +
+    '<label class="feld">Farbe</label><div class="farbraster">' + KAT_FARBEN.map(f => '<button type="button" class="' + (f === k.farbe ? "an" : "") + '" style="background:' + f + '" onclick="katEntwurf()[' + i + '].farbe=\'' + f + '\';katBearbeiten(' + i + ')"></button>').join("") + '</div>' +
+    '<p class="hinweis">' + anz + (anz === 1 ? " Aufgabe gehört" : " Aufgaben gehören") + ' zu dieser Kategorie.</p>' +
+    '<button type="button" class="knopf gold breit" onclick="blattZu();katKarteNeu()">Fertig</button><button type="button" class="knopf breit" onclick="blattZu();katWeg(' + i + ')">🗑 Kategorie löschen</button>');
+  if (!k.name) setTimeout(() => { const f = $("katName"); if (f) f.focus(); }, 60);
+}
+// Sortieren per Ziehen am Griff
+function katZiehen(ev, i) {
+  ev.preventDefault();
+  const liste = $("katListe"), zeile = liste.querySelector('.katzeile[data-i="' + i + '"]'); if (!zeile) return;
+  const zeilen = [...liste.querySelectorAll(".katzeile:not(.weg)")], H = zeile.offsetHeight + 6, y0 = ev.clientY, von = zeilen.indexOf(zeile);
+  let nach = von; zeile.classList.add("zieht"); try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
+  const mv = e => {
+    const dy = e.clientY - y0; zeile.style.transform = "translateY(" + dy + "px)";
+    nach = Math.max(0, Math.min(zeilen.length - 1, von + Math.round(dy / H)));
+    zeilen.forEach((z, j) => { if (z === zeile) return; let s = 0; if (von < nach && j > von && j <= nach) s = -H; if (von > nach && j < von && j >= nach) s = H; z.style.transform = s ? "translateY(" + s + "px)" : ""; });
+  };
+  const los = () => {
+    ev.target.removeEventListener("pointermove", mv); ev.target.removeEventListener("pointerup", los); ev.target.removeEventListener("pointercancel", los);
+    zeilen.forEach(z => { z.style.transform = ""; }); zeile.classList.remove("zieht");
+    if (nach !== von) {
+      const L = katEntwurf(), reihe = zeilen.map(z => L[+z.dataset.i]), [x] = reihe.splice(von, 1); reihe.splice(nach, 0, x);
+      KE = reihe.concat(L.filter(k => k._weg)); haptik(10);
+    }
+    katKarteNeu();
+  };
+  ev.target.addEventListener("pointermove", mv); ev.target.addEventListener("pointerup", los); ev.target.addEventListener("pointercancel", los);
+}
+function katKarteNeu() { const c = $("katKarte"); if (c) c.outerHTML = katKarte().replace(/<h3>Kategorien<\/h3>/, ESEITE === "kat" ? "" : "<h3>Kategorien</h3>"); }
 function katSchieben(i, d) { const L = katEntwurf(), j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; katKarteNeu(); }
 function katWeg(i) {
   const L = katEntwurf(), k = L[i];
@@ -2608,8 +2789,7 @@ function katNeu() {
   const L = katEntwurf(), n = L.length;
   const frei = (liste, feld) => liste.find(x => !L.some(k => k[feld] === x)) || liste[n % liste.length];   // noch unbenutztes Symbol und Farbe
   L.push({ id: neueKatId(), name: "", zeichen: frei(KAT_SYMBOLE, "zeichen"), farbe: frei(KAT_FARBEN, "farbe") });
-  katKarteNeu();
-  setTimeout(() => { const f = document.querySelectorAll("#katKarte .katedit:not(.weg) input"); if (f.length) { f[f.length - 1].placeholder = "Name der Kategorie"; f[f.length - 1].focus(); } }, 50);
+  KQ = ""; katKarteNeu(); katBearbeiten(L.length - 1);
 }
 function katSymbolBlatt(i) {
   const k = katEntwurf()[i];
@@ -2918,7 +3098,7 @@ function hilfeSeite(m) {
     '<h3>📅 Datum und Ort ändern</h3><p>Mit dem Schalter „📍 Nicht zu Hause“ merkt ihr euch, wenn ein Moment woanders stattfand. Er zählt auch im Jahresrückblick. Datum und Ort lassen sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum, und „Doch nicht, verklickt“ nimmt den Eintrag gleich wieder zurück. Habt ihr eine Aufgabe mehrmals erlebt, stehen im Fenster der Aufgabe alle Male untereinander, jedes mit Datum, Ort und Bewertung zum Ändern. Im Slot-Ergebnis wischt du im geöffneten Fenster seitlich zur nächsten Option.</p><p>Unter Einstellungen → „🏠 Zuhause“ legt ihr euer Zuhause fest. Alles, was nicht als „Nicht zu Hause“ markiert ist, erscheint auf der Karte dort. Mit „🗺 Ort wählen“ setzt ihr eine Pinnadel auf der Karte: suchen, auf die Karte tippen oder „Mein Standort“. Die Karte kommt von OpenStreetMap. Dorthin gehen nur Kartenausschnitte und eure Suchbegriffe, der gespeicherte Ort selbst ist verschlüsselt.</p>' +
     '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert. Die Bilderstellung läuft über Google-Gemini.</p>' +
     '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
-    '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
+    '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an. Antippen öffnet Name, Symbol und Farbe, am ≡ festhalten und ziehen sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
     '<h3>🎨 Aussehen</h3><p>Jeder wählt für sein Handy einen Stil: Klassisch, Diner, Comic oder Neon-Motel. Auf Wunsch wechselt die App abends von selbst ins Neon-Motel. Die Farben und kleine Zeichen im Hintergrund folgen der Jahreszeit.</p>' +
     '<h3>🔒 Sicherheit</h3><p>Die App ist mit deiner PIN geschützt, auf Wunsch auch mit Face ID, und sperrt sich nach 3 Minuten im Hintergrund. Aufgaben, Notizen und Fotos sind Ende-zu-Ende verschlüsselt, nur eure beiden Handys können sie lesen. Mitteilungen auf dem Sperrbildschirm verraten keine Inhalte.</p>' +
     '<h3>💾 Sicherung</h3><p>Unter Einstellungen → Sicherung lädst du eine Datei mit deinem Stand herunter. Mit „Sicherung einspielen“ auf dem Startbildschirm kommt alles auf ein neues Handy zurück. Fotos liegen nur verschlüsselt beim Server, nicht in der Datei. Ich empfehle dir, regelmäßig eine Sicherung zu erstellen und in der Dateien-App (am Besten in iCloud) abzulegen. Solltest du das Handy wechseln oder dieses mal den Geist aufgeben, kann dann der alte Stand schnell und unkompliziert wieder zurück geholt werden.</p>' +
