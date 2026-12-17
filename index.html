@@ -109,6 +109,9 @@ body.test .testband { display:block; }
 .option { position:relative; }
 .option.erlebt .kachel { filter:brightness(.55) saturate(.6); }
 .erl-stempel { position:absolute; z-index:2; top:38%; left:50%; transform:translate(-50%,-50%) rotate(-8deg); white-space:nowrap; padding:4px 10px; border-radius:8px; border:2px solid #fff; background:rgba(29,122,69,.88); color:#fff !important; font-size:.8rem !important; font-weight:700; letter-spacing:.02em; box-shadow:0 3px 10px rgba(0,0,0,.4); }
+.ortzeile { display:flex; justify-content:center; margin:6px 0 0; }
+.schalter.ort { justify-content:center; font-size:.9rem; }
+.ortzeile.hervor .schalter, .schalter.ort.hervor { font-weight:600; color:var(--gold2,#f5dc85); }
 .erl-stand { text-align:center; font-weight:600; color:var(--gold2,#f5dc85); margin:6px 0; }
 .tipp-knopf { border:1px solid var(--linie); background:var(--flaeche); color:var(--text); border-radius:14px; padding:6px 4px; font-size:.78rem; cursor:pointer; }
 .tipp-knopf.an { border-color:#e06aa8; background:rgba(224,106,168,.2); color:#f6c2dc; }
@@ -657,7 +660,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 27 · Ergebnis bleibt stehen";
+const APP_STAND = "Grundgerüst 28 · Nicht zu Hause";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -745,8 +748,11 @@ function tagKey(d) { const x = new Date((d || jetzt()).getTime() - 6 * 3600e3); 
 function naechste6() { const d = jetzt(), n = new Date(d); n.setHours(6, 0, 0, 0); if (n <= d) n.setDate(n.getDate() + 1); return n.getTime(); }
 function jahreszeit() { const m = jetzt().getMonth(); return m >= 2 && m <= 4 ? 0 : m >= 5 && m <= 7 ? 1 : m >= 8 && m <= 10 ? 2 : 3; }
 function datum(ms) { return new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }); }
+function ePayload(e) { const x = { aufgabe: e.aufgabe, am: e.am }; if (e.ca) x.ca = e.ca; if (e.ort) x.ort = e.ort; return x; }
+function nhKat(a) { return !!a && katsVon(a).some(k => /nicht nur zu hause/i.test(kat(k).name)); }
+function ortSchalter(an, extra) { return '<label class="schalter ort' + (extra ? " hervor" : "") + '"><span class="sw"><input type="checkbox" id="edOrt"' + (an ? " checked" : "") + '><i></i></span>📍 Nicht zu Hause</label>'; }
 function eDatum(e) { return !e ? "" : e.ca === "frueher" ? "früher" : (e.ca ? "etwa " : "") + datum(e.am); }   // nachgetragene Erlebnisse: ungefähres Datum
-function datumLink(e) { return '<button type="button" class="link datumlink" onclick="event.stopPropagation();datumBlatt(\'' + e.id + '\')">' + eDatum(e) + ' 📅</button>'; }
+function datumLink(e) { return '<button type="button" class="link datumlink" onclick="event.stopPropagation();datumBlatt(\'' + e.id + '\')">' + eDatum(e) + (e.ort ? " · 📍" : "") + ' 📅</button>'; }
 function datumZeit(ms) { return new Date(ms).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
 
 // ================= Kategorien (feste Kennung, beliebig viele) =================
@@ -1412,18 +1418,20 @@ function detail(id) {
     '<p class="hinweis" style="text-align:center;margin-top:-4px">„Reizt mich“ sieht nur du. Markiert ihr beide dasselbe, zeigt die App es euch.</p>' +
     '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bearbeiten(\'' + id + '\')">✎ Bearbeiten</button><button type="button" class="knopf" style="flex:1" onclick="blattZu()">Schließen</button></div>');
 }
-function erlebtMarkieren(id, am, ca) {
+function erlebtMarkieren(id, am, ca, ort) {
   const ich = ichP(), pa = partnerP();
   const offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e));
   if (offen) { if (offen.best && offen.best[ich]) { blattZu(); toast(name(pa) + " bestätigt noch."); } else { blattZu(); bestaetigen(offen.id); } return; }
   const e = { id: "e" + Date.now().toString(36) + zufall(1000), aufgabe: id, am: am || NOW(), von: ich, wieder: {}, best: {} };
   if (ca) e.ca = ca;
+  if (ort) e.ort = "weg";
   e.best[ich] = true;
   S.erlebnisse.push(e);
   speichern(); haptik(20);
-  if (online()) recSenden("e", e.id, ca ? { aufgabe: id, am: e.am, ca: ca } : { aufgabe: id, am: e.am }, 0);
+  if (online()) recSenden("e", e.id, ePayload(e), 0);
   blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, habt ihr wieder einen Gratis-Dreh. Bewerten, Notizen und Fotos gehen schon jetzt.</p>' +
     '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bewertenBlatt(\'' + e.id + '\')">Wie war’s für dich?</button><button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notiz oder Foto</button></div>' +
+    '<div class="ortzeile' + (nhKat(aufgabe(id)) ? " hervor" : "") + '"><label class="schalter ort"><span class="sw"><input type="checkbox"' + (e.ort ? " checked" : "") + ' onchange="ortSetzen(\'' + e.id + '\',this.checked)"><i></i></span>📍 Nicht zu Hause</label></div>' +
     '<p class="hinweis" style="text-align:center">Datum: ' + (e.ca ? eDatum(e) : datum(e.am)) + ' · <button type="button" class="link" onclick="datumBlatt(\'' + e.id + '\')">ändern</button></p>' +
     (TEST && simMoeglich(pa) ? '<p class="hinweis" style="text-align:center">Im TEST: über das orange Band die Ansicht wechseln und unter „Erlebt“ bestätigen.</p>' : "") +
     '<button type="button" class="knopf gold breit" onclick="blattZu();zeichne()">Schön</button>');
@@ -2001,26 +2009,33 @@ function erlebtNachtragHtml(id, frage) {
   const offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e));
   let h = '<label class="feld">' + (frage || "Schon erlebt, zum Beispiel aus einer anderen App?") + '</label>';
   if (offen) return h + '<p class="hinweis">' + (offen.best && offen.best[ichP()] ? "Ist eingetragen, " + esc(name(partnerP())) + " bestätigt noch." : esc(name(offen.von)) + " hat sie als erlebt eingetragen. Bestätigen kannst du unter „Erlebt“.") + '</p>';
-  return h + datumWahlHtml() + '<button type="button" class="knopf breit" onclick="erlebtNachtragen(\'' + id + '\')">✓ Haben wir schon erlebt</button>';
+  return h + datumWahlHtml() + ortSchalter(false, nhKat(aufgabe(id))) + '<button type="button" class="knopf breit" onclick="erlebtNachtragen(\'' + id + '\')">✓ Haben wir schon erlebt</button>';
 }
 function erlebtNachtragen(id) {
   if (!aufgabe(id)) return;
   const w = datumAusWahl(); if (!w) return;
   if (ENTWURF[id]) { if (entwurfGleich(aufgabe(id), ENTWURF[id])) delete ENTWURF[id]; else toast("Deine anderen Änderungen an der Aufgabe sind noch nicht gespeichert."); }
-  erlebtMarkieren(id, w.am, w.ca);
+  erlebtMarkieren(id, w.am, w.ca, !!($("edOrt") && $("edOrt").checked));
 }
 // Datum eines Erlebnisses nachträglich ändern (beide dürfen)
 function datumBlatt(eid) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return; const a = aufgabe(e.aufgabe);
-  blatt('<h3>📅 Wann war das?</h3>' + (a ? '<p class="hinweis">' + esc(a.text.slice(0, 110)) + (a.text.length > 110 ? " …" : "") + '</p>' : "") + datumWahlHtml(e) +
+  blatt('<h3>📅 Wann und wo?</h3>' + (a ? '<p class="hinweis">' + esc(a.text.slice(0, 110)) + (a.text.length > 110 ? " …" : "") + '</p>' : "") + datumWahlHtml(e) + ortSchalter(!!e.ort, nhKat(a)) +
     '<button type="button" class="knopf gold breit" onclick="datumSpeichern(\'' + eid + '\')">Speichern</button><button type="button" class="knopf breit" onclick="blattZu();zeichne()">Abbrechen</button>');
 }
 function datumSpeichern(eid) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
   const w = datumAusWahl(); if (!w) return;
   e.am = w.am; if (w.ca) e.ca = w.ca; else delete e.ca;
-  speichern(); haptik(12); blattZu(); zeichne(); toast("Datum geändert ✓");
-  if (online()) recSenden("e", e.id, w.ca ? { aufgabe: e.aufgabe, am: e.am, ca: w.ca } : { aufgabe: e.aufgabe, am: e.am });
+  if ($("edOrt") && $("edOrt").checked) e.ort = "weg"; else delete e.ort;
+  speichern(); haptik(12); blattZu(); zeichne(); toast("Gespeichert ✓");
+  if (online()) recSenden("e", e.id, ePayload(e));
+}
+function ortSetzen(eid, an) {
+  const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
+  if (an) e.ort = "weg"; else delete e.ort;
+  speichern(); haptik(10);
+  if (online()) recSenden("e", e.id, ePayload(e));
 }
 function katChipsHtml(id) {
   const d = ENTWURF[id], k = katsVon(d);
@@ -2515,7 +2530,7 @@ function hilfeSeite(m) {
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
     '<h3>✨ Erlebt durchsuchen</h3><p>Unter „Erlebt“ suchst du nach Text oder Nummer und filterst nach 🌟 Beide 👍, ♥ Wieder gewünscht, Noch nicht bewertet oder 💬 Mit Notizen. Sortieren geht nach neuesten, ältesten, am besten bewerteten oder am häufigsten erlebten Momenten. Unter „Matches“ könnt ihr nach „Lange nicht erlebt“ sortieren, das holt schöne Erinnerungen wieder hoch.</p><h3>🕰 Rückblick</h3><p>Habt ihr heute vor einem Monat oder einem Jahr etwas erlebt, erscheint es oben unter „Erlebt“. Gibt es nichts, bleibt es einfach weg.</p>' +
     '<h3>✨ Euer Jahr im Rückblick</h3><p>Vom 31. Dezember bis zum 15. Januar lädt die App beim Öffnen zu eurem Jahresrückblick ein. Wart ihr in der Zeit nicht in der App, kommt die Einladung einmal beim nächsten Öffnen. Die Karten wischt ihr seitlich durch. Unter Einstellungen → „Euer Jahr im Rückblick“ könnt ihr jedes Jahr wieder ansehen und ab dem zweiten Jahr zwei Jahre miteinander vergleichen. Drehungen, Jackpots, Spannungs-Walzen, neue Ideen und gemalte Bilder zählt die App seit dem 17.12.2026, alles andere ergibt sich aus euren Momenten.</p>' +
-    '<h3>📅 Datum ändern</h3><p>Das Datum eines Erlebnisses lässt sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum.</p>' +
+    '<h3>📅 Datum und Ort ändern</h3><p>Mit dem Schalter „📍 Nicht zu Hause“ merkt ihr euch, wenn ein Moment woanders stattfand. Er zählt auch im Jahresrückblick. Datum und Ort lassen sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum.</p>' +
     '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert.</p>' +
     '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
     '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
@@ -2723,7 +2738,7 @@ function jrDaten(y) {
   d.haeufig = maxA > 1 ? { n: maxA, ids: Object.keys(proA).filter(k => proA[k] === maxA) } : null;
   const kz = {}; es.forEach(e => katsVon(aufgabe(e.aufgabe)).forEach(k => { kz[k] = (kz[k] || 0) + 1; }));
   d.kats = Object.keys(kz).filter(k => S.kategorien.some(x => x.id === k)).map(k => ({ k: kat(k), n: kz[k] })).sort((a, b) => b.n - a.n);
-  const nh = S.kategorien.find(k => /nicht nur zu hause/i.test(k.name)); d.draussen = nh && kz[nh.id] ? { k: nh, n: kz[nh.id] } : null;
+  d.weg = es.filter(e => e.ort === "weg").length;
   const ersteKat = {}; alleErl.forEach(e => katsVon(aufgabe(e.aufgabe)).forEach(k => { if (!(k in ersteKat)) ersteKat[k] = jahrVon(e.am); }));
   d.neueKats = Object.keys(ersteKat).filter(k => ersteKat[k] === y && S.kategorien.some(x => x.id === k)).map(kat);
   const bw = es.map(e => ({ e: e, b: bewVon(e.id) })).filter(x => x.b.A !== undefined && x.b.B !== undefined);
@@ -2761,12 +2776,12 @@ function jrKarten(d) {
       (d.monat ? '<p>Am meisten los war im<br><b style="font-size:1.6rem">' + undListe(d.monat.keys.map(k => MONATE[k])) + '</b></p>' : "") +
       (d.wtag ? '<p>Euer Lieblingstag: <b>' + undListe(d.wtag.keys.map(k => WTAGE[k])) + '</b></p>' : "") +
       (d.jz ? '<p>Eure Jahreszeit: <b>' + undListe(d.jz.keys.map(k => JZEITEN[k][0] + " " + JZEITEN[k][1])) + '</b></p>' : "") +
+      (d.weg ? '<p>📍 <b>' + Z(d.weg) + '</b> ' + (d.weg === 1 ? "Moment fand" : "Momente fanden") + ' nicht zu Hause statt.</p>' : "") +
       (d.haeufig ? '<p class="jr-klein" style="margin-top:18px">Am häufigsten erlebt · ' + d.haeufig.n + '×</p>' + kacheln(d.haeufig.ids.slice(0, 3)) + (d.haeufig.ids.length > 3 ? '<p class="jr-hinweis">und ' + (d.haeufig.ids.length - 3) + ' weitere genauso oft</p>' : "") : ""));
     if (d.kats.length) {
       const max = d.kats[0].n, lieb = d.kats.filter(x => x.n === max).map(x => x.k.zeichen + " " + esc(x.k.name));
       K.push('<p class="jr-klein">Eure Kategorien</p><h3>' + (lieb.length > 1 ? "Gleich beliebt: " : "Am liebsten: ") + undListe(lieb) + '</h3>' +
         '<div class="jr-balken">' + d.kats.map(x => '<div><label>' + x.k.zeichen + ' ' + esc(x.k.name) + '</label><span class="bar"><i style="--k:' + x.k.farbe + ';--w:' + Math.max(4, Math.round(x.n / max * 100)) + '%"></i></span><em>' + x.n + '</em></div>').join("") + '</div>' +
-        (d.draussen ? '<p>' + esc(d.draussen.k.zeichen) + ' ' + Z(d.draussen.n) + '-mal wart ihr „' + esc(d.draussen.k.name) + '“.</p>' : "") +
         (d.neueKats.length ? '<p class="jr-hinweis">Zum ersten Mal dabei: ' + undListe(d.neueKats.map(k => k.zeichen + " " + esc(k.name))) + '</p>' : ""));
     }
     K.push('<p class="jr-klein">Bewertungen und Matches</p>' +
@@ -2843,7 +2858,7 @@ function jrVergleich(a, b) {
   const n = x => x || 0, lieb = d => d.kats.length ? d.kats[0].k.zeichen : "–";
   blatt('<h3>✨ ' + a + ' und ' + b + '</h3><table class="jr-vgl"><thead><tr><th></th><th>' + a + '</th><th>' + b + '</th></tr></thead><tbody>' +
     r("Gemeinsame Momente", d => d.n) + r("Im Schnitt pro Monat", d => zahlD(d.proMonat, 1)) + r("Verschiedene Aufgaben", d => d.versch) + r("Zum ersten Mal erlebt", d => d.erst) +
-    r("Lieblingskategorie", lieb) + r("🌟 Neue Top-Matches", d => d.top) + r("💛 Neue Matches", d => d.match) + r("Gleich bewertet", d => d.bewertet ? d.einig + " von " + d.bewertet : "–") + r("♥ Wieder gewünscht", d => d.herz) +
+    r("Lieblingskategorie", lieb) + r("🌟 Neue Top-Matches", d => d.top) + r("💛 Neue Matches", d => d.match) + r("Gleich bewertet", d => d.bewertet ? d.einig + " von " + d.bewertet : "–") + r("♥ Wieder gewünscht", d => d.herz) + r("📍 Nicht zu Hause", d => d.weg) +
     r("🤫 " + esc(name("A")) + " allein gedreht", d => n((d.z.dreh || {}).A)) + r("🤫 " + esc(name("B")) + " allein gedreht", d => n((d.z.dreh || {}).B)) + r("👀 Gemeinsam gedreht", d => n((d.z.gdreh || {}).A) + n((d.z.gdreh || {}).B)) +
     r("Jackpots", d => n(d.z.jackpot)) + r("Spannungs-Walzen", d => n(d.z.spannung)) + r("Neue Ideen", d => n(d.z.neu)) + r("Gemalte Bilder", d => n(d.z.bilder)) + r("💬 Notizen", d => d.notizen) + r("📷 Fotos", d => d.fotos) +
     '</tbody></table><p class="hinweis">Drehungen, Jackpots, Spannung, Ideen und Bilder zählt die App seit dem 17.12.2026.</p><button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
@@ -2999,7 +3014,7 @@ async function recsAnwenden(recs) {
       if (a.papierkorb) { if (i >= 0) liste.splice(i, 1); S.korb.push(a); delete ENTWURF[r.id]; }   // liegt im Papierkorb
       else if (i >= 0) liste[i] = a; else liste.push(a);
     }
-    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, ca: d.ca || undefined, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
+    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, ca: d.ca || undefined, ort: d.ort || undefined, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
   }
   S.naechsteNr = Math.max(S.naechsteNr || 1, 1, ...S.aufgaben.concat(S.korb || []).map(a => (a.nr || 0) + 1));
 }
