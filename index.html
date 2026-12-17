@@ -117,6 +117,54 @@ html.verdeckt body::after { content:""; position:fixed; inset:0; z-index:99999; 
 .reaktwahl button img.stk { height:1.4em; width:1.4em; vertical-align:0; }
 .reakt { font-size:1.35rem; line-height:1; }
 .reakt img.stk { height:1.2em; width:1.2em; vertical-align:-.25em; }
+/* v45: Heute eher … */
+.eher { margin:0 0 10px; border:1px solid var(--linie); border-radius:14px; background:var(--flaeche); }
+.eher > summary { list-style:none; cursor:pointer; padding:10px 12px; display:flex; align-items:center; gap:8px; font-size:.9rem; }
+.eher > summary::-webkit-details-marker { display:none; }
+.eher > summary .eher-t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.eher > summary .eher-p { transition:transform .2s; opacity:.7; }
+.eher[open] > summary .eher-p { transform:rotate(90deg); }
+.eher-in { padding:0 10px 10px; }
+.eher-in .katwahl { margin:0 0 8px; }
+.zeitwahl { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.zeitwahl button { padding:8px 2px; border-radius:12px; border:1px solid var(--linie); background:transparent; color:var(--leise); font-size:.76rem; cursor:pointer; line-height:1.3; }
+.zeitwahl button b { display:block; font-size:1.2rem; font-weight:400; }
+.zeitwahl button.an { border-color:var(--gold); background:rgba(212,175,55,.16); color:var(--text); }
+/* v45: Vormerken */
+.vorgemerkt { margin:0 0 12px; padding:10px 12px; border-radius:14px; border:1px solid rgba(224,106,168,.55); background:linear-gradient(135deg,rgba(224,106,168,.16),rgba(212,175,55,.10)); display:flex; gap:10px; align-items:center; cursor:pointer; }
+.vorgemerkt .vg-ic { font-size:1.7rem; line-height:1; }
+.vorgemerkt .vg-t { flex:1; min-width:0; font-size:.86rem; }
+.vorgemerkt .vg-t b { display:block; font-size:.95rem; }
+.vorgemerkt .vg-t span { display:block; color:var(--leise); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vorgemerkt.heute { border-color:var(--gold); box-shadow:0 0 18px rgba(212,175,55,.25); }
+.termin-zeile { text-align:center; color:var(--gold2); font-size:.9rem; margin:-2px 0 10px; }
+/* v45: Feiertags-Animationen */
+.fest { position:fixed; inset:0; z-index:96; overflow:hidden; opacity:0; transition:opacity .5s; touch-action:none; }
+.fest.an { opacity:1; }
+.fest canvas { position:absolute; inset:0; width:100%; height:100%; }
+.fest .f-st { position:absolute; left:0; top:0; pointer-events:none; will-change:transform,opacity; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.fest .f-gr { position:absolute; left:0; top:0; display:flex; align-items:flex-end; gap:0; pointer-events:none; will-change:transform; }
+.fest .f-gr img { filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.fest .f-titel { position:absolute; left:0; right:0; top:calc(14% + env(safe-area-inset-top,0px)); text-align:center; font-family:"Pacifico",Georgia,serif; font-size:2.1rem; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.6); padding:0 18px; opacity:0; transform:translateY(12px); transition:opacity .8s, transform .8s; }
+.fest .f-titel small { display:block; font-family:system-ui,sans-serif; font-size:.95rem; opacity:.85; margin-top:6px; }
+.fest.hell .f-titel { color:#7a2a4a; text-shadow:0 2px 10px rgba(255,255,255,.7); }
+.fest .f-titel.da { opacity:1; transform:none; }
+.fest .f-zu { position:absolute; top:calc(12px + env(safe-area-inset-top,0px)); right:12px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(0,0,0,.35); color:#fff; font-size:1.2rem; cursor:pointer; z-index:3; }
+.fest .f-ende { position:absolute; left:0; right:0; bottom:calc(26px + env(safe-area-inset-bottom,0px)); text-align:center; opacity:0; transform:translateY(16px); transition:opacity .6s, transform .6s; z-index:2; }
+.fest .f-ende.da { opacity:1; transform:none; }
+.fest .f-ende p { margin:0 0 10px; color:#fff; font-size:.9rem; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+.fest.hell .f-ende p { color:#5a2a3a; text-shadow:none; }
+.fest .f-plus { position:absolute; left:50%; top:52%; transform:translate(-50%,-50%) scale(.2); opacity:0; text-align:center; color:#fff; font-weight:700; font-size:1.25rem; text-shadow:0 2px 10px rgba(0,0,0,.6); transition:transform .6s cubic-bezier(.2,1.6,.4,1), opacity .4s; }
+.fest .f-plus img { width:84px; height:84px; display:block; margin:0 auto 6px; filter:drop-shadow(0 0 18px rgba(255,210,80,.8)); }
+.fest .f-plus.da { transform:translate(-50%,-50%) scale(1); opacity:1; }
+.fest.hell .f-plus { color:#6a3a10; text-shadow:0 1px 6px rgba(255,255,255,.8); }
+.animraster { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.animkarte { border:1px solid var(--linie); border-radius:14px; padding:12px 10px; text-align:center; background:var(--flaeche); }
+.animkarte img { width:64px; height:64px; object-fit:contain; display:block; margin:0 auto 6px; }
+.animkarte.zu img { filter:grayscale(1) brightness(.55); opacity:.6; }
+.animkarte b { display:block; font-size:.92rem; margin-bottom:4px; }
+.animkarte p { margin:0 0 8px; font-size:.76rem; color:var(--leise); min-height:2.4em; }
+.animkarte .knopf { width:100%; }
 .symgruppe { margin:12px 0 6px; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
 .symwahl { max-height:46vh; overflow:auto; padding-right:2px; }
 .symbolraster button { aspect-ratio:1; border-radius:12px; border:1px solid var(--linie); background:var(--flaeche); font-size:1.4rem; cursor:pointer; }
@@ -827,7 +875,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 44 · Wischen, Reaktionen, Schleier";
+const APP_STAND = "Grundgerüst 45 · Vormerken, Feste";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1141,7 +1189,7 @@ function freigebenZurueck(id, alt) {
 }
 function poolIds(kats, top, wun) {
   const rk = rueckkehr();
-  return S.aufgaben.filter(a => (katsVon(a).some(k => kats.indexOf(k) >= 0) && verfuegbar(a, false, rk)) || (top && istTop(a) && verfuegbar(a, true, rk)) || (wun && wunschBeide(a.id) && verfuegbar(a, true, rk))).map(a => a.id);
+  return S.aufgaben.filter(a => zeitPasst(a)).filter(a => (katsVon(a).some(k => kats.indexOf(k) >= 0) && verfuegbar(a, false, rk)) || (top && istTop(a) && verfuegbar(a, true, rk)) || (wun && wunschBeide(a.id) && verfuegbar(a, true, rk))).map(a => a.id);
 }
 // Walzen: 70 % drei verschiedene, 22 % zwei gleiche, 8 % drei gleiche; nur Top-Kategorie = immer drei gleiche
 function ziehen(pool, nurTop) {
@@ -1476,7 +1524,8 @@ function slotsSeite(m) {
   {
     const gew = S.kategorien.filter(k => kats.indexOf(k.id) >= 0), namen = (top ? ["🌟 Top-Matches"] : []).concat(wun ? ["👀 Gemeinsame Wünsche"] : []).concat(gew.map(k => k.zeichen + " " + k.name));
     const txt = gew.length === S.kategorien.length && !top && !wun ? "Alle Kategorien" : namen.length ? namen.slice(0, 2).join(", ") + (namen.length > 2 ? " +" + (namen.length - 2) : "") : "Noch nichts gewählt";
-    h += '<button type="button" class="katwahl' + (top ? " top" : "") + '" onclick="katBlatt()"><span class="katwahl-punkte">' + (top ? '<i style="background:var(--gold)"></i>' : "") + (wun ? '<i style="background:#e06aa8"></i>' : "") + gew.slice(0, 8).map(k => '<i style="background:' + k.farbe + '"></i>').join("") + '</span><span class="katwahl-txt">' + esc(txt) + '</span><span class="katwahl-n">' + (gew.length + (top ? 1 : 0) + (wun ? 1 : 0)) + '/' + (S.kategorien.length + (topFrei ? 1 : 0) + (wunFrei ? 1 : 0)) + ' ▾</span></button>';
+    h += vormerkKarten();
+    h += eherHtml('<button type="button" class="katwahl' + (top ? " top" : "") + '" onclick="katBlatt()"><span class="katwahl-punkte">' + (top ? '<i style="background:var(--gold)"></i>' : "") + (wun ? '<i style="background:#e06aa8"></i>' : "") + gew.slice(0, 8).map(k => '<i style="background:' + k.farbe + '"></i>').join("") + '</span><span class="katwahl-txt">' + esc(txt) + '</span><span class="katwahl-n">' + (gew.length + (top ? 1 : 0) + (wun ? 1 : 0)) + '/' + (S.kategorien.length + (topFrei ? 1 : 0) + (wunFrei ? 1 : 0)) + ' ▾</span></button>');
   }
   if (topFrei && !S.lokal.tippTop[ich]) h += '<div class="tipp"><span>🌟 <b>Neu:</b> Eure Top-Matches sind jetzt eine eigene Kategorie. Allein gewählt, entscheiden sich die Walzen für genau eines davon.</span><button type="button" onclick="tippTopWeg()">OK</button></div>';
   h += '<div class="modus"><button type="button" class="' + (G ? "an" : "") + '" onclick="modusSetzen(\'gem\')">👀 Gemeinsam</button><button type="button" class="' + (G ? "" : "an") + '" onclick="modusSetzen(\'ueb\')">🤫 Überraschung</button></div>';
@@ -1756,7 +1805,9 @@ function detail(id, nav) {
     '<div class="knopfreihe">' + (S.erlebnisse.some(e => e.aufgabe === id) ? '<button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notizen' + (notizenZu(id).length ? " · " + notizenZu(id).length : "") + '</button>' : "") +
       '<button type="button" class="knopf' + (wunschMein(id) ? " an" : "") + '" style="flex:1" onclick="wunschSetzen(\'' + id + '\',' + !wunschMein(id) + ')">' + (wunschMein(id) ? "🤫 Von dir markiert" : "🤫 Reizt mich") + '</button></div>' +
     '<p class="hinweis" style="text-align:center;margin-top:-4px">„Reizt mich“ sieht nur du. Markiert ihr beide dasselbe, zeigt die App es euch.</p>' +
-    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bearbeiten(\'' + id + '\')">✎ Bearbeiten</button><button type="button" class="knopf" style="flex:1" onclick="blattZu()">Schließen</button></div>');
+    (() => { const t = terminAktiv(a); return t && !(t.geheim && t.von !== ichP()) ? '<p class="termin-zeile">🗓 Vorgemerkt: ' + terminText(t).wann + (t.geheim ? " · 🤫 geheim" : "") + '</p>' : ""; })() +
+    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="vormerkBlatt(\'' + id + '\')">🗓 ' + (terminAktiv(a) && !(terminAktiv(a).geheim && terminAktiv(a).von !== ichP()) ? "Vormerkung" : "Vormerken") + '</button><button type="button" class="knopf" style="flex:1" onclick="bearbeiten(\'' + id + '\')">✎ Bearbeiten</button></div>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="blattZu()">Schließen</button></div>');
 }
 function erlebtMarkieren(id, am, ca, ort) {
   const ich = ichP(), pa = partnerP();
@@ -2427,6 +2478,7 @@ function bearbeiten(id) {
     '<div class="gross klein" id="edBild">' + bildVorschau(d) + '</div>' +
     '<label class="feld">Text</label><textarea id="edText" oninput="ENTWURF[\'' + id + '\'].text=this.value" placeholder="Was erwartet euch?">' + esc(d.text) + '</textarea>' +
     '<label class="feld">Kategorien (eine oder mehrere, die erste bestimmt Farbe und Symbol)</label><div class="katwahl-edit" id="edKats">' + katChipsHtml(id) + '</div>' +
+    '<label class="feld">Dauer</label><div class="zeitwahl" style="grid-template-columns:repeat(3,1fr)">' + DAUER.map(x => '<button type="button" class="' + (dauerVon(d) === x[0] ? "an" : "") + '" onclick="dauerUmschalten(\'' + id + '\',\'' + x[0] + '\',this)"><b>' + x[1] + '</b>' + x[2] + '</button>').join("") + '</div>' +
     '<label class="feld">Jahreszeiten (wird nur in den markierten gezogen)</label><div class="jzwahl" id="jzwahl">' + JZ.map((j, i) => '<button type="button" class="' + (d.jz[i] ? "an" : "") + '" onclick="jzUmschalten(\'' + id + '\',' + i + ',this)">' + j[0] + '<br>' + j[1] + '</button>').join("") + '</div>' +
     (online() && CFG.repo ? '<label class="feld">Bild-Idee für ein neues Bild (geht an Google, der Aufgabentext nicht)</label><textarea id="edIdee" style="min-height:64px" maxlength="700" oninput="ENTWURF[\'' + id + '\'].bildIdee=this.value" placeholder="z. B. sie überrascht ihn mit Champagner in der Badewanne, Schaum und Gummiente">' + esc(d.bildIdee || "") + '</textarea>' +
       '<div id="bildWahl"><button type="button" class="knopf breit" onclick="bildMalen(\'' + id + '\')">🎨 Bild erzeugen</button></div>' : "") +
@@ -2501,7 +2553,7 @@ function katChip(id, kid) {
   d.kats = k; delete d.kat; $("edKats").innerHTML = katChipsHtml(id);
 }
 function jzUmschalten(id, i, el) { const d = ENTWURF[id]; d.jz[i] = d.jz[i] ? 0 : 1; el.classList.toggle("an", !!d.jz[i]); }
-function entwurfGleich(a, d) { const sauber = o => JSON.stringify({ t: o.text, k: katsVon(o), j: o.jz, b: o.bild, p: !!o.pausiert, r: o.reaktiviert || 0, i: o.bildIdee || "" }); return sauber(a) === sauber(d); }
+function entwurfGleich(a, d) { const sauber = o => JSON.stringify({ t: o.text, k: katsVon(o), j: o.jz, b: o.bild, p: !!o.pausiert, r: o.reaktiviert || 0, i: o.bildIdee || "", du: dauerVon(o) }); return sauber(a) === sauber(d); }
 function entwurfFertig(id) {
   const d = ENTWURF[id], a = aufgabe(id);
   if (!a) setTimeout(() => window.scrollTo(0, 0), 30);   // neue Aufgabe: Liste von oben zeigen
@@ -2515,7 +2567,7 @@ function entwurfLeiste() {
   $("entwurfKnopf").textContent = "Änderungen für alle speichern (" + n + ")";
 }
 function entwurfVerwerfen() { if (!confirm("Alle noch nicht gespeicherten Änderungen verwerfen?")) return; ENTWURF = {}; zeichne(); }
-function aufgabeInhalt(a) { return { nr: a.nr, text: a.text, kats: katsVon(a), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert, reaktiviert: a.reaktiviert || 0, bildIdee: a.bildIdee || "", papierkorb: a.papierkorb || 0, frei: a.frei || 0 }; }
+function aufgabeInhalt(a) { return { nr: a.nr, text: a.text, kats: katsVon(a), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert, reaktiviert: a.reaktiviert || 0, bildIdee: a.bildIdee || "", papierkorb: a.papierkorb || 0, frei: a.frei || 0, dauer: a.dauer || "", termin: a.termin || null }; }
 let SPEICHERT = false;
 async function alleSpeichern() {
   if (SPEICHERT) return; SPEICHERT = true;
@@ -2629,7 +2681,7 @@ function pauseVorschau() { const b = pauseBis(), el = $("pzBis"); if (!el) retur
 function pauseSetzenDauer() { const b = pauseBis(); if (!b || b - NOW() > 365 * TAG) { pauseVorschau(); return; } pauseSetzen(b); }
 function pauseSetzen(bis) { const b = bis || naechste6(); S.pause = { von: ichP(), bis: b, ts: NOW() }; speichern(); blattZu(); zeichne(); toast(bis ? "Die Walzen ruhen bis " + datumZeit(b) + " Uhr." : "Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: b }); }
 function pauseAufheben() { S.pause = null; speichern(); blattZu(); zeichne(); toast("Pause aufgehoben."); if (online()) apiOderMerken("pause", { aus: true }); }
-function kInhalt() { return { kategorien: S.kategorien, namen: S.namen, heim: S.heim || null, ruhe: S.ruhe || null }; }
+function kInhalt() { return { kategorien: S.kategorien, namen: S.namen, heim: S.heim || null, ruhe: S.ruhe || null, tage: S.tage || [] }; }
 function ruheSetzen(g, v) { const n = Math.max(0, Math.min(52, Math.round(+v || 0))); S.ruhe = Object.assign({}, S.ruhe || {}, { [g]: n }); if (S.ruhe[g] === RUHE_STD[g]) delete S.ruhe[g]; speichern(); kSenden(); toast("Gespeichert ✓"); zeichne(); }
 function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, kInhalt()).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
 
@@ -2643,11 +2695,12 @@ const EU = {
   kat: ["🎰", "Kategorien"], ruhe: ["💤", "Ruhezeiten"],
   stil: ["🎨", "Aussehen"], ton: ["🔊", "Ton"], push: ["🔔", "Mitteilungen"],
   sicher: ["🔒", "PIN und Face ID"], sicherung: ["💾", "Sicherung"], datei: ["📦", "Aufgaben exportieren und importieren"], bilder: ["🖼️", "Bilder"],
-  jahr: ["🏆", "Euer Jahr im Rückblick"], test: ["🧪", "TEST-Werkzeuge"]
+  jahr: ["🏆", "Euer Jahr im Rückblick"], anim: ["🎉", "Freigeschaltete Animationen"], test: ["🧪", "TEST-Werkzeuge"]
 };
 function eWert(k) {
   const ich = ichP(), pa = partnerP();
   if (k === "name") return esc(name(ich));
+  if (k === "anim") return FESTE.filter(f => festLokal().frei[f.id]).length + " von " + FESTE.length;
   if (k === "kopplung") return S.lokal.gekoppelt ? "✓ " + esc(name(pa)) : online() ? "noch offen" : "nur auf diesem Gerät";
   if (k === "heim") return S.heim ? esc(S.heim.n || "festgelegt") : "nicht festgelegt";
   if (k === "kat") return String(S.kategorien.length);
@@ -2664,7 +2717,7 @@ function eZeile(k, warn) { return '<button type="button" class="ezeile" onclick=
 function eGruppe(titel, zeilen) { return '<p class="egruppe">' + titel + '</p><div class="eliste">' + zeilen.join("") + '</div>'; }
 function einstellungenSeite(m) {
   if (ESEITE && EU[ESEITE]) {
-    const f = { name: eName, kopplung: eKopplung, heim: eHeim, kat: () => katKarte(), ruhe: eRuhe, stil: eStil, ton: eTon, push: ePush, sicher: eSicher, sicherung: eSicherung, datei: eDatei, bilder: eBilder, jahr: () => jrKarte(), test: eTest }[ESEITE];
+    const f = { name: eName, kopplung: eKopplung, heim: eHeim, kat: () => katKarte(), ruhe: eRuhe, stil: eStil, ton: eTon, push: ePush, sicher: eSicher, sicherung: eSicherung, datei: eDatei, bilder: eBilder, anim: eAnim, jahr: () => jrKarte(), test: eTest }[ESEITE];
     m.innerHTML = '<button type="button" class="ezurueck" onclick="eOeffnen(null)">‹ Einstellungen</button><h2 class="etitel">' + EU[ESEITE][0] + " " + EU[ESEITE][1] + '</h2>' + f().replace(/<div class="karte"( id="[^"]*")?><h3>[^<]*<\/h3>/, '<div class="karte"$1>');
     return;
   }
@@ -2675,7 +2728,7 @@ function einstellungenSeite(m) {
   h += eGruppe("Spiel", [eZeile("kat"), eZeile("ruhe")]);
   h += eGruppe("Aussehen und Gefühl", [eZeile("stil"), eZeile("ton"), eZeile("push")]);
   h += eGruppe("Sicherheit und Daten", [eZeile("sicher"), eZeile("sicherung", sicherungFaellig()), eZeile("datei"), eZeile("bilder")]);
-  h += eGruppe("Mehr", (jrJahre().length ? [eZeile("jahr")] : []).concat(['<button type="button" class="ezeile" onclick="willkommen()"><span class="ez-ic">🧭</span><span class="ez-t">Einrichtung ansehen</span><span class="ez-p">›</span></button>',
+  h += eGruppe("Mehr", (jrJahre().length ? [eZeile("jahr")] : []).concat([eZeile("anim"), '<button type="button" class="ezeile" onclick="willkommen()"><span class="ez-ic">🧭</span><span class="ez-t">Einrichtung ansehen</span><span class="ez-p">›</span></button>',
     '<button type="button" class="ezeile" onclick="updSuchen()"><span class="ez-ic">⬆️</span><span class="ez-t">Nach neuer Version suchen</span><span class="ez-w">' + esc(APP_STAND.replace(/^Grundgerüst (\d+).*$/, "Version $1")) + '</span></button>'], TEST ? [eZeile("test")] : []));
   h += '<p class="hinweis" style="text-align:center;margin-top:14px">' + APP_STAND + (TEST ? " · TEST" : "") + '</p>';
   m.innerHTML = h;
@@ -3199,6 +3252,9 @@ function hilfeSeite(m) {
     '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p><p>Bewerten, Notizen und Fotos gehen schon, bevor dein Gegenüber bestätigt hat. Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
     '<h3>👉 Wischen in der Aufgaben-Liste</h3><p>Eine Zeile nach rechts wischen trägt die Aufgabe als erlebt ein, mit Datum. Nach links wischen zeigt „Pausieren“ und „Löschen“. Gelöschte Aufgaben landen im Papierkorb: Dort holt ihr sie mit „Wiederherstellen“ zurück oder löscht sie endgültig. Was im Papierkorb liegt, wird nicht gezogen, und nach 90 Tagen löscht die App es von selbst. Direkt nach dem Pausieren oder Löschen steht in der Meldung kurz „Rückgängig“.</p>' +
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
+    '<h3>🎛 Heute eher …</h3><p>Über den Walzen klappt ihr aus, wonach euch heute ist: ⚡ Kurz, 🌙 Ein Abend oder 🗓 Etwas Besonderes. Die Walzen ziehen dann nur passende Aufgaben. Die Dauer jeder Aufgabe stellt ihr im Bearbeiten-Fenster ein. Die Kategorien findet ihr im selben Balken.</p>' +
+    '<h3>🗓 Vormerken</h3><p>Im Detail einer Aufgabe merkt ihr sie für einen Tag vor, auf Wunsch mit Uhrzeit. Auf der Startseite zählt dann eine kleine Karte die Nächte herunter. „In den Kalender“ legt einen neutralen Termin an. Geheim vorgemerkt sieht der andere nur, dass etwas geplant ist. Verstreicht der Tag, verschwindet die Vormerkung still.</p>' +
+    '<h3>🎉 Freigeschaltete Animationen</h3><p>Zu Weihnachten, Silvester, Ostern, Valentinstag, Halloween, an euren eigenen Tagen und bei runden Erlebnis-Zahlen zeigt die App beim Öffnen eine kleine Animation. Wer sie bis zum Ende ansieht, schaltet sie frei und kann sie unter Einstellungen jederzeit wieder ansehen. An Weihnachten und Ostern steckt beim ersten Ansehen 1 Credit für jeden von euch darin. Eure Tage (Geburtstage, Kennenlerntag …) trägt ein, wer die App eingerichtet hat.</p>' +
     '<h3>🔥 Kleine Reaktionen</h3><p>Im Fenster „Wie war’s für dich?“ kannst du deinem Partner mit einem Sticker antworten. Die Reaktion ist sofort sichtbar und erscheint unter „Erlebt“ beim Erlebnis. Nochmal antippen nimmt sie zurück.</p>' +
     '<h3>👆 Fenster wegwischen</h3><p>Fenster, die von unten hereinkommen, schließt du, indem du sie nach unten wischst.</p>' +
     '<h3>✨ Erlebt durchsuchen</h3><p>Unter „Erlebt“ suchst du nach Text oder Nummer und filterst nach 🌟 Beide 👍, ♥ Wieder gewünscht, Noch nicht bewertet oder 💬 Mit Notizen. Sortieren geht nach neuesten, ältesten, am besten bewerteten oder am häufigsten erlebten Momenten. Unter „Matches“ könnt ihr nach „Lange nicht erlebt“ sortieren, das holt schöne Erinnerungen wieder hoch.</p><h3>🕰 Rückblick</h3><p>Habt ihr heute vor einem Monat oder einem Jahr etwas erlebt, erscheint es oben unter „Erlebt“. </p>' +
@@ -3703,6 +3759,368 @@ function wkZeigen() {
   if (k === "fertig") h += '<div class="wk-ic">✨</div><h3>Alles bereit</h3><p>Hilfe findest du jederzeit oben unter „?“. Alles lässt sich später in den Einstellungen ändern. Viel Freude miteinander.</p><button type="button" class="knopf gold breit" onclick="wkEnde()">Los geht’s</button>';
   blatt(h + '</div>');
 }
+/* ===== v45: Dauer („Heute eher …“) ===== */
+const DAUER = [["kurz", "⚡", "Kurz"], ["abend", "🌙", "Ein Abend"], ["besonders", "🗓", "Besonderes"]];
+const DAUER_STD = { 3: "kurz", 15: "kurz", 18: "kurz", 22: "kurz", 51: "kurz", 64: "kurz", 146: "kurz", 30: "besonders", 104: "besonders", 130: "besonders", 145: "besonders", 161: "besonders" };
+function dauerVon(a) { return (a && (a.dauer || DAUER_STD[a.nr])) || "abend"; }
+function zeitWahl() { return lsGet(P + "zeit-" + ichP(), "") || ""; }
+function zeitSetzen(z) { lsSet(P + "zeit-" + ichP(), z); haptik(8); zeichne(); }
+function zeitPasst(a) { const z = zeitWahl(); return !z || dauerVon(a) === z; }
+function eherOffen(an) { try { sessionStorage.setItem(P + "eher", an ? "1" : ""); } catch (e) {} }
+function eherHtml(katKnopf) {
+  const z = zeitWahl(), d = DAUER.find(x => x[0] === z), offen = (() => { try { return !!sessionStorage.getItem(P + "eher"); } catch (e) { return false; } })();
+  const katTxt = (katKnopf.match(/<span class="katwahl-txt">([\s\S]*?)<\/span>/) || [])[1] || "";
+  return '<details class="eher"' + (offen ? " open" : "") + ' ontoggle="eherOffen(this.open)"><summary><span>🎛</span><span class="eher-t">Heute eher: <b>' + (d ? d[1] + " " + d[2] : "Egal") + '</b>' + (katTxt ? " · " + katTxt.replace(/<[^>]+>/g, "") : "") + '</span><span class="eher-p">›</span></summary><div class="eher-in">' + katKnopf +
+    '<div class="zeitwahl">' + [["", "✨", "Egal"]].concat(DAUER).map(x => '<button type="button" class="' + (z === x[0] ? "an" : "") + '" onclick="zeitSetzen(\'' + x[0] + '\')"><b>' + x[1] + '</b>' + x[2] + '</button>').join("") + '</div></div></details>';
+}
+function dauerUmschalten(id, w, el) { const d = ENTWURF[id]; if (!d) return; d.dauer = w; el.parentNode.querySelectorAll("button").forEach(b => b.classList.toggle("an", b === el)); }
+
+/* ===== v45: Vormerken ===== */
+function terminAktiv(a) {
+  const t = a && a.termin; if (!t || !t.t) return null;
+  const heute0 = new Date(NOW()); heute0.setHours(0, 0, 0, 0);
+  if (t.t < heute0.getTime()) return null;                                                     // Tag ist vorbei: still weg
+  if (S.erlebnisse.some(e => e.aufgabe === a.id && e.am >= (t.gesetzt || 0) && bestaetigt(e))) return null;   // schon erlebt
+  return t;
+}
+function terminText(t) {
+  const d = new Date(t.t), h = new Date(NOW()); h.setHours(0, 0, 0, 0); const tag0 = new Date(d); tag0.setHours(0, 0, 0, 0);
+  const n = Math.round((tag0 - h) / 864e5);
+  const wann = d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) + (t.uhr ? " · " + t.uhr + " Uhr" : "");
+  return { wann: wann, heute: n === 0, rest: n === 0 ? "Heute ✨" : n === 1 ? "Morgen" : "Noch " + n + " Nächte" };
+}
+function vormerkKarten() {
+  const ich = ichP(), l = S.aufgaben.map(a => [a, terminAktiv(a)]).filter(x => x[1]).sort((x, y) => x[1].t - y[1].t);
+  return l.map(([a, t]) => {
+    const tt = terminText(t), geheim = t.geheim && t.von !== ich;
+    return '<div class="vorgemerkt' + (tt.heute ? " heute" : "") + '" onclick="' + (geheim ? "toast('Lass dich überraschen 🤫')" : "detail('" + a.id + "')") + '"><span class="vg-ic">' + (geheim ? "🤫" : "🗓") + '</span><span class="vg-t"><b>' + (tt.heute ? "Heute vorgemerkt" : tt.rest) + " · " + tt.wann + '</b><span>' + (geheim ? "Da ist etwas vorgemerkt" : esc(a.text)) + '</span></span></div>';
+  }).join("");
+}
+function vormerkBlatt(id) {
+  const a = aufgabe(id); if (!a) return; zurueckMerken();
+  const t = terminAktiv(a), d = t ? new Date(t.t) : null, iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+  blatt('<h3>🗓 Vormerken</h3><p class="hinweis" style="margin-top:0">' + esc(a.text.slice(0, 110)) + (a.text.length > 110 ? " …" : "") + '</p>' +
+    '<label class="feld">Tag</label><input type="date" id="vmTag" min="' + iso(new Date(NOW())) + '" value="' + (d ? iso(d) : "") + '">' +
+    '<label class="feld">Uhrzeit (wenn ihr mögt)</label><input type="time" id="vmUhr" value="' + (t && t.uhr ? t.uhr : "") + '">' +
+    '<label class="schalter"><span class="sw"><input type="checkbox" id="vmGeheim"' + (t && t.geheim ? " checked" : "") + '><i></i></span>🤫 Geheim vormerken</label>' +
+    '<p class="hinweis" style="margin-top:0">' + esc(name(partnerP())) + ' sieht dann nur, dass etwas vorgemerkt ist, aber nicht was.</p>' +
+    '<button type="button" class="knopf gold breit" onclick="vormerkSpeichern(\'' + id + '\')">Vormerken</button>' +
+    (t ? '<div class="knopfreihe" style="margin-top:8px"><button type="button" class="knopf" style="flex:1" onclick="vormerkIcs(\'' + id + '\')">📅 In den Kalender</button><button type="button" class="knopf" style="flex:1" onclick="vormerkSpeichern(\'' + id + '\',true)">Nicht mehr vormerken</button></div>' : "") +
+    '<p class="hinweis">Verstreicht der Tag, verschwindet die Vormerkung einfach still.</p>');
+}
+function vormerkSpeichern(id, weg) {
+  const i = S.aufgaben.findIndex(a => a.id === id); if (i < 0) return;
+  const alt = S.aufgaben[i]; let termin = null;
+  if (!weg) {
+    const tag = ($("vmTag") || {}).value, uhr = ($("vmUhr") || {}).value || "";
+    if (!tag) { toast("Wähl einen Tag."); return; }
+    const [y, m, d] = tag.split("-").map(Number), [hh, mm] = uhr ? uhr.split(":").map(Number) : [0, 0];
+    termin = { t: new Date(y, m - 1, d, hh, mm).getTime(), uhr: uhr, geheim: !!($("vmGeheim") || {}).checked, von: ichP(), gesetzt: NOW() };
+  }
+  const x = Object.assign({}, alt, { termin: termin, v: (alt.v || 0) + 1, geaendert: NOW(), von: ichP() });
+  S.aufgaben[i] = x; if (ENTWURF[id]) ENTWURF[id].termin = termin; speichern(); haptik(12); aufgabeSenden(x, alt.v || 0);
+  if (weg) { toast("Nicht mehr vorgemerkt."); zurueckOderZu(); return; }
+  toast("Vorgemerkt 🗓"); vormerkBlatt(id);
+}
+function vormerkIcs(id) {
+  const a = aufgabe(id), t = a && terminAktiv(a); if (!t) return;
+  const d = new Date(t.t), z = n => String(n).padStart(2, "0"), tag = d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate());
+  const ende = new Date(t.t + (t.uhr ? 2 * 3600e3 : 864e5));
+  const start = t.uhr ? "DTSTART:" + tag + "T" + z(d.getHours()) + z(d.getMinutes()) + "00" : "DTSTART;VALUE=DATE:" + tag;
+  const stop = t.uhr ? "DTEND:" + ende.getFullYear() + z(ende.getMonth() + 1) + z(ende.getDate()) + "T" + z(ende.getHours()) + z(ende.getMinutes()) + "00" : "DTEND;VALUE=DATE:" + ende.getFullYear() + z(ende.getMonth() + 1) + z(ende.getDate());
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Jackpot//DE", "BEGIN:VEVENT", "UID:" + id + "-" + t.t + "@jackpot", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", start, stop, "SUMMARY:Etwas Schönes zu zweit ✨", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  herunterladen("vorgemerkt-" + tag + ".ics", ics, "text/calendar");
+}
+
+/* ===== v45: Feiertags-Animationen ===== */
+const FB = n => "symbole/fest/" + n + ".webp", SB = n => "symbole/" + n + ".webp";
+const FESTE = [
+  { id: "silvester", name: "Silvester", bild: FB("rakete"), raetsel: "Zeigt sich, wenn um Mitternacht die Raketen steigen." },
+  { id: "weihnachten", name: "Weihnachten", bild: FB("schlitten"), raetsel: "Zeigt sich, wenn ein Schlitten am Himmel unterwegs ist.", geschenk: true },
+  { id: "ostern", name: "Ostern", bild: FB("ei_zickzack"), raetsel: "Zeigt sich, wenn bunte Eier im Gras liegen.", geschenk: true },
+  { id: "valentin", name: "Valentinstag", bild: FB("amor"), raetsel: "Zeigt sich, wenn Amor seinen Bogen spannt." },
+  { id: "halloween", name: "Halloween", bild: FB("kuerbis"), raetsel: "Zeigt sich, wenn die Kürbisse grinsen." },
+  { id: "eurertag", name: "Herzen & Ringe", bild: FB("ringe"), raetsel: "Zeigt sich an einem eurer besonderen Tage." },
+  { id: "geburtstag", name: "Geburtstag", bild: FB("torte"), raetsel: "Zeigt sich, wenn jemand Kerzen auspustet." },
+  { id: "sternschnuppe", name: "Sternschnuppen", bild: FB("sternschnuppe"), raetsel: "Zeigt sich in einer Nacht, die nur euch gehört." },
+  { id: "meilenstein", name: "Meilenstein", bild: SB("pokal"), raetsel: "Zeigt sich, wenn ihr eine runde Zahl gemeinsam erlebt habt." }
+];
+const MEILEN = [10, 50, 100, 150, 200, 300, 400, 500];
+const EI_INHALT = ["handschellen", "massagestab", "feder", "augenbinde", "gerte", "paddle", "seil", "massageoel", "eiswuerfel", "kussmund", "strapse", "struempfe", "dessous", "pumps", "halsband", "schluessel", "herzschloss", "lippenbiss", "teufelchen", "kerze"];
+function ostersonntag(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451); return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1); }
+function festLokal() { if (!S.lokal.fest) S.lokal.fest = { gesehen: {}, frei: {} }; return S.lokal.fest; }
+function erlebtAnzahl() { return S.erlebnisse.filter(e => bestaetigt(e) && aufgabe(e.aufgabe)).length; }
+function festHeute() {   // welches Fest ist gerade dran? → { id, key, zahl? }
+  const h = new Date(NOW()), y = h.getFullYear(), mo = h.getMonth(), d = h.getDate(), st = h.getHours(), L = festLokal();
+  const k = [];
+  if (mo === 11 && d === 31 && st >= 18) k.push(["silvester", "silvester-" + y]);
+  if (mo === 0 && d === 1 && st < 12) k.push(["silvester", "silvester-" + (y - 1)]);
+  if (mo === 11 && d >= 24 && d <= 26) k.push(["weihnachten", "weihnachten-" + y]);
+  const os = ostersonntag(y), h0 = new Date(y, mo, d).getTime(), diff = Math.round((h0 - os.getTime()) / 864e5);
+  if (diff >= -2 && diff <= 1) k.push(["ostern", "ostern-" + y]);
+  if (mo === 1 && d === 14) k.push(["valentin", "valentin-" + y]);
+  if (mo === 9 && d === 31) k.push(["halloween", "halloween-" + y]);
+  const md = String(mo + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  (S.tage || []).forEach(t => { if (t.d === md) k.push([t.a || "eurertag", "tag-" + t.id + "-" + y, null, t.n]); });
+  const n = erlebtAnzahl(), ms = MEILEN.filter(x => x <= n).pop();
+  if (ms) k.push(["meilenstein", "meilenstein-" + ms, ms]);
+  const f = k.find(x => !L.gesehen[x[1]]);
+  return f ? { id: f[0], key: f[1], zahl: f[2], titel: f[3] } : null;
+}
+let FEST = null;
+function festPruefen(danach) {
+  if (!S || FEST || $("sperre").style.display !== "none" && !$("sperre").classList.contains("weg")) return false;
+  if (DREHT || $("blattOv").classList.contains("an") || ($("jr") && $("jr").classList.contains("an"))) return false;
+  const f = festHeute(); if (!f) return false;
+  festSpielen(f.id, { key: f.key, zahl: f.zahl, titel: f.titel, neu: true, danach: danach });
+  return true;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(() => { try { festPruefen(); } catch (e) {} }, 900); });
+function festSpielen(id, o) {
+  o = o || {}; if (FEST) return;
+  const def = FESTE.find(x => x.id === id); if (!def) return;
+  const el = document.createElement("div"); el.className = "fest"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", def.name);
+  el.innerHTML = '<canvas></canvas><div class="f-titel"></div><div class="f-plus"></div><div class="f-ende"></div><button type="button" class="f-zu" aria-label="Schließen">✕</button>';
+  document.body.appendChild(el); document.documentElement.style.overflow = "hidden";
+  const cv = el.querySelector("canvas"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.scale(dpr, dpr);
+  const F = FEST = { el: el, W: W, H: H, cx: cx, teile: [], timer: [], ani: [], schnee: 0, glitzer: null, lauf: true, def: def, o: o, red: matchMedia("(prefers-reduced-motion: reduce)").matches };
+  el.querySelector(".f-zu").onclick = () => festZu(false);
+  requestAnimationFrame(() => el.classList.add("an"));
+  let t0 = performance.now();
+  const schritt = now => {
+    if (!F.lauf) return; const dt = Math.min(50, now - t0) / 16.7; t0 = now;
+    cx.clearRect(0, 0, W, H);
+    if (F.schnee && Math.random() < F.schnee) F.teile.push({ x: Math.random() * W, y: -8, vx: (Math.random() - .5) * .4, vy: .6 + Math.random() * 1.1, g: 0, r: 1.2 + Math.random() * 2.4, f: "rgba(255,255,255,.9)", leben: 1e9, wackel: Math.random() * 6 });
+    if (F.glitzer) { const r = F.glitzer.getBoundingClientRect(); if (r.width) for (let i = 0; i < 2; i++) F.teile.push({ x: r.left + r.width * .05, y: r.top + r.height * (.55 + Math.random() * .3), vx: -.6 - Math.random(), vy: (Math.random() - .3) * .6, g: .01, r: 1 + Math.random() * 2.2, f: ["#ffe27a", "#fff", "#ffd1f0"][zufall(3)], leben: 60 + Math.random() * 40 }); }
+    F.teile = F.teile.filter(p => {
+      p.vy += (p.g || 0) * dt; p.x += (p.vx + (p.wackel ? Math.sin((now / 600) + p.wackel) * .35 : 0)) * dt; p.y += p.vy * dt; p.leben -= dt;
+      if (p.leben <= 0 || p.y > H + 40 || p.x < -60 || p.x > W + 60) return false;
+      const a = Math.min(1, p.leben / 30);
+      if (p.img) { cx.globalAlpha = a; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot = (p.rot || 0) + (p.vr || 0) * dt); cx.drawImage(p.img, -p.r, -p.r, p.r * 2, p.r * 2); cx.restore(); }
+      else { cx.globalAlpha = a; cx.fillStyle = p.f; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); }
+      cx.globalAlpha = 1; return true;
+    });
+    requestAnimationFrame(schritt);
+  };
+  requestAnimationFrame(schritt);
+  const dauer = (FEST_SZENEN[id] || (() => 6000))(F) || 6000;
+  festNach(F, dauer, () => festEnde(F));
+}
+function festNach(F, ms, fn) { F.timer.push(setTimeout(() => { if (FEST === F) fn(); }, ms)); }
+function fBild(F, src, w, css) { const i = new Image(); i.src = src; i.className = "f-st"; i.style.width = w + "px"; i.style.opacity = "0"; if (css) i.style.cssText += css; F.el.insertBefore(i, F.el.querySelector(".f-titel")); return i; }
+function fAni(F, el, frames, opt) { const a = el.animate(frames, Object.assign({ fill: "forwards", easing: "ease-in-out" }, opt)); F.ani.push(a); return a; }
+function fPos(x, y, extra) { return "translate(" + x + "px," + y + "px)" + (extra || ""); }
+function fTitel(F, txt, sub, ms) { festNach(F, ms || 600, () => { const t = F.el.querySelector(".f-titel"); t.innerHTML = esc(txt) + (sub ? "<small>" + esc(sub) + "</small>" : ""); t.classList.add("da"); }); }
+function fFunken(F, x, y, n, farben, kraft) {
+  for (let i = 0; i < n; i++) { const w = Math.random() * 6.283, v = (kraft || 4) * (.35 + Math.random() * .75);
+    F.teile.push({ x: x, y: y, vx: Math.cos(w) * v, vy: Math.sin(w) * v, g: .05, r: 1.3 + Math.random() * 1.9, f: farben[zufall(farben.length)], leben: 45 + Math.random() * 35 }); }
+}
+function fBildTeil(F, src, x, y, vx, vy, r, g) { const img = new Image(); img.src = src; F.teile.push({ img: img, x: x, y: y, vx: vx, vy: vy, g: g === undefined ? .12 : g, r: r, leben: 160, vr: (Math.random() - .5) * .12 }); }
+function fHg(F, oben, unten, hell) { F.el.style.background = "linear-gradient(180deg," + oben + "," + unten + ")"; if (hell) F.el.classList.add("hell"); }
+function festPlus(F) {   // Geschenk: 1 Credit pro Person, nur beim ersten echten Ansehen
+  if (!F.o.neu || !F.def.geschenk) return;
+  const p = F.el.querySelector(".f-plus"); p.innerHTML = '<img src="' + SB("muenze") + '" alt="">+1 Credit für dich'; p.classList.add("da"); ton("muenze");
+  F.geschenk = true;
+}
+async function festGeschenk(key) {
+  if (online()) { try { const r = await api("geschenk", { anlass: key }); if (typeof r.credits === "number") S.credits = r.credits; } catch (e) { opMerken("geschenk", { anlass: key }); } }
+  else S.credits = (S.credits || 0) + 1;
+  speichern(); zeichne();
+}
+function festEnde(F) {
+  const L = festLokal(), neuFrei = !L.frei[F.def.id];
+  if (F.o.neu) { L.gesehen[F.o.key] = Date.now(); L.frei[F.def.id] = Date.now(); speichern(); if (F.geschenk) festGeschenk(F.o.key); }
+  const e = F.el.querySelector(".f-ende");
+  e.innerHTML = (F.o.neu && neuFrei ? '<p>✨ Freigeschaltet: „' + esc(F.def.name) + '“. Ihr findet sie jederzeit unter Einstellungen → Freigeschaltete Animationen.</p>' : "") + '<button type="button" class="knopf gold">Schön!</button>';
+  e.querySelector("button").onclick = () => festZu(true); e.classList.add("da");
+}
+function festZu(fertig) {
+  const F = FEST; if (!F) return; FEST = null; F.lauf = false;
+  F.timer.forEach(clearTimeout); F.ani.forEach(a => { try { a.cancel(); } catch (e) {} });
+  F.el.classList.remove("an"); setTimeout(() => F.el.remove(), 500); document.documentElement.style.overflow = "";
+  if (F.o.danach) setTimeout(F.o.danach, 600);
+  if (!fertig && F.o.neu) toast("Ihr seht sie beim nächsten Öffnen noch einmal.");
+}
+const FEST_SZENEN = {
+  silvester(F) {
+    const { W, H } = F; fHg(F, "#04030f", "#1d0c33");
+    const farben = [["#ff4d6d", "#ffd166", "#fff"], ["#4cc9f0", "#b8f2ff", "#fff"], ["#c77dff", "#ffb3f5", "#fff"], ["#7bf1a8", "#fff3b0", "#fff"], ["#ffd166", "#ff9f1c", "#fff"]];
+    const uhr = fBild(F, FB("uhr"), 90); uhr.style.transform = fPos(W / 2 - 45, H - 150); fAni(F, uhr, [{ opacity: 0 }, { opacity: .95 }], { duration: 900, delay: 200 });
+    const rakete = (ms, x, y) => festNach(F, ms, () => {
+      const r = fBild(F, FB("rakete"), 46); ton("pfeif");
+      fAni(F, r, [{ opacity: 1, transform: fPos(x - 23, H + 20, " rotate(-42deg)") }, { opacity: 1, transform: fPos(x - 23, y - 23, " rotate(-42deg)") }], { duration: 950, easing: "cubic-bezier(.2,.7,.4,1)" });
+      festNach(F, 950, () => { r.remove(); fFunken(F, x, y, F.red ? 30 : 90, farben[zufall(farben.length)], 4.6); ton("knall"); });
+    });
+    for (let i = 0; i < 6; i++) rakete(500 + i * 1050, W * (.15 + Math.random() * .7), H * (.18 + Math.random() * .25));
+    [.25, .5, .75].forEach((p, i) => rakete(7000 + i * 120, W * p, H * (.2 + i % 2 * .08)));
+    fTitel(F, "Frohes neues Jahr, ihr zwei!", "Auf ein " + (new Date(NOW()).getMonth() === 0 ? new Date(NOW()).getFullYear() : new Date(NOW()).getFullYear() + 1) + " voller schöner Momente", 7600);
+    ["partyhut", "sektflasche", "gluecksschwein", "kleeblatt"].forEach((n, i) => festNach(F, 8200 + i * 180, () => { const b = fBild(F, FB(n), 62); const x = W * (.14 + i * .24) - 31; fAni(F, b, [{ opacity: 0, transform: fPos(x, H - 40, " scale(.3)") }, { opacity: 1, transform: fPos(x, H - 230, " scale(1.1)") }, { opacity: 1, transform: fPos(x, H - 220, " scale(1)") }], { duration: 600, easing: "cubic-bezier(.2,1.4,.4,1)" }); ton("ding"); }));
+    return 10200;
+  },
+  weihnachten(F) {
+    const { W, H } = F; fHg(F, "#081028", "#1f2f63"); F.schnee = F.red ? 0 : .5;
+    const baum = fBild(F, FB("tannenbaum"), 120), mann = fBild(F, FB("schneemann"), 96);
+    baum.style.transform = fPos(10, H - 150); mann.style.transform = fPos(W - 106, H - 130);
+    fAni(F, baum, [{ opacity: 0 }, { opacity: 1 }], { duration: 900 }); fAni(F, mann, [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 300 });
+    const gr = document.createElement("div"); gr.className = "f-gr"; gr.innerHTML = '<img src="' + FB("schlitten") + '" style="width:104px"><img src="' + FB("rentier") + '" style="width:72px;margin-left:-6px"><img src="' + FB("rentier") + '" style="width:72px;margin-left:-14px">';
+    F.el.insertBefore(gr, F.el.querySelector(".f-titel")); const y0 = H * .3, bw = 240;
+    const flug = []; for (let i = 0; i <= 10; i++) flug.push({ transform: fPos(-bw - 20 + (W + bw + 40) * i / 10, y0 + Math.sin(i * 1.3) * 18 - i * 4) });
+    fAni(F, gr, flug, { duration: 6500, easing: "linear", delay: 400 }); F.glitzer = gr;
+    for (let i = 0; i < 10; i++) festNach(F, 500 + i * 620, () => ton("glocken"));
+    fTitel(F, "Frohe Weihnachten, ihr zwei!", "", 800);
+    festNach(F, 3300, () => {   // Geschenk fällt vom Schlitten
+      const r = gr.getBoundingClientRect(), g = fBild(F, FB("geschenk"), 84), x0 = r.left + 20, yS = r.top + 20, xm = W / 2 - 42, ym = H * .55 - 42;
+      fAni(F, g, [{ opacity: 1, transform: fPos(x0, yS, " rotate(-20deg) scale(.5)") }, { opacity: 1, transform: fPos(xm, ym, " rotate(8deg) scale(1)"), offset: .75 }, { opacity: 1, transform: fPos(xm, ym - 18, " rotate(-4deg)"), offset: .88 }, { opacity: 1, transform: fPos(xm, ym, " rotate(0)") }], { duration: 1500, easing: "ease-in" });
+      festNach(F, 2300, () => fAni(F, g, [0, 1, 2, 3, 4, 5, 6].map(i => ({ opacity: 1, transform: fPos(xm, ym, " rotate(" + (i % 2 ? 9 : -9) + "deg)") })), { duration: 900 }));
+      festNach(F, 3300, () => { fAni(F, g, [{ opacity: 1, transform: fPos(xm, ym, " scale(1)") }, { opacity: 0, transform: fPos(xm, ym, " scale(1.8)") }], { duration: 400 }); fFunken(F, W / 2, H * .55, 70, ["#ffd166", "#fff", "#ff4d6d"], 4); ton("pling");
+        if (F.o.neu && F.def.geschenk) festPlus(F); else { const p = F.el.querySelector(".f-plus"); p.innerHTML = '<img src="' + FB("zuckerstange") + '" alt="">Für euch ✨'; p.classList.add("da"); } });
+    });
+    return 9800;
+  },
+  ostern(F) {
+    const { W, H } = F; fHg(F, "#fff6e0", "#cdebc3", true);
+    const hase = fBild(F, FB("osterhase"), 92), korb = fBild(F, FB("osterkorb"), 100);
+    hase.style.transform = fPos(14, H - 140); korb.style.transform = fPos(W - 114, H - 128);
+    fAni(F, hase, [{ opacity: 0, transform: fPos(-90, H - 140) }, { opacity: 1, transform: fPos(14, H - 140) }], { duration: 900 }); fAni(F, korb, [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 200 });
+    const eier = ["ei_streifen", "ei_punkte", "ei_zickzack", "ei_blumen"], haupt = eier[zufall(4)];
+    eier.filter(e => e !== haupt).forEach((e, i) => { const b = fBild(F, FB(e), 58), links = i % 2 === 0, zx = W * [.2, .78, .32][i] - 29, zy = H * .7;
+      fAni(F, b, [{ opacity: 1, transform: fPos(links ? -70 : W + 20, zy, " rotate(" + (links ? -540 : 540) + "deg)") }, { opacity: 1, transform: fPos(zx, zy, " rotate(0)") }], { duration: 1400, delay: 300 + i * 350, easing: "cubic-bezier(.25,.9,.35,1)" }); });
+    const xm = W / 2 - 55, ym = H * .5 - 55, ei = fBild(F, FB(haupt), 110);
+    fAni(F, ei, [{ opacity: 1, transform: fPos(-130, ym, " rotate(-720deg)") }, { opacity: 1, transform: fPos(xm, ym, " rotate(0)") }], { duration: 1700, delay: 900, easing: "cubic-bezier(.25,.9,.35,1)" });
+    festNach(F, 3000, () => { fAni(F, ei, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ opacity: 1, transform: fPos(xm, ym, " rotate(" + (i % 2 ? 12 : -12) * (i / 8) + "deg)") })), { duration: 1500 }); [0, 600, 1100].forEach(d => festNach(F, d, () => ton("knack"))); });
+    festNach(F, 4600, () => {
+      ei.remove(); ton("knack");
+      const unten = fBild(F, FB("ei_unten"), 110), oben = fBild(F, FB("ei_oben"), 100);
+      unten.style.opacity = "1"; unten.style.transform = fPos(xm, ym + 22);
+      fAni(F, oben, [{ opacity: 1, transform: fPos(xm, ym - 20, " rotate(0)") }, { opacity: 0, transform: fPos(xm + 130, ym - 170, " rotate(140deg)") }], { duration: 1100, easing: "ease-out" });
+      const inhalt = fBild(F, SB(EI_INHALT[zufall(EI_INHALT.length)]), 96);
+      fAni(F, inhalt, [{ opacity: 0, transform: fPos(xm + 7, ym + 10, " scale(.2)") }, { opacity: 1, transform: fPos(xm + 7, ym - 110, " scale(1.15)"), offset: .7 }, { opacity: 1, transform: fPos(xm + 7, ym - 96, " scale(1)") }], { duration: 900, easing: "cubic-bezier(.2,1.3,.4,1)" });
+      fFunken(F, W / 2, ym + 30, 60, ["#ff8fab", "#ffd166", "#7bdff2", "#b8f2a0"], 3.6); ton("pling");
+    });
+    fTitel(F, "Frohe Ostern, ihr zwei!", "", 700);
+    F.el.querySelector(".f-plus").style.top = "74%"; festNach(F, 6200, () => festPlus(F));
+    return 8600;
+  },
+  valentin(F) {
+    const { W, H } = F; fHg(F, "#2a0718", "#6a1440");
+    const amor = fBild(F, FB("amor"), 110), x1 = W * .12, y1 = H * .36;
+    fAni(F, amor, [{ opacity: 1, transform: fPos(-130, y1 + 60) }, { opacity: 1, transform: fPos(x1, y1 - 10), offset: .6 }, { opacity: 1, transform: fPos(x1, y1) }], { duration: 2000 });
+    festNach(F, 2300, () => { const p = fBild(F, FB("herzpfeil"), 96), xm = W / 2 - 48, ym = H * .52 - 48; ton("pfeif");
+      fAni(F, p, [{ opacity: 1, transform: fPos(x1 + 60, y1 + 20, " scale(.4)") }, { opacity: 1, transform: fPos(xm, ym, " scale(1.25)"), offset: .8 }, { opacity: 1, transform: fPos(xm, ym, " scale(1)") }], { duration: 900, easing: "ease-out" });
+      festNach(F, 900, () => { ton("einig"); fFunken(F, W / 2, H * .52, 50, ["#ff4d6d", "#ffb3c6", "#fff"], 3.5); }); });
+    const herzen = ["goldherz", "zwei_herzen", "kussmund", "goldherz"];
+    for (let i = 0; i < (F.red ? 4 : 18); i++) festNach(F, 3300 + i * 190, () => fBildTeil(F, SB(herzen[zufall(4)]), Math.random() * W, H + 30, (Math.random() - .5) * .8, -2.2 - Math.random() * 1.6, 16 + Math.random() * 14, -.004));
+    fTitel(F, "Alles Liebe zum Valentinstag", "", 900);
+    return 8200;
+  },
+  halloween(F) {
+    const { W, H } = F; fHg(F, "#0d0614", "#2d0f3d");
+    const k = fBild(F, FB("kuerbis"), 140), xk = W / 2 - 70, yk = H * .58;
+    fAni(F, k, [{ opacity: 0, transform: fPos(xk, yk + 30) }, { opacity: 1, transform: fPos(xk, yk) }], { duration: 1200 });
+    festNach(F, 1200, () => fAni(F, k, [{ filter: "drop-shadow(0 0 4px #ff9f1c)" }, { filter: "drop-shadow(0 0 30px #ff9f1c)" }, { filter: "drop-shadow(0 0 8px #ff9f1c)" }], { duration: 1600, iterations: 4 }));
+    for (let i = 0; i < 6; i++) festNach(F, 600 + i * 700, () => { const f = fBild(F, FB("fledermaus"), 54 + zufall(26)), y = H * (.12 + Math.random() * .4), rechts = i % 2;
+      const kf = []; for (let s = 0; s <= 8; s++) kf.push({ opacity: 1, transform: fPos(rechts ? W + 40 - (W + 120) * s / 8 : -90 + (W + 120) * s / 8, y + Math.sin(s * 1.6) * 30, " scaleX(" + (rechts ? -1 : 1) + ") scaleY(" + (s % 2 ? .7 : 1) + ")") });
+      fAni(F, f, kf, { duration: 2600, easing: "linear" }); ton("flatter"); });
+    festNach(F, 3600, () => { const g = fBild(F, FB("geist"), 100); ton("huh");
+      fAni(F, g, [{ opacity: 0, transform: fPos(W - 60, H * .3) }, { opacity: .9, transform: fPos(W * .6, H * .28), offset: .4 }, { opacity: .9, transform: fPos(W * .62, H * .33), offset: .7 }, { opacity: 0, transform: fPos(W * .4, H * .2) }], { duration: 3200 }); });
+    festNach(F, 6200, () => { const t = fBild(F, SB("teufelchen"), 70); fAni(F, t, [{ opacity: 0, transform: fPos(xk + 35, yk - 10, " scale(.2)") }, { opacity: 1, transform: fPos(xk + 35, yk - 80, " scale(1)") }], { duration: 600, easing: "cubic-bezier(.2,1.5,.4,1)" }); ton("pling"); });
+    fTitel(F, "Süßes oder Saures?", "Happy Halloween, ihr zwei", 900);
+    return 8400;
+  },
+  eurertag(F) {
+    const { W, H } = F; fHg(F, "#1c0b18", "#4c1a36");
+    const r = fBild(F, FB("ringe"), 130), xr = W / 2 - 65, yr = H * .45;
+    fAni(F, r, [{ opacity: 0, transform: fPos(xr, yr, " scale(.3) rotate(-30deg)") }, { opacity: 1, transform: fPos(xr, yr, " scale(1.1) rotate(4deg)"), offset: .7 }, { opacity: 1, transform: fPos(xr, yr, " scale(1)") }], { duration: 1200, delay: 400, easing: "cubic-bezier(.2,1.3,.4,1)" });
+    const s = fBild(F, FB("sektflasche"), 90); s.style.transform = fPos(W * .08, H - 190); fAni(F, s, [{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
+    festNach(F, 2000, () => { ton("korken"); fFunken(F, W * .08 + 70, H - 185, 60, ["#fff3b0", "#ffd166", "#fff"], 3.8); });
+    for (let i = 0; i < (F.red ? 3 : 8); i++) festNach(F, 2600 + i * 300, () => fBildTeil(F, FB("ballons"), Math.random() * W, H + 60, (Math.random() - .5) * .5, -1.6 - Math.random(), 34, -.002));
+    for (let i = 0; i < (F.red ? 4 : 16); i++) festNach(F, 3200 + i * 200, () => fBildTeil(F, SB(["goldherz", "zwei_herzen"][zufall(2)]), Math.random() * W, -30, (Math.random() - .5), 1.2 + Math.random(), 14 + Math.random() * 10, .01));
+    fTitel(F, "Alles Liebe, ihr zwei", F.o.titel || "", 900);
+    return 8400;
+  },
+  geburtstag(F) {
+    const { W, H } = F; fHg(F, "#1a0f2e", "#3f2266");
+    const t = fBild(F, FB("torte"), 140), xt = W / 2 - 70, yt = H * .5;
+    fAni(F, t, [{ opacity: 0, transform: fPos(xt, yt + 60, " scale(.4)") }, { opacity: 1, transform: fPos(xt, yt, " scale(1.08)"), offset: .7 }, { opacity: 1, transform: fPos(xt, yt, " scale(1)") }], { duration: 1200, delay: 300, easing: "cubic-bezier(.2,1.3,.4,1)" });
+    const hut = fBild(F, FB("partyhut"), 70); fAni(F, hut, [{ opacity: 0, transform: fPos(W * .1, -80, " rotate(-30deg)") }, { opacity: 1, transform: fPos(W * .1, H * .3, " rotate(-12deg)") }], { duration: 1100, delay: 1200, easing: "cubic-bezier(.3,1.4,.5,1)" });
+    for (let i = 0; i < (F.red ? 3 : 9); i++) festNach(F, 1600 + i * 280, () => fBildTeil(F, FB("ballons"), Math.random() * W, H + 60, (Math.random() - .5) * .5, -1.5 - Math.random(), 36, -.002));
+    festNach(F, 3600, () => { ton("jackpot"); fFunken(F, W / 2, yt + 10, 80, ["#ffd166", "#ff8fab", "#7bdff2", "#fff"], 4.2); });
+    for (let i = 0; i < (F.red ? 0 : 40); i++) festNach(F, 3700 + i * 40, () => F.teile.push({ x: Math.random() * W, y: -10, vx: (Math.random() - .5) * 1.2, vy: 2 + Math.random() * 2, g: .02, r: 2 + Math.random() * 2, f: ["#ffd166", "#ff8fab", "#7bdff2", "#b8f2a0"][zufall(4)], leben: 400 }));
+    fTitel(F, "Happy Birthday!", F.o.titel || "", 900);
+    return 8200;
+  },
+  sternschnuppe(F) {
+    const { W, H } = F; fHg(F, "#020414", "#0f1a3d");
+    for (let i = 0; i < (F.red ? 20 : 90); i++) F.teile.push({ x: Math.random() * W, y: Math.random() * H * .85, vx: 0, vy: 0, g: 0, r: .5 + Math.random() * 1.3, f: "rgba(255,255,255," + (.4 + Math.random() * .6) + ")", leben: 1e9 });
+    const m = fBild(F, SB("mond"), 90); m.style.transform = fPos(W - 110, H * .27); fAni(F, m, [{ opacity: 0 }, { opacity: 1 }], { duration: 1500 });
+    for (let i = 0; i < 5; i++) festNach(F, 900 + i * 1300, () => { const s = fBild(F, FB("sternschnuppe"), 70 + zufall(30)), x = W * (.4 + Math.random() * .6), y = H * (.05 + Math.random() * .25);
+      fAni(F, s, [{ opacity: 0, transform: fPos(x, y) }, { opacity: 1, transform: fPos(x - 60, y + 30), offset: .2 }, { opacity: 0, transform: fPos(x - W * .6, y + H * .3) }], { duration: 1600, easing: "ease-in" }); ton("pling"); });
+    const r = fBild(F, FB("ringe"), 110); fAni(F, r, [{ opacity: 0, transform: fPos(W / 2 - 55, H * .55, " scale(.5)") }, { opacity: 1, transform: fPos(W / 2 - 55, H * .55, " scale(1)") }], { duration: 1500, delay: 5200 });
+    fTitel(F, "Eine Nacht nur für euch", F.o.titel ? F.o.titel + " · Wünscht euch was ✨" : "Wünscht euch was ✨", 900);
+    return 8600;
+  },
+  meilenstein(F) {
+    const { W, H } = F; fHg(F, "#140d03", "#3d2a08");
+    const p = fBild(F, SB("pokal"), 130), xp = W / 2 - 65, yp = H * .44;
+    fAni(F, p, [{ opacity: 0, transform: fPos(xp, yp + 40, " scale(.3)") }, { opacity: 1, transform: fPos(xp, yp, " scale(1.12)"), offset: .7 }, { opacity: 1, transform: fPos(xp, yp, " scale(1)") }], { duration: 1100, delay: 300, easing: "cubic-bezier(.2,1.3,.4,1)" });
+    festNach(F, 1300, () => { ton("muenzregen"); for (let i = 0; i < (F.red ? 6 : 34); i++) festNach(F, i * 45, () => fBildTeil(F, SB("muenze"), W / 2 + (Math.random() - .5) * 40, yp + 60, (Math.random() - .5) * 7, -6 - Math.random() * 5, 13 + Math.random() * 8, .2)); });
+    const n = F.o.zahl || MEILEN.filter(x => x <= erlebtAnzahl()).pop() || 10;
+    fTitel(F, "Euer " + n + ". Erlebnis!", "Auf viele weitere ✨", 700);
+    return 6800;
+  }
+};
+Object.assign(TOENE, {
+  pfeif(t) { tOsz(t, "sine", 700, 2600, .8, .05, .05); tRausch(t, .8, .04, 3000, 1); },
+  knall(t) { tRausch(t, .9, .55, 700, .6); tOsz(t, "sine", 110, 40, .5, .45); for (let i = 0; i < 9; i++) tRausch(t + .15 + i * .05 + Math.random() * .05, .05, .15, 4500 + Math.random() * 2000, 3); },
+  glocken(t) { for (let i = 0; i < 4; i++) { const z = t + i * .09 + Math.random() * .03; tGlocke(z, 3100 + Math.random() * 900, .25, .06); tRausch(z, .05, .06, 8000, 4); } },
+  pling(t) { tGlocke(t, 1568, .7, .22); tGlocke(t + .09, 2349, .9, .2); },
+  knack(t) { for (let i = 0; i < 3; i++) tRausch(t + i * .03, .03, .35, 2400 + i * 600, 4); },
+  korken(t) { tOsz(t, "sine", 520, 140, .12, .5); tRausch(t, .08, .4, 1800, 2); tRausch(t + .1, .7, .08, 6000, .7); },
+  flatter(t) { for (let i = 0; i < 8; i++) tRausch(t + i * .07, .05, .08, 900, 3); },
+  huh(t) { tOsz(t, "sine", 330, 210, 1.4, .08, .4); tOsz(t, "triangle", 335, 214, 1.4, .03, .4); }
+});
+function eAnim() {
+  const L = festLokal(), frei = FESTE.filter(f => L.frei[f.id]).length;
+  let h = '<div class="karte"><h3>Animationen</h3><p class="hinweis" style="margin-top:0">Jede Animation zeigt sich zu ihrer Zeit beim Öffnen der App. Wer sie bis zum Ende ansieht, schaltet sie frei. Danach könnt ihr sie hier jederzeit wieder ansehen. ' + frei + ' von ' + FESTE.length + ' freigeschaltet.</p><div class="animraster">' +
+    FESTE.map(f => { const an = !!L.frei[f.id]; return '<div class="animkarte' + (an ? "" : " zu") + '"><img src="' + f.bild + '" alt=""><b>' + (an ? esc(f.name) : "🔒 Noch verborgen") + '</b><p>' + (an ? "Freigeschaltet am " + datum(L.frei[f.id]) : esc(f.raetsel)) + '</p>' + (an ? '<button type="button" class="knopf" onclick="festSpielen(\'' + f.id + '\')">Ansehen</button>' : "") + '</div>'; }).join("") + '</div></div>';
+  h += tageKarte();
+  if (TEST) h += '<div class="karte"><h3>🧪 TEST</h3><div class="knopfreihe" style="flex-wrap:wrap">' + FESTE.map(f => '<button type="button" class="knopf" onclick="festSpielen(\'' + f.id + '\',{neu:true,key:\'test-\'+Date.now(),zahl:50})">' + esc(f.name) + '</button>').join("") + '</div><button type="button" class="knopf breit" onclick="S.lokal.fest=null;speichern();zeichne()">Freischaltungen zurücksetzen</button><p class="hinweis">TEST: spielt wie beim ersten Mal, inklusive Geschenk.</p></div>';
+  return h;
+}
+const TAG_ANIM = [["eurertag", "💍 Herzen & Ringe"], ["geburtstag", "🎂 Geburtstag"], ["sternschnuppe", "🌠 Sternschnuppen"]];
+let TAG_EDIT = null;
+function tageKarte() {
+  const darf = ichP() === "A", l = (S.tage || []).slice().sort((x, y) => x.d < y.d ? -1 : 1);
+  let h = '<div class="karte"><h3>💍 Eure Tage</h3><p class="hinweis" style="margin-top:0">Geburtstage, Kennenlerntag, Hochzeitstag … An diesen Tagen zeigt die App die passende Animation. Gilt für euch beide.' + (darf ? "" : " Ändern kann sie " + esc(name("A")) + ", weil die App auf dem Handy eingerichtet wurde.") + '</p>';
+  h += l.length ? '<div class="eliste">' + l.map(t => '<div class="ezeile" style="cursor:default"><span class="ez-ic">' + (TAG_ANIM.find(x => x[0] === t.a) || TAG_ANIM[0])[1].split(" ")[0] + '</span><span class="ez-t">' + esc(t.n) + '</span><span class="ez-w">' + +t.d.split("-")[1] + ". " + MONATE[+t.d.split("-")[0] - 1] + '</span>' +
+    (darf ? '<button type="button" class="link" onclick="tagBearbeiten(\'' + t.id + '\')">✎</button>' : "") + '</div>').join("") + '</div>' : '<p class="leer" style="padding:10px"><span class="leer-ic">📅</span>Noch keine Tage eingetragen.</p>';
+  if (darf) h += '<button type="button" class="knopf breit" style="margin-top:10px" onclick="tagBearbeiten()">＋ Tag hinzufügen</button>';
+  return h + '</div>';
+}
+function tagBearbeiten(id) {
+  if (ichP() !== "A") return;
+  const t = (S.tage || []).find(x => x.id === id) || { id: "", n: "", d: "", a: "eurertag" }, [m, d] = t.d ? t.d.split("-").map(Number) : [0, 0];
+  blatt('<h3>' + (id ? "Tag ändern" : "Neuer Tag") + '</h3><label class="feld">Name</label><input type="text" id="tgN" maxlength="40" value="' + esc(t.n) + '" placeholder="z. B. Ihr Geburtstag, Kennenlerntag">' +
+    '<label class="feld">Datum</label><div class="knopfreihe" style="margin:0"><select id="tgT" style="flex:1"><option value="">Tag</option>' + Array.from({ length: 31 }, (_, i) => '<option' + (d === i + 1 ? " selected" : "") + '>' + (i + 1) + '</option>').join("") + '</select>' +
+    '<select id="tgM" style="flex:2"><option value="">Monat</option>' + MONATE.map((x, i) => '<option value="' + (i + 1) + '"' + (m === i + 1 ? " selected" : "") + '>' + x + '</option>').join("") + '</select></div>' +
+    '<label class="feld">Animation</label><select id="tgA">' + TAG_ANIM.map(x => '<option value="' + x[0] + '"' + (t.a === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
+    '<button type="button" class="knopf gold breit" style="margin-top:12px" onclick="tagSpeichern(\'' + (id || "") + '\')">Speichern</button>' +
+    (id ? '<button type="button" class="knopf breit" style="margin-top:8px" onclick="tagSpeichern(\'' + id + '\',true)">Entfernen</button>' : ""));
+}
+function tagSpeichern(id, weg) {
+  if (ichP() !== "A") return;
+  let l = (S.tage || []).slice();
+  if (weg) l = l.filter(x => x.id !== id);
+  else {
+    const n = (($("tgN") || {}).value || "").trim().slice(0, 40), t = +($("tgT") || {}).value, m = +($("tgM") || {}).value, a = ($("tgA") || {}).value || "eurertag";
+    if (!n || !t || !m) { toast("Bitte Name, Tag und Monat wählen."); return; }
+    const neu = { id: id || ("t" + Date.now().toString(36)), n: n, d: String(m).padStart(2, "0") + "-" + String(t).padStart(2, "0"), a: a };
+    const i = l.findIndex(x => x.id === neu.id); if (i >= 0) l[i] = neu; else { if (l.length >= 12) { toast("Höchstens 12 Tage."); return; } l.push(neu); }
+  }
+  S.tage = l; speichern(); kSenden(); blattZu(); toast(weg ? "Entfernt." : "Gespeichert ✓"); zeichne();
+}
+
 function sperreWeg() {
   const sp = $("sperre"); sp.classList.add("weg"); document.body.style.overflow = "";
   if (START_ZIEL || START_NEU) {
@@ -3713,7 +4131,7 @@ function sperreWeg() {
   setTimeout(() => { sp.style.display = "none"; }, 460);
   zeichne();
   if (S && !lsGet(P + "willkommen", null)) setTimeout(() => { if (S && !$("blattOv").classList.contains("an")) willkommen(); }, 700);
-  else if (S) setTimeout(() => { const y = S && jrFaellig(); if (y && !$("blattOv").classList.contains("an")) jrFenster(y); }, 900);
+  else if (S) setTimeout(() => { const jr = () => { const y = S && jrFaellig(); if (y && !$("blattOv").classList.contains("an")) jrFenster(y); }; let f = false; try { f = festPruefen(jr); } catch (e) {} if (!f) jr(); }, 900);
   setTimeout(korbAufraeumen, 4000);
 }
 async function sperren() { liveStop(); await spJetzt(); Object.keys(FOTOS).forEach(k => delete FOTOS[k]); document.querySelectorAll(".fotogross").forEach(o => o.remove()); S = null; SCHLUESSEL = null; GERAET = null; ENTWURF = {}; blattZu(); $("inhalt").innerHTML = ""; sperreZeigen("pin"); }
@@ -3808,7 +4226,7 @@ function recSenden(typ, id, inhalt, basis) {
 async function recsAnwenden(recs) {
   for (const r of recs.sort((x, y) => x.seq - y.seq)) {
     if (r.typ === "k") {
-      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); if ("heim" in d) S.heim = d.heim || null; if ("ruhe" in d) S.ruhe = d.ruhe || null; } catch (e) {} }
+      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); if ("heim" in d) S.heim = d.heim || null; if ("ruhe" in d) S.ruhe = d.ruhe || null; if (Array.isArray(d.tage)) S.tage = d.tage.slice(0, 12); } catch (e) {} }
       continue;
     }
     if (r.typ === "n") {
