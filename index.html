@@ -653,7 +653,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 25 · Euer Jahr im Rückblick";
+const APP_STAND = "Grundgerüst 26 · Euer Jahr im Rückblick";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -2176,6 +2176,7 @@ function einstellungenSeite(m) {
       '<button type="button" class="knopf" onclick="testCredits()">+5 Credits</button><button type="button" class="knopf" onclick="testGratis()">Gratis-Drehs zurück</button>' +
       '<button type="button" class="knopf" onclick="lsSet(P+\'sichSeit\',1);lsSet(P+\'sichT\',0);lsSet(P+\'sichSpaeter\',0);zeichne()">Sicherungs-Hinweis zeigen</button>' +
       '<button type="button" class="knopf" onclick="jrFenster(new Date(NOW()).getFullYear())">Jahresrückblick-Fenster</button>' +
+      '<button type="button" class="knopf" onclick="Object.keys(localStorage).filter(k=>k.indexOf(P+\'jr-\')===0).forEach(k=>localStorage.removeItem(k));toast(\'Jahresrückblick zurückgesetzt\')">Jahresrückblick zurücksetzen</button>' +
       '<button type="button" class="knopf" onclick="testReset()" style="border-color:var(--rot)">Alles zurücksetzen</button></div>' +
       '<label class="feld">Gemeinsamer Modus: Partner spielen</label><div class="knopfreihe">' +
       '<button type="button" class="knopf" onclick="simDa()">Partner ist da</button><button type="button" class="knopf" onclick="simDreht()">Partner dreht</button>' +
@@ -2785,7 +2786,7 @@ function zahlenHoch(el) {
   });
 }
 function jrZeigen(y) {
-  y = +y; lsSet(P + "jr-gesehen-" + y, Date.now());
+  y = +y; const hz = new Date(NOW()); if (hz.getFullYear() > y || (hz.getMonth() === 11 && hz.getDate() === 31)) lsSet(P + "jr-gesehen-" + y, Date.now());   // ein Blick vorab zählt nicht als gesehen
   const K = jrKarten(jrDaten(y));
   let ov = $("jr"); if (!ov) { document.body.insertAdjacentHTML("beforeend", '<div id="jr" class="jr" role="dialog" aria-label="Euer Jahr im Rückblick"></div>'); ov = $("jr"); }
   ov.innerHTML = '<button type="button" class="jr-zu" onclick="jrZu()" aria-label="Schließen">✕</button><div class="jr-band" id="jrBand">' + K.map((h, i) => '<section class="jr-karte" data-i="' + i + '"><div class="jr-inhalt">' + h + '</div></section>').join("") + '</div>' +
