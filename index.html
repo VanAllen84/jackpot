@@ -106,6 +106,10 @@ body.test .testband { display:block; }
 .gemzeile { display:flex; justify-content:center; align-items:center; gap:12px; margin:-6px 0 12px; font-size:.82rem; color:var(--leise); }
 .gemzeile .da { color:#7fd6a0; }
 .optwrap { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.option { position:relative; }
+.option.erlebt .kachel { filter:brightness(.55) saturate(.6); }
+.erl-stempel { position:absolute; z-index:2; top:38%; left:50%; transform:translate(-50%,-50%) rotate(-8deg); white-space:nowrap; padding:4px 10px; border-radius:8px; border:2px solid #fff; background:rgba(29,122,69,.88); color:#fff !important; font-size:.8rem !important; font-weight:700; letter-spacing:.02em; box-shadow:0 3px 10px rgba(0,0,0,.4); }
+.erl-stand { text-align:center; font-weight:600; color:var(--gold2,#f5dc85); margin:6px 0; }
 .tipp-knopf { border:1px solid var(--linie); background:var(--flaeche); color:var(--text); border-radius:14px; padding:6px 4px; font-size:.78rem; cursor:pointer; }
 .tipp-knopf.an { border-color:#e06aa8; background:rgba(224,106,168,.2); color:#f6c2dc; }
 .option.einig { box-shadow:0 0 0 2px var(--gold), 0 0 22px rgba(212,175,55,.55); }
@@ -653,7 +657,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 26 · Euer Jahr im Rückblick";
+const APP_STAND = "Grundgerüst 27 · Ergebnis bleibt stehen";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1206,21 +1210,27 @@ function slotsSeite(m) {
     h += '<button type="button" class="dreh" id="drehKnopf" onclick="drehen()"><span>' + (erg ? "Nochmal drehen" : G ? "Gemeinsam drehen" : "Drehen") + '</span><small>' +
       (k === "gratis" ? (G ? "Gemeinsamer Gratis-Dreh" : "Gratis-Dreh") : k === "credit" ? "1 Credit · ihr habt " + S.credits : "Heute schon gedreht") + '</small></button>';
   }
-  h += '<div id="ergebnis">' + (erg ? optionenHtml(erg.walzen, G ? erg : null) : "") + '</div>';
+  h += '<div id="ergebnis">' + (erg ? optionenHtml(erg.walzen, G ? erg : null, erg.ts) : "") + '</div>';
   m.innerHTML = h;
 }
-function optionenHtml(w, g) {
+// Seit dem Drehen als erlebt eingetragen? (Eintrag mit Datum ab dem Dreh)
+function erlebtSeitDreh(id, ts) { return ts ? S.erlebnisse.find(e => e.aufgabe === id && e.am >= ts - 60e3) || null : null; }
+function aktErgebnis() { return gem() ? gErgebnis() : S.lokal.ergebnis[ichP()]; }
+function optionenHtml(w, g, ts) {
   const ids = [...new Set(w)].filter(id => aufgabe(id));
   if (!ids.length) return "";
+  const erl = {}; ids.forEach(id => { const e = erlebtSeitDreh(id, ts); if (e) erl[id] = e; });
+  const alleErl = Object.keys(erl).length === ids.length;
   const satz = ids.length === 3 ? "Drei Optionen – sucht euch eine aus." : ids.length === 2 ? "Zwei Optionen – ihr habt die Wahl." : "Die Walzen sind sich einig.";
   const mein = g ? gMein(g) : null, einig = g ? gEinig(g) : null;
   return '<div class="erg">' + (g ? '<p class="hinweis" style="text-align:center;margin:0 0 4px">' + (g.von === ichP() ? "Du hast gedreht" : esc(name(g.von)) + " hat gedreht") + ' · ' + datumZeit(g.ts) + '</p>' : "") +
     (einig && aufgabe(einig) ? '<div class="einig" onclick="detail(\'' + einig + '\')">✨ <b>Ihr seid euch einig!</b><small>' + esc(aufgabe(einig).text.slice(0, 80)) + (aufgabe(einig).text.length > 80 ? " …" : "") + '</small></div>' : "") +
     '<p class="erg-satz">' + satz + '</p><div class="optionen n' + ids.length + '">' + ids.map(id => {
     const a = aufgabe(id);
-    return '<div class="optwrap"><button type="button" class="option' + (istTop(a) ? " top" : "") + (einig === id ? " einig" : "") + '" onclick="detail(\'' + id + '\')">' + kachelHtml(id) + '<span>' + esc(katNamen(a)) + '</span><b>Ansehen ›</b></button>' +
+    const e = erl[id];
+    return '<div class="optwrap"><button type="button" class="option' + (istTop(a) ? " top" : "") + (einig === id ? " einig" : "") + (e ? " erlebt" : "") + '" onclick="detail(\'' + id + '\')">' + (e ? '<span class="erl-stempel">' + (bestaetigt(e) ? "✓ Erlebt" : "✓ Eingetragen") + '</span>' : "") + kachelHtml(id) + '<span>' + esc(katNamen(a)) + '</span><b>Ansehen ›</b></button>' +
       (g ? '<button type="button" class="tipp-knopf' + (mein === id ? " an" : "") + '" onclick="gTippen(\'' + id + '\')">' + (mein === id ? "♥ Gemerkt" : "♡ Das wär was") + '</button>' : "") + '</div>';
-  }).join("") + '</div>' + (g && !einig ? '<p class="hinweis" style="text-align:center">Was der andere antippt, seht ihr erst, wenn ihr euch einig seid.</p>' : "") + '</div>';
+  }).join("") + '</div>' + (alleErl ? '<p class="hinweis" style="text-align:center">Alles erlebt 💛 Dreht einfach wieder, wenn euch danach ist.</p>' : g && !einig ? '<p class="hinweis" style="text-align:center">Was der andere antippt, seht ihr erst, wenn ihr euch einig seid.</p>' : "") + '</div>';
 }
 // Auswahl zum Durchscrollen und Anhaken, für beliebig viele Kategorien
 function katBlatt() {
@@ -1387,6 +1397,7 @@ function detail(id) {
   const a = aufgabe(id); if (!a) return;
   const st = paarStatus(a), wieder = S.erlebnisse.some(e => e.aufgabe === id && e.wieder && (e.wieder.A || e.wieder.B));
   const anzahl = erlebnisse(id).length, offen = S.erlebnisse.find(e => e.aufgabe === id && !bestaetigt(e));
+  const ae = aktErgebnis(), rundeErl = ae && ae.walzen && ae.walzen.indexOf(id) >= 0 ? erlebtSeitDreh(id, ae.ts) : null;
   blatt('<div class="gross held' + (st === "top" ? " top" : "") + '">' + kachelHtml(id) + '</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center">' +
     katsVon(a).map(id => '<span class="pille" style="background:' + kat(id).farbe + '33">' + kat(id).zeichen + " " + esc(kat(id).name) + '</span>').join("") + jzHtml(a) +
@@ -1394,6 +1405,7 @@ function detail(id) {
     '<div class="aufgabentext">' + esc(a.text) + '</div>' +
     (anzahl ? '<p class="hinweis" style="text-align:center">' + (anzahl === 1 ? "Schon einmal erlebt" : "Schon " + anzahl + "× erlebt") + ' · zuletzt ' + eDatum(erlebnisse(id)[0]) + '</p>' : "") +
     (offen ? (offen.best && offen.best[ichP()] ? '<button type="button" class="knopf breit" disabled>' + esc(name(partnerP())) + ' bestätigt noch</button>' : '<button type="button" class="knopf gold breit" onclick="blattZu();bestaetigen(\'' + offen.id + '\')">✓ Stimmt, haben wir erlebt</button>')
+      : rundeErl ? '<p class="erl-stand">✓ Erlebt · ' + eDatum(rundeErl) + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bewertenBlatt(\'' + rundeErl.id + '\')">' + (bewVon(rundeErl.id)[ichP()] !== undefined ? BEW[bewVon(rundeErl.id)[ichP()]][0] + " Bewertung ändern" : "Wie war’s?") + '</button></div>'
       : '<button type="button" class="knopf gold breit" onclick="erlebtMarkieren(\'' + id + '\')">' + (anzahl ? "✓ Haben wir nochmal erlebt" : "✓ Haben wir erlebt") + '</button>') +
     '<div class="knopfreihe">' + (S.erlebnisse.some(e => e.aufgabe === id) ? '<button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notizen' + (notizenZu(id).length ? " · " + notizenZu(id).length : "") + '</button>' : "") +
       '<button type="button" class="knopf' + (wunschMein(id) ? " an" : "") + '" style="flex:1" onclick="wunschSetzen(\'' + id + '\',' + !wunschMein(id) + ')">' + (wunschMein(id) ? "🤫 Von dir markiert" : "🤫 Reizt mich") + '</button></div>' +
@@ -1408,7 +1420,6 @@ function erlebtMarkieren(id, am, ca) {
   if (ca) e.ca = ca;
   e.best[ich] = true;
   S.erlebnisse.push(e);
-  const erg = S.lokal.ergebnis[ich]; if (erg && erg.walzen.indexOf(id) >= 0) delete S.lokal.ergebnis[ich];
   speichern(); haptik(20);
   if (online()) recSenden("e", e.id, ca ? { aufgabe: id, am: e.am, ca: ca } : { aufgabe: id, am: e.am }, 0);
   blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, habt ihr wieder einen Gratis-Dreh. Bewerten, Notizen und Fotos gehen schon jetzt.</p>' +
