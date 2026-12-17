@@ -36,7 +36,7 @@ Beide nutzen denselben Cloudflare-Worker, haben aber getrennte Daten. Ein TEST-P
 ## Neue Version einspielen
 
 1. Geänderte Dateien hochladen, zuerst in `jackpot-test`.
-2. In `sw.js` muss `VERSION` höher sein als vorher, zum Beispiel `v19` → `v20`.
+2. In `sw.js` muss `VERSION` höher sein als vorher, zum Beispiel `v24` → `v25`.
 3. 1–2 Minuten warten (GitHub Pages baut, unter „Actions“ grüner Haken).
 4. In der App: oben erscheint „Neue Version verfügbar“. Darauf tippen. Erscheint das Band nicht: Einstellungen → „Nach neuer Version suchen“, oder die App ganz schließen und neu öffnen.
 5. Passt alles, dieselben Dateien ins LIVE-Repo `jackpot`. `app-config.js` und `CNAME` dort **nicht** überschreiben.
@@ -61,7 +61,7 @@ Beide nutzen denselben Cloudflare-Worker, haben aber getrennte Daten. Ein TEST-P
 2. In einem noch leeren LIVE: Einstellungen → Aufgaben importieren → diese Datei. Kategorien (mit Symbol, Farbe, Reihenfolge), Aufgaben, Nummern, Mehrfach-Kategorien und Jahreszeiten werden übernommen.
 3. Die Datei danach löschen, denn sie ist **unverschlüsselt**.
 
-Erlebnisse, Bewertungen, Notizen, Fotos, Wünsche und Credits wandern bewusst nicht mit.
+Erlebnisse, Bewertungen, Notizen, Fotos, Wünsche und Credits wandern bewusst nicht mit, ebenso Aufgaben im Papierkorb.
 
 ---
 
