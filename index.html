@@ -82,8 +82,10 @@ body.test .testband { display:block; }
 .notiz small { display:block; color:var(--leise); font-size:.72rem; margin-bottom:3px; }
 .notiz .foto { margin:4px 0; border-radius:10px; overflow:hidden; cursor:zoom-in; color:var(--leise); font-size:.8rem; }
 .notiz .foto img { display:block; width:100%; max-height:260px; object-fit:cover; }
-.fotogross { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; cursor:zoom-out; }
-.fotogross img { max-width:100%; max-height:100%; }
+.fotogross { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; touch-action:none; overflow:hidden; transition:opacity .25s; -webkit-user-select:none; user-select:none; }
+.fotogross.weg { opacity:0; }
+.foto-zu { position:absolute; top:calc(env(safe-area-inset-top) + 12px); right:14px; z-index:2; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.5); color:#fff; font-size:1.15rem; line-height:1; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.fotogross img { max-width:100%; max-height:100%; will-change:transform; transform-origin:center center; pointer-events:none; }
 .katedit { padding:8px 0; border-bottom:1px solid var(--linie); }
 .katedit-kopf { display:flex; align-items:center; gap:8px; }
 .katedit-kopf input { flex:1; min-width:0; padding:9px 10px; }
@@ -738,7 +740,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 32 · Suchfeld leeren";
+const APP_STAND = "Grundgerüst 33 · Foto-Ansicht";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1754,10 +1756,69 @@ async function fotoLaden(fid) {
   } catch (e) { const el = $("foto-" + fid); if (el) el.textContent = "📷 Foto nicht verfügbar"; return; }
   const el = $("foto-" + fid); if (el) el.innerHTML = '<img src="' + FOTOS[fid] + '" alt="Foto">';
 }
+// Foto groß: ✕ oben rechts, wegwischen, mit zwei Fingern oder Doppeltipp zoomen, gezoomt verschieben
 function fotoGross(fid) {
   if (!FOTOS[fid]) return;
-  const o = document.createElement("div"); o.className = "fotogross"; o.innerHTML = '<img src="' + FOTOS[fid] + '" alt="Foto">'; o.onclick = () => o.remove();
+  const o = document.createElement("div"); o.className = "fotogross";
+  o.innerHTML = '<img src="' + FOTOS[fid] + '" alt="Foto" draggable="false"><button type="button" class="foto-zu" aria-label="Foto schließen">✕</button>';
   document.body.appendChild(o);
+  const img = o.querySelector("img"), Pt = new Map(), MAX = 5;
+  let s = 1, x = 0, y = 0, st = null, tapT = 0, tapP = null, zu = false;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v)), abst = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mitte = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const setze = anim => { img.style.transition = anim ? "transform .25s ease" : "none"; img.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; };
+  const rand = () => { const mx = Math.max(0, (img.offsetWidth * s - innerWidth) / 2), my = Math.max(0, (img.offsetHeight * s - innerHeight) / 2); x = cl(x, -mx, mx); y = cl(y, -my, my); };
+  const hg = f => { o.style.background = "rgba(0,0,0," + (0.92 * f).toFixed(3) + ")"; };
+  const taste = e => { if (e.key === "Escape") schliessen(); };
+  const schliessen = (fliegen) => {
+    if (zu) return; zu = true; document.removeEventListener("keydown", taste);
+    if (fliegen) { x += fliegen.x; y += fliegen.y; setze(true); }
+    o.classList.add("weg"); setTimeout(() => o.remove(), 250);
+  };
+  const zoomAuf = (k, px, py) => { const cx = innerWidth / 2, cy = innerHeight / 2; s = k; x = (px - cx) * (1 - k); y = (py - cy) * (1 - k); rand(); setze(true); };
+  document.addEventListener("keydown", taste);
+  o.querySelector(".foto-zu").addEventListener("click", e => { e.stopPropagation(); schliessen(); });
+  o.addEventListener("pointerdown", e => {
+    if (e.target.closest(".foto-zu")) return;
+    try { o.setPointerCapture(e.pointerId); } catch (x) {}
+    Pt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (Pt.size === 1) st = { x0: e.clientX, y0: e.clientY, bx: x, by: y };
+    else if (Pt.size === 2) { const [a, b] = [...Pt.values()]; st = { pinch: true, d: abst(a, b) || 1, s0: s, m: mitte(a, b), bx: x, by: y }; }
+  });
+  o.addEventListener("pointermove", e => {
+    if (!Pt.has(e.pointerId) || !st) return;
+    Pt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (st.pinch && Pt.size >= 2) {
+      const [a, b] = [...Pt.values()], ns = cl(st.s0 * abst(a, b) / st.d, 1, MAX), m = mitte(a, b), cx = innerWidth / 2, cy = innerHeight / 2;
+      x = st.bx * (ns / st.s0) + (st.m.x - cx) * (1 - ns / st.s0) + (m.x - st.m.x);
+      y = st.by * (ns / st.s0) + (st.m.y - cy) * (1 - ns / st.s0) + (m.y - st.m.y);
+      s = ns; setze(false);
+    } else if (!st.pinch) {
+      const dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+      if (s > 1.01) { x = st.bx + dx; y = st.by + dy; rand(); setze(false); }
+      else { x = dx; y = dy; setze(false); hg(1 - Math.min(1, Math.hypot(dx, dy) / 320)); }
+    }
+  });
+  const los = e => {
+    if (!Pt.has(e.pointerId)) return;
+    Pt.delete(e.pointerId);
+    if (!st) return;
+    if (st.pinch) {
+      if (s < 1.05) { s = 1; x = 0; y = 0; setze(true); } else { rand(); setze(true); }
+      const rest = [...Pt.values()][0]; st = rest ? { x0: rest.x, y0: rest.y, bx: x, by: y } : null; return;
+    }
+    const dx = e.clientX - st.x0, dy = e.clientY - st.y0, w = Math.hypot(dx, dy); st = null;
+    if (w < 10) {   // Tipp: zwei schnell hintereinander = zoomen bzw. zurück
+      const jetzt = Date.now();
+      if (jetzt - tapT < 320 && tapP && Math.hypot(tapP.x - e.clientX, tapP.y - e.clientY) < 30) { tapT = 0; if (s > 1.01) { s = 1; x = 0; y = 0; setze(true); } else zoomAuf(2.5, e.clientX, e.clientY); }
+      else { tapT = jetzt; tapP = { x: e.clientX, y: e.clientY }; if (s <= 1.01) { x = 0; y = 0; setze(true); } }
+      return;
+    }
+    if (s > 1.01) return;
+    if (w > 110) schliessen({ x: dx * 1.5, y: dy * 1.5 });
+    else { x = 0; y = 0; setze(true); hg(1); }
+  };
+  o.addEventListener("pointerup", los); o.addEventListener("pointercancel", los);
+  o.addEventListener("wheel", e => { e.preventDefault(); const k = cl(s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), 1, MAX); if (k <= 1.01) { s = 1; x = 0; y = 0; setze(true); } else { s = k; rand(); setze(false); } }, { passive: false });
 }
 
 // ---------- Erlebt ----------
@@ -2696,7 +2757,7 @@ function hilfeSeite(m) {
     '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile. Ist die Hälfte erlebt, kommen die ältesten nach und nach zurück. Top-Matches sind nach ein paar Wochen von selbst wieder dabei.</p>' +
     '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht: einen der Vorschläge oder in deinen eigenen Worten (bis 200 Zeichen). Mit „☆ Merken“ landen eigene Texte als Vorschlag oben, nur auf deinem Handy. Auf dem Sperrbildschirm steht nie der Text, nur „Eine kleine Nachricht für dich 💌“. Mit 🌙 ruhen die Walzen für euch beide bis morgen früh, ohne Begründung. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
-    '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide.</p>' +
+    '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide. Ein Foto öffnet sich mit einem Tipp groß: Zoomen geht mit zwei Fingern oder Doppeltipp, schließen mit ✕ oben rechts oder einfach wegwischen.</p>' +
     '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
     '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p><p>Bewerten, Notizen und Fotos gehen schon, bevor dein Gegenüber bestätigt hat. Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
     '<h3>👉 Wischen in der Liste</h3><p>Eine Zeile nach rechts wischen trägt die Aufgabe als erlebt ein, mit Datum. Nach links wischen zeigt „Pausieren“ und „Löschen“. Gelöschte Aufgaben landen im Papierkorb: Dort holt ihr sie mit „Wiederherstellen“ zurück oder löscht sie endgültig. Was im Papierkorb liegt, wird nicht gezogen, und nach 90 Tagen löscht die App es von selbst. Direkt nach dem Pausieren oder Löschen steht in der Meldung kurz „Rückgängig“.</p>' +

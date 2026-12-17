@@ -1,5 +1,5 @@
 /* Jackpot für uns: Offline-Speicher. Bei jeder Änderung VERSION hochzählen. */
-const VERSION = "v32";
+const VERSION = "v33";
 const KERN = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "app-config.js", "schriften/pacifico.woff2", "schriften/bangers.woff2", "qr.js"];
 
 self.addEventListener("install", function (e) {
