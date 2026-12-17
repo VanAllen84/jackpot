@@ -437,6 +437,10 @@ html[data-stil="C"] .jr-map { border:1.5px solid var(--neon2); box-shadow:0 0 14
 .kz-knopf { flex:1; display:flex; align-items:center; gap:10px; border:0; background:none; color:var(--text); padding:10px 12px 10px 0; text-align:left; font-size:.95rem; cursor:pointer; min-width:0; }
 .kz-name { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .kz-anz { color:var(--leise); font-size:.82rem; }
 /* Drehräder */
+.ruhefeld { display:flex; align-items:center; gap:4px; flex:none; }
+.ruhepm { width:34px; height:38px; border-radius:10px; border:1px solid var(--linie); background:var(--flaeche); color:var(--text); font-size:1.2rem; cursor:pointer; padding:0; }
+.ruhezahl { width:58px !important; flex:none; text-align:center; font-size:1rem; font-weight:600; padding:7px 2px !important; margin:0 !important; -moz-appearance:textfield; }
+.ruhezahl::-webkit-outer-spin-button, .ruhezahl::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
 .ruhewert { width:64px; flex:none; padding:7px 0; border-radius:10px; border:1px solid var(--linie); background:var(--flaeche); color:var(--text); font-size:1rem; font-weight:600; text-align:center; cursor:pointer; }
 .raeder { position:relative; display:flex; justify-content:center; gap:14px; margin:10px 0; }
 .raeder::before { content:""; position:absolute; left:20%; right:20%; top:88px; height:44px; border-radius:10px; background:rgba(212,175,55,.14); border:1px solid rgba(212,175,55,.45); pointer-events:none; }
@@ -875,7 +879,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 47 · Geburtstagsgeschenk";
+const APP_STAND = "Grundgerüst 48 · Ruhezeiten eingeben";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -2846,29 +2850,18 @@ function eTest() {
 }
 function eRuhe() {
   const rz = ruhe();
-  return '<div class="karte"><p class="hinweis" style="margin-top:0">Nach wie vielen weiteren gemeinsamen Erlebnissen eine Aufgabe wieder gezogen werden kann. Gezählt werden Erlebnisse, nicht Tage. So kommt nach einer längeren Pause nicht alles auf einmal zurück. Gilt für euch beide.</p>' +
-    RUHE_REIHE.map(g => '<div class="ruhezeile"><span>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</span><button type="button" class="ruhewert" onclick="ruheRad(\'' + g + '\')">' + rz[g] + '</button><small>Erlebnisse</small></div>').join("") +
+  return '<div class="karte"><p class="hinweis" style="margin-top:0">Nach wie vielen weiteren gemeinsamen Erlebnissen eine Aufgabe wieder gezogen werden kann. Gezählt werden Erlebnisse, nicht Tage (0 bis 52). So kommt nach einer längeren Pause nicht alles auf einmal zurück. Gilt für euch beide.</p>' +
+    RUHE_REIHE.map(g => '<div class="ruhezeile"><span>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</span><span class="ruhefeld"><button type="button" class="ruhepm" onclick="ruheSchritt(\'' + g + '\',-1)" aria-label="weniger">−</button><input type="number" class="ruhezahl" id="rz-' + g + '" inputmode="numeric" pattern="[0-9]*" min="0" max="52" value="' + rz[g] + '" onfocus="this.select()" onkeydown="if(event.key===\'Enter\')this.blur()" onchange="ruheEingabe(\'' + g + '\',this)"><button type="button" class="ruhepm" onclick="ruheSchritt(\'' + g + '\',1)" aria-label="mehr">+</button></span></div>').join("") +
     '<div class="ruhezeile"><span>🚫 No-Gos</span><b>bleiben draußen</b></div><p class="hinweis">Wird die Auswahl einmal knapp, kommen die Nächsten in dieser Reihenfolge etwas früher zurück. Mit „▶ Freigeben“ holt ihr jede Aufgabe jederzeit von Hand zurück.</p>' +
     (S.ruhe && Object.keys(S.ruhe).length ? '<button type="button" class="knopf breit" onclick="S.ruhe=null;speichern();kSenden();zeichne()">Auf Standard zurücksetzen</button>' : "") + '</div>';
 }
-// Drehrad mit zwei Spalten (Zehner 0–5, Einer 0–9), Wert 0–52
-function radSpalte(id, n, w) { return '<div class="rad" id="' + id + '"><div class="rad-in">' + Array.from({ length: n }, (_, i) => '<div class="rad-z' + (i === w ? " an" : "") + '">' + i + '</div>').join("") + '</div></div>'; }
-function ruheRad(g) {
-  const v = ruhe()[g];
-  blatt('<h3>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</h3><p class="hinweis">Ruht für so viele gemeinsame Erlebnisse:</p><div class="raeder">' + radSpalte("radZ", 6, Math.floor(v / 10)) + radSpalte("radE", 10, v % 10) + '</div>' +
-    '<p class="radwert"><b id="radWert">' + v + '</b> Erlebnisse</p><p class="hinweis" id="radHinweis" style="text-align:center;min-height:1.2em"></p>' +
-    '<button type="button" class="knopf gold breit" onclick="ruheRadNehmen(\'' + g + '\')">Übernehmen</button><button type="button" class="knopf breit" onclick="blattZu()">Abbrechen</button>');
-  ["radZ", "radE"].forEach(id => {
-    const el = $(id), H = 44, z = +el.querySelector(".rad-z.an").textContent; el.scrollTop = z * H;
-    let t = null; el.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { const i = Math.round(el.scrollTop / H); el.querySelectorAll(".rad-z").forEach((d, j) => d.classList.toggle("an", j === i)); haptik(5); radWert(); }, 90); }, { passive: true });
-    el.querySelectorAll(".rad-z").forEach((d, j) => d.onclick = () => el.scrollTo({ top: j * H, behavior: "smooth" }));
-  });
+// Ruhezeit direkt eingeben (0–52), dazu − und +
+function ruheEingabe(g, el) {
+  const roh = +el.value, n = Math.max(0, Math.min(52, Math.round(isNaN(roh) ? ruhe()[g] : roh)));
+  if (roh > 52) toast("Höchstens 52."); el.value = n;
+  if (n !== ruhe()[g]) ruheSetzen(g, n);
 }
-function radWert() {
-  const z = Math.round($("radZ").scrollTop / 44), e = Math.round($("radE").scrollTop / 44), v = Math.min(52, z * 10 + e);
-  $("radWert").textContent = v; $("radHinweis").textContent = z * 10 + e > 52 ? "Höchstens 52." : v === 0 ? "0 heißt: gleich wieder dabei." : ""; return v;
-}
-function ruheRadNehmen(g) { const v = radWert(); blattZu(); ruheSetzen(g, v); }
+function ruheSchritt(g, d) { const n = Math.max(0, Math.min(52, ruhe()[g] + d)); if (n !== ruhe()[g]) ruheSetzen(g, n); }
 function namenSpeichern() { S.namen[ichP()] = $("nameIch").value.trim().slice(0, 30); speichern(); zeichne(); toast("Name gespeichert ✓"); kSenden(); }
 // ---- Kategorien verwalten (Entwurf KE, gespeichert wird für beide) ----
 let KE = null;
