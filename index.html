@@ -177,6 +177,11 @@ html[data-stil] .automat .fenster.spannung { box-shadow:0 0 0 2px var(--gold), 0
 .automat.spannung .lichter i { animation-duration:.22s; }
 /* Liste: Suche, Filter, Wischen */
 .lsuche { width:100%; box-sizing:border-box; margin:0 0 8px; }
+.suchfeld { position:relative; }
+.suchfeld .lsuche { padding-right:44px; }
+.such-x { position:absolute; right:6px; top:calc(50% - 4px); transform:translateY(-50%); width:32px; height:32px; border-radius:50%; border:0; background:rgba(128,128,128,.25); color:inherit; font-size:.85rem; line-height:1; cursor:pointer; }
+.lsuche:placeholder-shown + .such-x { display:none; }
+input[type=search]::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
 .lchips { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; margin:0 0 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .lchips::-webkit-scrollbar { display:none; }
 .lchips .chip { flex:none; white-space:nowrap; }
@@ -733,7 +738,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 31 · Jackpot-Münzregen, Blättern bleibt";
+const APP_STAND = "Grundgerüst 32 · Suchfeld leeren";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1775,7 +1780,7 @@ function erlebtSeite(m) {
   h += rueckblickHtml();
   const f = ef();
   h += '<p class="unter" id="ezahl" style="margin-top:14px">' + erlebtZahl() + '</p>';
-  h += '<input type="search" id="esuche" class="lsuche" placeholder="Suchen: Text oder #Nummer" value="' + esc(f.q) + '" oninput="ef().q=this.value;erlebtNeu()" enterkeyhint="search">';
+  h += '<div class="suchfeld"><input type="search" id="esuche" class="lsuche" placeholder="Suchen: Text oder #Nummer" value="' + esc(f.q) + '" oninput="ef().q=this.value;erlebtNeu()" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this)">✕</button></div>';
   h += '<div class="lchips">' + ESTATUS.map(x => '<button type="button" class="chip' + (f.st === x[0] ? " an" : "") + '" style="--k:var(--gold)" onclick="efSetzen(\'st\',\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div>';
   h += '<div class="lsteuer"><select class="katfilter" onchange="efSetzen(\'sort\',this.value)">' + ESORT.map(x => '<option value="' + x[0] + '"' + (f.sort === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select></div>';
   h += '<div id="erlebtInhalt">' + erlebtAlbumHtml() + '</div>';
@@ -1945,7 +1950,7 @@ function aufgabenSeite(m) {
   const f = lf(); AF = f.kat; lfSpeichern();
   let h = '<h2>Eure Aufgaben</h2><p class="unter" id="lzahl">' + listeZahl() + '</p>';
   h += '<button type="button" class="knopf gold breit" style="margin:0 0 12px" onclick="neueAufgabe()">＋ Neue Aufgabe</button>';
-  h += '<input type="search" id="lsuche" class="lsuche" placeholder="Suchen: Text oder #Nummer" value="' + esc(f.q) + '" oninput="lf().q=this.value;listeNeu()" enterkeyhint="search">';
+  h += '<div class="suchfeld"><input type="search" id="lsuche" class="lsuche" placeholder="Suchen: Text oder #Nummer" value="' + esc(f.q) + '" oninput="lf().q=this.value;listeNeu()" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this)">✕</button></div>';
   h += '<div class="lchips">' + LSTATUS.map(x => '<button type="button" class="chip' + (f.st === x[0] ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'st\',\'' + x[0] + '\')">' + x[1] + (x[0] === "korb" && S.korb.length ? " (" + S.korb.length + ")" : x[0] === "pause" ? " (" + S.aufgaben.filter(a => a.pausiert).length + ")" : "") + '</button>').join("") + '</div>';
   h += '<div class="lsteuer">' + katFilterHtml(f.kat, "lf().kat") + '<select class="katfilter" onchange="lfSetzen(\'sort\',this.value)">' + LSORT.map(x => '<option value="' + x[0] + '"' + (f.sort === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
     '<button type="button" class="chip' + (f.kompakt ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'kompakt\',' + !f.kompakt + ')" aria-label="Kompakte Ansicht">☰ Kompakt</button></div>';
@@ -1993,6 +1998,7 @@ function korbLeeren() { if (S.korb.length && confirm("Alle " + S.korb.length + "
 const WISCH_BREITE = 172;
 let WISCH = null, WISCH_OFFEN = null, WISCH_T = 0;
 function wischZu() { const w = WISCH_OFFEN; WISCH_OFFEN = null; if (!w) return; const z = w.querySelector(".zeile"); if (z) z.style.transform = ""; setTimeout(() => w.classList.remove("links", "rechts", "bereit"), 260); }
+function suchLeeren(b) { const i = b.parentNode.querySelector("input"); if (!i) return; i.value = ""; i.dispatchEvent(new Event("input", { bubbles: true })); i.blur(); haptik(8); }
 function zeileTipp(id) { if (Date.now() - WISCH_T < 400) return; if (WISCH_OFFEN) { wischZu(); return; } bearbeiten(id); }
 document.addEventListener("pointerdown", ev => {
   const t = ev.target; if (!t || !t.closest) return;
@@ -2667,7 +2673,7 @@ function hilfeAufbauen(m) {
   [...k.childNodes].forEach(n => { if (n.nodeName === "H3") { akt = document.createElement("section"); akt.className = "hilfe-ab"; akt.id = "h" + teile.length; teile.push(akt); } if (akt) akt.appendChild(n); });
   teile.forEach(t => k.appendChild(t));
   const box = document.createElement("div");
-  box.innerHTML = '<input type="search" id="hsuche" class="lsuche" placeholder="In der Hilfe suchen" enterkeyhint="search"><div class="hinhalt">' +
+  box.innerHTML = '<div class="suchfeld"><input type="search" id="hsuche" class="lsuche" placeholder="In der Hilfe suchen" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this)">✕</button></div><div class="hinhalt">' +
     teile.map((t, i) => '<button type="button" class="chip" style="--k:var(--gold)" data-i="' + i + '">' + esc(t.querySelector("h3").textContent) + '</button>').join("") + '</div><p class="leer" id="hleer" style="display:none">Dazu steht hier noch nichts.</p>';
   k.parentNode.insertBefore(box, k);
   box.querySelectorAll(".hinhalt .chip").forEach(b => b.onclick = () => { const t = $("h" + b.dataset.i); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); });
