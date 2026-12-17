@@ -93,6 +93,12 @@ body.test .testband { display:block; }
 .rund.klein { width:32px; height:32px; font-size:.85rem; }
 .rund:disabled { opacity:.3; }
 .symbolraster { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+img.stk { height:1.3em; width:1.3em; object-fit:contain; vertical-align:-.3em; display:inline-block; pointer-events:none; -webkit-user-select:none; user-select:none; }
+.katpunkt img.stk { height:1.45em; width:1.45em; vertical-align:0; }
+.kachel b img.stk { height:1.15em; width:1.15em; filter:none; }
+.symbolraster button img.stk { height:1.5em; width:1.5em; }
+.symgruppe { margin:12px 0 6px; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; opacity:.7; }
+.symwahl { max-height:46vh; overflow:auto; padding-right:2px; }
 .symbolraster button { aspect-ratio:1; border-radius:12px; border:1px solid var(--linie); background:var(--flaeche); font-size:1.4rem; cursor:pointer; }
 .symbolraster button.an { border-color:var(--gold); background:rgba(212,175,55,.2); }
 .farbraster { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:12px; }
@@ -801,12 +807,42 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 38 · Neue Einstellungen";
+const APP_STAND = "Grundgerüst 39 · Sticker";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
 const KAT_FARBEN = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c", "#d2507f", "#4a8fe0", "#2fb3a6", "#b86bd6", "#e07a3a", "#9aa63c", "#7d8597", "#c9a227"];
-const KAT_SYMBOLE = ["💋", "🎲", "🕯️", "🔥", "🌹", "🍓", "🍷", "🛁", "🎭", "🖤", "✨", "🌙", "💎", "🪶", "🎀", "🌶️", "👀", "🌊", "🍑", "⛓️", "🎁", "💌", "🔒", "🌿"];
+const SYM_GRUPPEN = {"Erotik & Stimmung": ["⛓️", "🪄", "🩱", "🏇", "🙈", "🪶", "🏓", "🧦", "👙", "👠", "👔", "📿", "💋", "🫦", "👅", "🍒", "🍑", "🍓", "🕯️", "🌹", "🥂", "🍸", "🍫", "🍯", "🪢", "🗝️", "🔐", "🧊", "🧴", "🪞", "😈", "🃏", "⏳", "🔥", "📸", "💌"], "Orte & Momente": ["🌲", "🌳", "⛺", "🚐", "🚗", "🏖️", "🏔️", "🏞️", "🏝️", "⛵", "🚂", "✈️", "🏨", "🛋️", "🛏️", "🛁", "🚿", "🧖", "🍽️", "🎬", "🌃", "🌅", "🧺", "🎡", "🏡", "🪵", "🎵", "💿", "💃", "🪩", "🌜", "☀️", "❄️", "🍂", "🌸", "🌈"], "Herzen & Mehr": ["💛", "💕", "🌦️", "❤️‍🩹", "🎁", "🎉", "👀", "🤫", "📷", "🏆", "🎰", "🪙", "🌟", "🌙", "💤", "💬"], "Emoji": ["🎲", "🍷", "🎭", "✨", "💎", "🎀", "🌶️", "🌊", "🌿"]};
+const KAT_SYMBOLE = [].concat(...Object.values(SYM_GRUPPEN));
+/* ===== Sticker-Symbole (v39): Emojis mit passendem Sticker werden als Bild gezeigt ===== */
+const STK = {"⛓️": "handschellen", "⛓": "handschellen", "🪄": "massagestab", "🩱": "strapse", "🏇": "gerte", "🙈": "augenbinde", "🪶": "feder", "🏓": "paddle", "🧦": "struempfe", "👙": "dessous", "👠": "pumps", "👔": "krawatte", "📿": "halsband", "💋": "kussmund", "🫦": "lippenbiss", "👅": "zunge", "🍒": "kirschen", "🍑": "pfirsich", "🍓": "erdbeere", "🕯️": "kerze", "🕯": "kerze", "🌹": "rose", "🥂": "sekt", "🍸": "cocktail", "🍫": "pralinen", "🍯": "honig", "🪢": "seil", "🗝️": "schluessel", "🗝": "schluessel", "🔐": "herzschloss", "🧊": "eiswuerfel", "🧴": "massageoel", "🪞": "spiegel", "😈": "teufelchen", "🃏": "herzass", "⏳": "sanduhr", "🔥": "flamme", "📸": "kamera", "💌": "liebesbrief", "🌲": "wald", "🌳": "park", "⛺": "zelt", "🚐": "camper", "🚗": "cabrio", "🏖️": "strand", "🏖": "strand", "🏔️": "berge", "🏔": "berge", "🏞️": "see", "🏞": "see", "🏝️": "insel", "🏝": "insel", "⛵": "segelboot", "🚂": "zug", "✈️": "flugzeug", "✈": "flugzeug", "🏨": "motel", "🛋️": "sofa", "🛋": "sofa", "🛏️": "bett", "🛏": "bett", "🛁": "badewanne", "🚿": "dusche", "🧖": "sauna", "🍽️": "restaurant", "🍽": "restaurant", "🎬": "autokino", "🌃": "stadt", "🌅": "sonnenuntergang", "🧺": "picknick", "🎡": "riesenrad", "🏡": "zuhause", "🏠": "zuhause", "🪵": "kamin", "🎵": "jukebox", "💿": "schallplatte", "💃": "tanzschuhe", "🪩": "discokugel", "🌜": "mond", "☀️": "sonne", "☀": "sonne", "❄️": "schneeflocke", "❄": "schneeflocke", "🍂": "herbstblatt", "🌸": "kirschbluete", "🌈": "regenbogen", "🪙": "muenze", "🎰": "slotmaschine", "👍": "daumen_hoch", "😐": "daumen_mitte", "👎": "daumen_runter", "🌟": "stern", "⭐": "stern", "💛": "goldherz", "💕": "zwei_herzen", "💞": "zwei_herzen", "🌦️": "herz_sonne_regen", "🌦": "herz_sonne_regen", "❤️‍🩹": "herz_pflaster", "❤‍🩹": "herz_pflaster", "👌": "ok_hand", "🚫": "verbot", "🔔": "glocke", "🔊": "lautsprecher", "🎨": "palette", "🔒": "schloss", "💾": "diskette", "📦": "karton", "📤": "karton", "🖼️": "bilderrahmen", "🖼": "bilderrahmen", "🧭": "kompass", "🗺️": "landkarte", "🗺": "landkarte", "📍": "pin", "📅": "kalender", "🏆": "pokal", "💬": "sprechblase", "📷": "polaroid", "👀": "augen", "🤫": "pssst", "🎁": "geschenk", "🎉": "konfetti", "🔎": "lupe", "🔍": "lupe", "🗑️": "muelleimer", "🗑": "muelleimer", "💤": "wolke_zzz", "🌙": "mond_schlafmaske", "😴": "mond_schlafmaske", "🔄": "aktualisieren", "❓": "fragezeichen"};
+const STK_RE = new RegExp("(" + Object.keys(STK).sort((a, b) => b.length - a.length).join("|") + ")\uFE0F?", "gu");
+function stkAn() { try { return localStorage.getItem(P + "stk") !== "0"; } catch (e) { return true; } }
+function stkSetzen(an) { try { localStorage.setItem(P + "stk", an ? "1" : "0"); } catch (e) {} location.reload(); }
+const STK_AUS = "SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,TITLE,svg";
+function stkText(t) {
+  const v = t.nodeValue; if (!v || v.length > 4000) return; STK_RE.lastIndex = 0; if (!STK_RE.test(v)) return;
+  const el = t.parentElement; if (!el || el.closest(STK_AUS.replace(/,/g, ",") + ",.jz,#deko,#hg,.nostk,[contenteditable]")) return;
+  STK_RE.lastIndex = 0; const f = document.createDocumentFragment(); let i = 0, m;
+  while ((m = STK_RE.exec(v))) {
+    if (m.index > i) f.appendChild(document.createTextNode(v.slice(i, m.index)));
+    const im = document.createElement("img"); im.className = "stk"; im.alt = m[0]; im.draggable = false; im.decoding = "async";
+    im.src = "symbole/" + (STK[m[1]] || STK[m[1].replace(/\uFE0F/g, "")]) + ".webp"; f.appendChild(im); i = m.index + m[0].length;
+  }
+  if (i < v.length) f.appendChild(document.createTextNode(v.slice(i)));
+  t.parentNode.replaceChild(f, t);
+}
+function stkBaum(n) {
+  if (n.nodeType === 3) return stkText(n);
+  if (n.nodeType !== 1 || n.matches(STK_AUS)) return;
+  const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), l = []; let t; while ((t = w.nextNode())) l.push(t); l.forEach(stkText);
+}
+if (stkAn()) {
+  document.documentElement.classList.add("mitstk");
+  const stkStart = () => { stkBaum(document.body); new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") stkText(m.target); else m.addedNodes.forEach(stkBaum); })).observe(document.body, { childList: true, subtree: true, characterData: true }); };
+  if (document.body) stkStart(); else document.addEventListener("DOMContentLoaded", stkStart);
+}
+
 const JZ = [["🌸", "Frühling"], ["☀️", "Sommer"], ["🍂", "Herbst"], ["❄️", "Winter"]];
 const BEW = { "1": ["👍", "Gefiel mir"], "0": ["😐", "War OK"], "-1": ["👎", "Nicht nochmal"] };
 const TAG = 864e5, TOP_PAUSE = 42 * TAG, SPERR_MS = 3 * 60 * 1000;
@@ -2543,11 +2579,11 @@ let ESEITE = null;
 function eOeffnen(k) { ESEITE = k; zeichne(); window.scrollTo(0, 0); }
 window.addEventListener("hashchange", () => { ESEITE = null; });
 const EU = {
-  name: ["👤", "Dein Name"], kopplung: ["💞", "Kopplung"], heim: ["🏠", "Zuhause"],
-  kat: ["🗂", "Kategorien"], ruhe: ["💤", "Ruhezeiten"],
+  name: ["👤", "Dein Name"], kopplung: ["💕", "Kopplung"], heim: ["🏠", "Zuhause"],
+  kat: ["🎰", "Kategorien"], ruhe: ["💤", "Ruhezeiten"],
   stil: ["🎨", "Aussehen"], ton: ["🔊", "Ton"], push: ["🔔", "Mitteilungen"],
-  sicher: ["🔒", "PIN und Face ID"], sicherung: ["💾", "Sicherung"], datei: ["📤", "Aufgaben exportieren und importieren"], bilder: ["🖼", "Bilder"],
-  jahr: ["✨", "Euer Jahr im Rückblick"], test: ["🧪", "TEST-Werkzeuge"]
+  sicher: ["🔒", "PIN und Face ID"], sicherung: ["💾", "Sicherung"], datei: ["📦", "Aufgaben exportieren und importieren"], bilder: ["🖼️", "Bilder"],
+  jahr: ["🏆", "Euer Jahr im Rückblick"], test: ["🧪", "TEST-Werkzeuge"]
 };
 function eWert(k) {
   const ich = ichP(), pa = partnerP();
@@ -2634,6 +2670,7 @@ function eStil() {
     const st = stilGewaehlt(), wahl = [["K", "Klassisch", "mK", "JACKPOT"], ["A", "Diner & Jukebox", "mA", "Jackpot"], ["B", "Comic & Raster", "mB", "JACKPOT!"], ["C", "Neon-Motel", "mC", "Jackpot"]];
     h += '<div class="karte"><h3>Aussehen</h3><div class="stilwahl">' + wahl.map(w => '<button type="button" class="' + (st === w[0] ? "an" : "") + '" onclick="stilSetzen(\'' + w[0] + '\')"><div class="muster ' + w[2] + '">' + w[3] + '</div>' + w[1] + '</button>').join("") +
       '</div><p class="hinweis">Gilt nur auf diesem Handy, jeder kann sich seinen Stil aussuchen. Die Farben wechseln mit der Jahreszeit.</p>' +
+      '<label class="schalter"><span class="sw"><input type="checkbox"' + (stkAn() ? " checked" : "") + ' onchange="stkSetzen(this.checked)"><i></i></span>Sticker statt Emojis</label>' +
       '<label class="schalter"><span class="sw"><input type="checkbox"' + (nachtAn() ? " checked" : "") + ' onchange="nachtSetzen(this.checked)"><i></i></span>Abends automatisch Neon-Motel (21–7 Uhr)</label>' +
       '<label class="schalter"><span class="sw"><input type="checkbox"' + (dekoAn() ? " checked" : "") + ' onchange="dekoSetzen(this.checked)"><i></i></span>Jahreszeit im Hintergrund (' + (SAISON_ZEICHEN[document.documentElement.dataset.saison] || ["❄️"])[0] + ')</label>' +
       (TEST ? '<div class="knopfreihe">' + [["fr", "🌸"], ["so", "☀️"], ["he", "🍂"], ["wi", "❄️"]].map(x => '<button type="button" class="knopf' + (document.documentElement.dataset.saison === x[0] ? " an" : "") + '" onclick="saisonTest(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div><p class="hinweis">TEST: Jahreszeit vorübergehend umschalten.</p>' : "") + '</div>';
@@ -2745,9 +2782,9 @@ function katListeHtml() {
 function katListeNeu() { const l = $("katListe"); if (l) l.innerHTML = katListeHtml(); }
 function katBearbeiten(i) {
   const k = katEntwurf()[i], anz = S.aufgaben.filter(a => hatKat(a, k.id)).length;
-  blatt('<h3><span class="katpunkt gross" style="background:' + k.farbe + ';display:inline-grid;width:38px;height:38px;flex:none;vertical-align:middle;margin-right:8px">' + k.zeichen + '</span>' + esc(k.name || "Neue Kategorie") + '</h3>' +
+  blatt('<h3><span class="katpunkt gross" id="katKopfSym" style="background:' + k.farbe + ';display:inline-grid;width:38px;height:38px;flex:none;vertical-align:middle;margin-right:8px">' + k.zeichen + '</span>' + esc(k.name || "Neue Kategorie") + '</h3>' +
     '<label class="feld">Name</label><input type="text" id="katName" maxlength="40" value="' + esc(k.name || "") + '" placeholder="Name der Kategorie" oninput="katEntwurf()[' + i + '].name=this.value">' +
-    '<label class="feld">Symbol</label><div class="symbolraster">' + KAT_SYMBOLE.map(z => '<button type="button" class="' + (z === k.zeichen ? "an" : "") + '" onclick="katEntwurf()[' + i + '].zeichen=\'' + z + '\';katBearbeiten(' + i + ')">' + z + '</button>').join("") + '</div>' +
+    '<label class="feld">Symbol</label>' + symbolWahl(i, k.zeichen) +
     '<label class="feld">Farbe</label><div class="farbraster">' + KAT_FARBEN.map(f => '<button type="button" class="' + (f === k.farbe ? "an" : "") + '" style="background:' + f + '" onclick="katEntwurf()[' + i + '].farbe=\'' + f + '\';katBearbeiten(' + i + ')"></button>').join("") + '</div>' +
     '<p class="hinweis">' + anz + (anz === 1 ? " Aufgabe gehört" : " Aufgaben gehören") + ' zu dieser Kategorie.</p>' +
     '<button type="button" class="knopf gold breit" onclick="blattZu();katKarteNeu()">Fertig</button><button type="button" class="knopf breit" onclick="blattZu();katWeg(' + i + ')">🗑 Kategorie löschen</button>');
@@ -2791,10 +2828,18 @@ function katNeu() {
   L.push({ id: neueKatId(), name: "", zeichen: frei(KAT_SYMBOLE, "zeichen"), farbe: frei(KAT_FARBEN, "farbe") });
   KQ = ""; katKarteNeu(); katBearbeiten(L.length - 1);
 }
+function symbolWahl(i, akt) {
+  return '<div class="symwahl">' + Object.keys(SYM_GRUPPEN).map(g => '<p class="symgruppe">' + esc(g) + '</p><div class="symbolraster">' + SYM_GRUPPEN[g].map(z => '<button type="button" class="' + (z === akt ? "an" : "") + '" onclick="katSymWahl(' + i + ',\'' + z + '\',this)" aria-label="Symbol">' + z + '</button>').join("") + '</div>').join("") + '</div>';
+}
+function katSymWahl(i, z, b) {
+  katEntwurf()[i].zeichen = z; haptik(8);
+  document.querySelectorAll(".symwahl button.an").forEach(x => x.classList.remove("an")); b.classList.add("an");
+  const kopf = $("katKopfSym"); if (kopf) kopf.textContent = z;
+}
 function katSymbolBlatt(i) {
   const k = katEntwurf()[i];
-  blatt('<h3><span class="katpunkt gross" style="background:' + k.farbe + ';display:inline-grid;vertical-align:middle;margin-right:8px">' + k.zeichen + '</span>' + esc(k.name || "Neue Kategorie") + '</h3>' +
-    '<label class="feld">Symbol</label><div class="symbolraster">' + KAT_SYMBOLE.map(z => '<button type="button" class="' + (z === k.zeichen ? "an" : "") + '" onclick="katEntwurf()[' + i + '].zeichen=\'' + z + '\';katSymbolBlatt(' + i + ')">' + z + '</button>').join("") + '</div>' +
+  blatt('<h3><span class="katpunkt gross" id="katKopfSym" style="background:' + k.farbe + ';display:inline-grid;vertical-align:middle;margin-right:8px">' + k.zeichen + '</span>' + esc(k.name || "Neue Kategorie") + '</h3>' +
+    '<label class="feld">Symbol</label>' + symbolWahl(i, k.zeichen) +
     '<label class="feld">Farbe</label><div class="farbraster">' + KAT_FARBEN.map(f => '<button type="button" class="' + (f === k.farbe ? "an" : "") + '" style="background:' + f + '" onclick="katEntwurf()[' + i + '].farbe=\'' + f + '\';katSymbolBlatt(' + i + ')" aria-label="Farbe"></button>').join("") + '</div>' +
     '<button type="button" class="knopf gold breit" onclick="blattZu();katKarteNeu()">Fertig</button>');
 }
