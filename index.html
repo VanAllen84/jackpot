@@ -333,6 +333,11 @@ html[data-stil="B"] .jr-punkte i.an { background:#111; }
 .pin { position:relative; } .pin span { font-size:28px; line-height:1; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
 .pin.heim span { font-size:26px; }
 .pin b { position:absolute; top:-6px; right:-8px; min-width:18px; height:18px; border-radius:9px; background:#e4202a; color:#fff; font-size:11px; line-height:18px; text-align:center; padding:0 4px; }
+.nogos { margin:18px 0 8px; border:1px solid var(--linie); border-radius:14px; padding:10px 12px; }
+.nogos summary { cursor:pointer; color:var(--leise); font-weight:600; }
+.nogos .zeile { margin-top:8px; }
+.ruhezeile { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--linie); }
+.ruhezeile span { flex:1; } .ruhezeile input { width:72px; text-align:center; } .ruhezeile small { color:var(--leise); width:74px; line-height:1.2; } .ruhezeile b { font-weight:500; color:var(--leise); font-size:.88rem; }
 .ortwahl { display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; align-items:center; margin:4px 0 6px; font-size:.88rem; }
 .jr-map { height:min(46vh,320px); border-radius:16px; overflow:hidden; margin:12px 0; border:1px solid var(--linie); }
 html[data-stil="C"] .leaflet-tile, html[data-stil="K"] .leaflet-tile { filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
@@ -405,7 +410,7 @@ html[data-stil="A"] .symgr i.an, html[data-stil="B"] .symgr i.an { color:var(--h
 
 /* Formulare */
 label.feld { display:block; font-size:.8rem; color:var(--leise); margin:12px 0 4px; }
-input[type=text], input[type=search], input[type=date], textarea, select { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--linie); background:#0d0a11; color:var(--text); font-family:inherit; font-size:1rem; }
+input[type=text], input[type=search], input[type=number], input[type=date], textarea, select { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--linie); background:#0d0a11; color:var(--text); font-family:inherit; font-size:1rem; }
 textarea { min-height:120px; resize:vertical; line-height:1.5; }
 .schalter { display:flex; align-items:center; gap:12px; margin:10px 0; font-size:.9rem; }
 .sw { position:relative; flex:none; width:50px; height:30px; display:inline-block; }
@@ -517,7 +522,7 @@ html[data-stil="A"] .dreh, html[data-stil="A"] .knopf.gold, html[data-stil="A"] 
 html[data-stil="A"] .dreh span { font-family:"Pacifico",cursive; text-transform:none; letter-spacing:0; font-size:1.5rem; }
 html[data-stil="A"] .blatt { background:#fffdf8; }
 html[data-stil="A"] .blatt h3, html[data-stil="A"] .hilfe h3 { font-family:"Pacifico",cursive; color:var(--haupt); }
-html[data-stil="A"] input[type=text], html[data-stil="A"] input[type=search], html[data-stil="A"] input[type=date], html[data-stil="A"] textarea, html[data-stil="A"] select { background:#fff; color:var(--dunkel); }
+html[data-stil="A"] input[type=text], html[data-stil="A"] input[type=search], html[data-stil="A"] input[type=number], html[data-stil="A"] input[type=date], html[data-stil="A"] textarea, html[data-stil="A"] select { background:#fff; color:var(--dunkel); }
 html[data-stil="A"] .toast { background:#fffdf8; color:var(--dunkel); border-color:var(--haupt); }
 html[data-stil="A"] .entwurf { background:#fffdf8; }
 html[data-stil="A"] .sw i { background:rgba(59,42,36,.18); }
@@ -563,7 +568,7 @@ html[data-stil="B"] .knopf { border:2px solid #111; border-radius:10px; }
 html[data-stil="B"] .blatt { background:#fff; border:3px solid #111; border-bottom:0; }
 html[data-stil="B"] .blatt h3, html[data-stil="B"] .hilfe h3 { font-family:"Bangers",cursive; letter-spacing:1px; font-size:1.45rem; color:var(--haupt); }
 html[data-stil="B"] .karte h3 { color:var(--blau); font-weight:800; }
-html[data-stil="B"] input[type=text], html[data-stil="B"] input[type=search], html[data-stil="B"] input[type=date], html[data-stil="B"] textarea, html[data-stil="B"] select { background:#fff; color:#111; border:2px solid #111; }
+html[data-stil="B"] input[type=text], html[data-stil="B"] input[type=search], html[data-stil="B"] input[type=number], html[data-stil="B"] input[type=date], html[data-stil="B"] textarea, html[data-stil="B"] select { background:#fff; color:#111; border:2px solid #111; }
 html[data-stil="B"] .toast { background:#fff; color:#111; border:3px solid #111; box-shadow:4px 4px 0 #111; }
 html[data-stil="B"] .entwurf { background:#fff; border-top:3px solid #111; }
 html[data-stil="B"] .sw i { background:#ddd; box-shadow:inset 0 0 0 2px #111; }
@@ -599,7 +604,7 @@ html[data-stil="C"] .fenster::after { background:linear-gradient(180deg,rgba(0,0
 html[data-stil="C"] .dreh, html[data-stil="C"] .knopf.gold, html[data-stil="C"] .sp-knopf { background:var(--neon2); color:var(--nacht); border:0; box-shadow:0 0 18px var(--neon2); }
 html[data-stil="C"] .dreh span { font-family:"Pacifico",cursive; text-transform:none; letter-spacing:0; font-size:1.45rem; }
 html[data-stil="C"] .blatt { background:var(--nacht2); }
-html[data-stil="C"] input[type=text], html[data-stil="C"] input[type=search], html[data-stil="C"] input[type=date], html[data-stil="C"] textarea, html[data-stil="C"] select { background:rgba(0,0,0,.25); }
+html[data-stil="C"] input[type=text], html[data-stil="C"] input[type=search], html[data-stil="C"] input[type=number], html[data-stil="C"] input[type=date], html[data-stil="C"] textarea, html[data-stil="C"] select { background:rgba(0,0,0,.25); }
 html[data-stil="C"] .toast { background:var(--nacht2); border-color:var(--neon); color:var(--creme); box-shadow:0 0 16px var(--neon); }
 html[data-stil="C"] .entwurf { background:var(--nacht2); }
 html[data-stil="C"] .kachel.rueck { background:repeating-linear-gradient(45deg,var(--nacht2) 0 7px,var(--nacht) 7px 14px); }
@@ -768,7 +773,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 35 · Zuhause auf der Karte";
+const APP_STAND = "Grundgerüst 37 · Ruhezeiten in Erlebnissen";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -921,7 +926,7 @@ function migrieren() {
   S.aufgaben.forEach(katsNorm);
 }
 let spT = null;
-function speichern() { clearTimeout(spT); spT = setTimeout(spJetzt, 250); }
+function speichern() { RK_CACHE = null; clearTimeout(spT); spT = setTimeout(spJetzt, 250); }
 async function spJetzt() { clearTimeout(spT); if (!S || !SCHLUESSEL) return; try { lsSet(P + "daten", await aesEnc(SCHLUESSEL, S)); } catch (e) { toast("Speichern hat gerade nicht geklappt.", true); } }
 
 function ichP() { if (TEST) { const s = localStorage.getItem(P + "sim"); if ((s === "A" || s === "B") && simMoeglich(s)) return s; } return ICH; }
@@ -947,7 +952,9 @@ function paarStatus(a) {
   if (b.A === 1 && b.B === 1) return "top";
   if ((b.A === 1 && b.B === 0) || (b.A === 0 && b.B === 1)) return "match";
   if (b.A === -1 && b.B === -1) return "nogo";
-  return "anders";
+  if (b.A === 0 && b.B === 0) return "ok";
+  if ((b.A === 1 && b.B === -1) || (b.A === -1 && b.B === 1)) return "gemischt";
+  return "flop";   // einer 😐, einer 👎
 }
 // Heimliche Wünsche: jeder markiert still, sichtbar wird nur, was beide markiert haben
 function wunschMein(aid) { const ich = ichP(); return online() ? ((S.wunschSrv[ich] || {}).mein || []).indexOf(aid) >= 0 : !!(S.wunsch[ich] || {})[aid]; }
@@ -977,14 +984,38 @@ function istTop(a) { return !!a && paarStatus(a) === "top"; }
 function topAnzahl() { return S.aufgaben.filter(istTop).length; }
 function nogoGesperrt(a) { if (paarStatus(a) !== "nogo") return false; const e = bewertetErl(a.id); return !(a.reaktiviert && a.reaktiviert > e.am); }
 
-// Rückkehr erlebter Aufgaben: ab 50 % erlebt kommt das älteste Viertel der ruhenden zurück
-function rueckkehr() {
-  const aktiv = S.aufgaben.filter(a => !a.pausiert);
-  const erlebt = aktiv.filter(a => letztesErl(a.id));
-  const set = new Set();
-  if (!aktiv.length || erlebt.length / aktiv.length < 0.5) return set;
-  const ruhend = erlebt.filter(a => !istTop(a) && !nogoGesperrt(a)).sort((x, y) => letztesErl(x.id).am - letztesErl(y.id).am);
-  ruhend.slice(0, Math.ceil(ruhend.length / 4)).forEach(a => set.add(a.id));
+// ---- Ruhezeiten: gezählt in gemeinsamen Momenten (nicht in Tagen), je nach Bewertungsgruppe ----
+const GRUPPEN = { top: ["🌟", "Top-Matches", "Top-Match"], match: ["💛", "Matches", "Match"], ok: ["🙂", "In Ordnung", "In Ordnung"], gemischt: ["🌗", "Gemischte Gefühle", "Gemischte Gefühle"], flop: ["🫤", "Flops", "Flop"], nogo: ["🚫", "No-Gos", "No-Go"] };
+const RUHE_STD = { top: 10, match: 15, ok: 20, gemischt: 30, flop: 45 }, RUHE_REIHE = ["top", "match", "ok", "gemischt", "flop"];
+function ruhe() { return Object.assign({}, RUHE_STD, S.ruhe || {}); }
+// Gruppe für die Ruhezeit: unbewertet zählt wie „In Ordnung“, ein ♥ hebt Gemischt/Flop auf „In Ordnung“
+function ruheGruppe(a) {
+  const ps = paarStatus(a); let g = ps === "top" || ps === "match" || ps === "gemischt" || ps === "flop" || ps === "ok" ? ps : "ok";
+  if ((g === "gemischt" || g === "flop") && S.erlebnisse.some(e => e.aufgabe === a.id && e.wieder && (e.wieder.A || e.wieder.B))) g = "ok";
+  return g;
+}
+function momenteSeit(t, ams) { let n = 0; for (let i = ams.length - 1; i >= 0 && ams[i] > t; i--) n++; return n; }
+function ruheRest(a, ams) { const e = letztesErl(a.id); if (!e) return 0; return ruhe()[ruheGruppe(a)] - momenteSeit(e.am, ams || momentZeiten()); }
+function momentZeiten() { return S.erlebnisse.filter(bestaetigt).map(e => e.am).sort((x, y) => x - y); }
+// Wer ist wieder dabei? Alles, dessen Ruhezeit um ist. Wird es zu knapp, kommen die nächsten nach Gruppe und Restzeit früher zurück.
+var RK_CACHE = null;
+function rueckkehr() {   // kurz zwischengespeichert, weil viele Zeilen sie beim Zeichnen brauchen
+  if (RK_CACHE && performance.now() - RK_CACHE.t < 400 && RK_CACHE.n === S.erlebnisse.length) return RK_CACHE.v;
+  const v = rueckkehrRechnen(); RK_CACHE = { t: performance.now(), n: S.erlebnisse.length, v: v }; return v;
+}
+function rueckkehrRechnen() {
+  const set = new Set(), ams = momentZeiten(), r = ruhe(), wart = [];
+  const aktiv = S.aufgaben.filter(a => !a.pausiert && a.jz[jahreszeit()]);
+  let frei = 0;
+  aktiv.forEach(a => {
+    const e = letztesErl(a.id); if (!e) { frei++; return; }
+    if (nogoGesperrt(a)) return;
+    if ((a.frei && a.frei > e.am) || paarStatus(a) === "nogo") { frei++; return; }
+    const g = ruheGruppe(a), rest = r[g] - momenteSeit(e.am, ams);
+    if (rest <= 0) { set.add(a.id); frei++; } else wart.push({ a: a, rest: rest, p: RUHE_REIHE.indexOf(g) });
+  });
+  const min = Math.max(5, Math.ceil(aktiv.length * 0.15));
+  if (frei < min) wart.sort((x, y) => x.p - y.p || x.rest - y.rest).slice(0, min - frei).forEach(w => set.add(w.a.id));
   return set;
 }
 function verfuegbar(a, inTopKat, rk) {
@@ -994,14 +1025,14 @@ function verfuegbar(a, inTopKat, rk) {
   if (nogoGesperrt(a)) return false;
   if (paarStatus(a) === "nogo") return true;                 // wieder aktiviert
   if (a.frei && a.frei > e.am) return true;                  // von Hand wieder freigegeben
-  if (istTop(a)) return inTopKat || NOW() - e.am >= TOP_PAUSE;
+  if (istTop(a) && inTopKat) return true;
   return (rk || rueckkehr()).has(a.id);
 }
 // Ruht gerade: erlebt und wartet auf die Rückkehr (nicht pausiert, nicht gesperrt)
 function ruhtGerade(a, rk) {
   const e = letztesErl(a.id); if (!e || a.pausiert || nogoGesperrt(a) || paarStatus(a) === "nogo") return false;
   if (a.frei && a.frei > e.am) return false;
-  return istTop(a) ? NOW() - e.am < TOP_PAUSE : !(rk || rueckkehr()).has(a.id);
+  return !(rk || rueckkehr()).has(a.id);
 }
 function freigeben(id) {
   const i = S.aufgaben.findIndex(a => a.id === id); if (i < 0) return;
@@ -1624,7 +1655,7 @@ function detail(id, nav) {
     katsVon(a).map(id => '<span class="pille" style="background:' + kat(id).farbe + '33">' + kat(id).zeichen + " " + esc(kat(id).name) + '</span>').join("") + jzHtml(a) +
     (st === "top" ? '<span class="badge top">🌟 Top-Match</span>' : st === "match" ? '<span class="badge match">💛 Match</span>' : "") + (wieder ? '<span class="pille">♥ will ich wieder</span>' : "") + (wunschBeide(id) ? '<span class="badge wunsch">👀 Gemeinsamer Wunsch</span>' : "") + '</div>' +
     '<div class="aufgabentext">' + esc(a.text) + '</div>' +
-    verlaufHtml(id) + (ruhtGerade(a) ? '<p class="hinweis" style="text-align:center;margin:0 0 6px">💤 Ruht gerade · <button type="button" class="link" onclick="freigeben(\'' + id + '\')">▶ Wieder in den Pool</button></p>' : "") +
+    verlaufHtml(id) + (ruhtGerade(a) ? '<p class="hinweis" style="text-align:center;margin:0 0 6px">💤 Ruht noch ' + (r => r > 1 ? "etwa " + r + " Erlebnisse" : "ein Erlebnis")(Math.max(1, ruheRest(a))) + ' · <button type="button" class="link" onclick="freigeben(\'' + id + '\')">▶ Wieder in den Pool</button></p>' : "") +
     (offen ? (offen.best && offen.best[ichP()] ? '<button type="button" class="knopf breit" disabled>' + esc(name(partnerP())) + ' bestätigt noch</button>' : '<button type="button" class="knopf gold breit" onclick="detailBestaetigen(\'' + offen.id + '\',\'' + id + '\')">✓ Stimmt, haben wir erlebt</button>')
       : rundeErl ? '<p class="erl-stand">✓ Erlebt · ' + eDatum(rundeErl) + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bewertenBlatt(\'' + rundeErl.id + '\')">' + (bewVon(rundeErl.id)[ichP()] !== undefined ? BEW[bewVon(rundeErl.id)[ichP()]][0] + " Bewertung ändern" : "Wie war’s?") + '</button></div>'
       : '<button type="button" class="knopf gold breit" onclick="erlebtMarkieren(\'' + id + '\')">' + (anzahl ? "✓ Haben wir nochmal erlebt" : "✓ Haben wir erlebt") + '</button>') +
@@ -2007,7 +2038,19 @@ function matchesSeite(m) {
   if (top.length) h += raster("🌟 Top-Matches", top, true);
   if (mat.length) h += raster("💛 Matches", mat, false);
   if (topAnzahl() < 5) h += '<p class="hinweis" style="text-align:center">Ab 5 Top-Matches gibt es sie auch als eigene Kategorie in den Slots.</p>';
-  m.innerHTML = h;
+  m.innerHTML = h + noGosHtml();
+}
+function noGosHtml() {
+  const l = S.aufgaben.filter(a => nogoGesperrt(a)); if (!l.length) return "";
+  return '<details class="nogos"><summary>🚫 No-Gos · ' + l.length + '</summary>' + (l.length > 5 ? '<p class="hinweis">Ein paar Ideen passen nicht zu euch. Wollt ihr sie aufräumen?</p>' : '<p class="hinweis">Hier ruht, was ihr beide nicht mochtet. Es wird nicht gezogen.</p>') +
+    l.map(a => '<div class="zeile" style="cursor:default"><div class="mini">' + kachelHtml(a.id) + '</div><div class="rumpf"><div class="txt">' + esc(a.text) + '</div><div class="zeilchen"><button type="button" class="link" onclick="nogoAktivieren(\'' + a.id + '\')">Doch noch mal versuchen</button><button type="button" class="link" onclick="inKorb(\'' + a.id + '\')">🗑 In den Papierkorb</button></div></div></div>').join("") + '</details>';
+}
+function nogoAktivieren(id) {
+  const i = S.aufgaben.findIndex(a => a.id === id); if (i < 0) return;
+  const alt = S.aufgaben[i], x = Object.assign({}, alt, { reaktiviert: NOW(), v: (alt.v || 0) + 1, geaendert: NOW(), von: ichP() });
+  S.aufgaben[i] = x; if (ENTWURF[id]) ENTWURF[id].reaktiviert = x.reaktiviert;
+  speichern(); haptik(12); zeichne(); toast("Wieder dabei ✓", false, () => { const j = S.aufgaben.findIndex(a => a.id === id); if (j < 0) return; const v = S.aufgaben[j], y = Object.assign({}, v, { reaktiviert: alt.reaktiviert || 0, v: (v.v || 0) + 1 }); S.aufgaben[j] = y; speichern(); zeichne(); aufgabeSenden(y, v.v || 0); });
+  aufgabeSenden(x, alt.v || 0);
 }
 
 // ---------- Aufgaben (mit Entwürfen, gespeichert wird für beide gemeinsam) ----------
@@ -2022,14 +2065,14 @@ function statusPille(a) {
   if (ENTWURF[a.id] && ENTWURF[a.id]._loeschen) return '<span class="pille neu">wird gelöscht</span>';
   if (a.pausiert) return '<span class="pille aus">pausiert</span>';
   if (!aufgabe(a.id)) return '<span class="pille neu">neu</span>';
-  if (nogoGesperrt(a)) return '<span class="pille aus">ruht (👎👎)</span>';
+  if (nogoGesperrt(a)) return '<span class="pille aus">🚫 No-Go</span>';
   if (!a.jz[jahreszeit()]) return '<span class="pille aus">andere Jahreszeit</span>';
-  if (istTop(a)) return '<span class="pille top">🌟 Top-Match</span>';
-  return verfuegbar(a, false) ? '<span class="pille bereit">bereit</span>' : '<span class="pille aus">ruht gerade</span>';
+  const ps = paarStatus(a), gp = GRUPPEN[ps] && ps !== "nogo" ? '<span class="pille' + (ps === "top" ? " top" : "") + '">' + GRUPPEN[ps][0] + " " + GRUPPEN[ps][2] + '</span>' : "";
+  return gp + (verfuegbar(a, false) ? (gp ? "" : '<span class="pille bereit">bereit</span>') : '<span class="pille aus">💤 ruht</span>');
 }
 // ---- Aufgabenliste: Suche, Status, Sortierung, kompakt; die Auswahl wird auf dem Gerät gemerkt ----
 let LRK = null;
-const LISTE_STD = { q: "", st: "", sort: "nr", kompakt: false, kat: "" };
+const LISTE_STD = { q: "", st: "", sort: "nr", kompakt: false, kat: "", bw: "" };
 let LF = null;
 function lf() { if (!LF) LF = Object.assign({}, LISTE_STD, lsGet(P + "liste", {}) || {}); return LF; }
 function lfSpeichern() { lsSet(P + "liste", LF); }
@@ -2052,7 +2095,7 @@ function listeGefiltert() {
   if (f.st === "korb") return S.korb.filter(passt).sort((x, y) => (y.papierkorb || 0) - (x.papierkorb || 0));
   const st = a => !f.st || (f.st === "nie" ? !erlAnz(a.id) : f.st === "erlebt" ? erlAnz(a.id) > 0 : f.st === "wieder" ? wiederGew(a.id) : f.st === "pause" ? !!a.pausiert : f.st === "ruht" ? ruhtGerade(a, LRK) : f.st === "ohnebild" ? ohneBild(a) : true);
   LRK = rueckkehr();
-  const l = aktuelleAufgaben().filter(a => passt(a) && st(a));
+  const l = aktuelleAufgaben().filter(a => passt(a) && st(a) && (!f.bw || (f.bw === "offen" ? !bewertetErl(a.id) && !!letztesErl(a.id) : paarStatus(a) === f.bw)));
   const neuZuerst = (x, y) => (aufgabe(x.id) ? 1 : 0) - (aufgabe(y.id) ? 1 : 0);   // neue, noch nicht gespeicherte zuerst
   const le = a => { const e = letztesErl(a.id); return e ? e.am : Infinity; };
   const sorter = { nr: (x, y) => x.nr - y.nr, neu: (x, y) => y.nr - x.nr, lange: (x, y) => le(x) - le(y) || x.nr - y.nr, beste: (x, y) => bestWert(y) - bestWert(x) || x.nr - y.nr }[f.sort] || ((x, y) => x.nr - y.nr);
@@ -2092,7 +2135,8 @@ function aufgabenSeite(m) {
   h += '<button type="button" class="knopf gold breit" style="margin:0 0 12px" onclick="neueAufgabe()">＋ Neue Aufgabe</button>';
   h += '<div class="suchfeld"><input type="search" id="lsuche" class="lsuche" placeholder="Suchen: Text oder #Nummer" value="' + esc(f.q) + '" oninput="lf().q=this.value;listeNeu()" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this)">✕</button></div>';
   h += '<div class="lchips">' + LSTATUS.map(x => '<button type="button" class="chip' + (f.st === x[0] ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'st\',\'' + x[0] + '\')">' + x[1] + (x[0] === "korb" && S.korb.length ? " (" + S.korb.length + ")" : x[0] === "pause" ? " (" + S.aufgaben.filter(a => a.pausiert).length + ")" : x[0] === "ruht" ? " (" + (rk => S.aufgaben.filter(a => ruhtGerade(a, rk)).length)(rueckkehr()) + ")" : "") + '</button>').join("") + '</div>';
-  h += '<div class="lsteuer">' + katFilterHtml(f.kat, "lf().kat") + '<select class="katfilter" onchange="lfSetzen(\'sort\',this.value)">' + LSORT.map(x => '<option value="' + x[0] + '"' + (f.sort === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
+  h += '<div class="lsteuer">' + katFilterHtml(f.kat, "lf().kat") + '<select class="katfilter" onchange="lfSetzen(\'bw\',this.value)"><option value="">Alle Bewertungen</option>' +
+    ["top", "match", "ok", "gemischt", "flop", "nogo"].map(g => '<option value="' + g + '"' + (f.bw === g ? " selected" : "") + '>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</option>').join("") + '<option value="offen"' + (f.bw === "offen" ? " selected" : "") + '>Noch nicht bewertet</option></select></div><div class="lsteuer"><select class="katfilter" onchange="lfSetzen(\'sort\',this.value)">' + LSORT.map(x => '<option value="' + x[0] + '"' + (f.sort === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
     '<button type="button" class="chip' + (f.kompakt ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'kompakt\',' + !f.kompakt + ')" aria-label="Kompakte Ansicht">☰ Kompakt</button></div>';
   h += '<div id="listeInhalt" class="liste' + (f.kompakt ? " kompakt" : "") + '">' + listeHtml() + '</div>';
   m.innerHTML = h; WISCH_OFFEN = null;
@@ -2461,7 +2505,8 @@ function pauseVorschau() { const b = pauseBis(), el = $("pzBis"); if (!el) retur
 function pauseSetzenDauer() { const b = pauseBis(); if (!b || b - NOW() > 365 * TAG) { pauseVorschau(); return; } pauseSetzen(b); }
 function pauseSetzen(bis) { const b = bis || naechste6(); S.pause = { von: ichP(), bis: b, ts: NOW() }; speichern(); blattZu(); zeichne(); toast(bis ? "Die Walzen ruhen bis " + datumZeit(b) + " Uhr." : "Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: b }); }
 function pauseAufheben() { S.pause = null; speichern(); blattZu(); zeichne(); toast("Pause aufgehoben."); if (online()) apiOderMerken("pause", { aus: true }); }
-function kInhalt() { return { kategorien: S.kategorien, namen: S.namen, heim: S.heim || null }; }
+function kInhalt() { return { kategorien: S.kategorien, namen: S.namen, heim: S.heim || null, ruhe: S.ruhe || null }; }
+function ruheSetzen(g, v) { const n = Math.max(0, Math.min(500, Math.round(+v || 0))); S.ruhe = Object.assign({}, S.ruhe || {}, { [g]: n }); if (S.ruhe[g] === RUHE_STD[g]) delete S.ruhe[g]; speichern(); kSenden(); toast("Gespeichert ✓"); zeichne(); }
 function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, kInhalt()).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
 
 // ---------- Einstellungen ----------
@@ -2496,6 +2541,11 @@ function einstellungenSeite(m) {
   h += '<div class="karte"><h3>🏠 Zuhause</h3><p class="hinweis" style="margin-top:0">Gilt für euch beide. Alles, was nicht als „📍 Nicht zu Hause“ markiert ist, zeigt die Karte im Jahresrückblick hier.</p>' +
     (S.heim ? '<p style="margin:6px 0">🏠 ' + esc(S.heim.n || "Zuhause") + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="ortWaehlen(null,true)">Ändern</button><button type="button" class="knopf" onclick="heimWeg()">Entfernen</button></div>'
       : '<button type="button" class="knopf breit" onclick="ortWaehlen(null,true)">🗺 Auf der Karte festlegen</button>') + '</div>';
+  const rz = ruhe();
+  h += '<div class="karte"><h3>💤 Ruhezeiten</h3><p class="hinweis" style="margin-top:0">Nach wie vielen weiteren gemeinsamen Erlebnissen eine Aufgabe wieder gezogen werden kann. Gezählt werden Erlebnisse, nicht Tage. So kommt nach einer längeren Pause nicht alles auf einmal zurück. Gilt für euch beide.</p>' +
+    RUHE_REIHE.map(g => '<div class="ruhezeile"><span>' + GRUPPEN[g][0] + " " + GRUPPEN[g][1] + '</span><input type="number" inputmode="numeric" min="0" max="500" value="' + rz[g] + '" onchange="ruheSetzen(\'' + g + '\',this.value)"><small>Erlebnisse</small></div>').join("") +
+    '<div class="ruhezeile"><span>🚫 No-Gos</span><b>bleiben draußen</b></div><p class="hinweis">Wird die Auswahl einmal knapp, kommen die Nächsten in dieser Reihenfolge etwas früher zurück. Mit „▶ Freigeben“ holt ihr jede Aufgabe jederzeit von Hand zurück.</p>' +
+    (S.ruhe && Object.keys(S.ruhe).length ? '<button type="button" class="knopf breit" onclick="S.ruhe=null;speichern();kSenden();zeichne()">Auf Standard zurücksetzen</button>' : "") + '</div>';
   h += jrKarte();
   h += '<div class="karte"><h3>Ton</h3><label class="schalter"><span class="sw"><input type="checkbox"' + (tonAn() ? " checked" : "") + ' onchange="tonSetzen(this.checked)"><i></i></span>Spielautomaten-Töne auf diesem Handy</label>' +
     '<div class="knopfreihe"><button type="button" class="knopf" onclick="tonProbe()">Probehören</button></div><p class="hinweis">Die Töne klingen auch, wenn das Handy auf lautlos steht. Leiser oder lauter geht mit den Lautstärketasten. Läuft gerade Musik, hält sie beim Drehen an.</p></div>';
@@ -2853,8 +2903,8 @@ function hilfeSeite(m) {
     '<h3>🤫 Überraschung</h3><p>Wählst du oben „Überraschung“, drehst du für dich allein. Was du ziehst, sieht dein Gegenüber nicht. Erst wenn ihr eine Aufgabe erlebt habt, taucht sie bei euch beiden auf. Was ihr nicht erlebt, verschwindet still – ganz ohne offene Liste.</p>' +
     '<h3>✓ Erlebt und bewertet</h3><p>Einer tippt „Haben wir erlebt“, der andere bestätigt mit „Stimmt“. Erst dann zählt es, und ihr habt wieder einen Gratis-Dreh.</p><p>Danach bewertet jeder für sich: 👍 😐 👎. Die Bewertung des anderen bleibt verdeckt, bis ihr beide bewertet habt. Mit „♥ Das will ich wieder“ könnt ihr euch etwas merken.</p>' +
     '<h3>🪙 Credits</h3><p>Habt ihr beide eine erlebte Aufgabe bewertet, gibt es 1 Credit. Ist es ein Top-Match, gibt es sogar 3 als Belohnung für ein tolles Erlebnis.</p>' +
-    '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie, um euch auf die tollen Dinge des Lebens konzentrieren zu können. Dann seid ihr sicher, dass das Ergebnis des Spiels euch heute gefallen wird.</p>' +
-    '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile. Ist die Hälfte erlebt, kommen die ältesten nach und nach zurück. Top-Matches sind nach ein paar Wochen von selbst wieder dabei. Wollt ihr eine ruhende Aufgabe früher wieder dabei haben, wischt sie in der Liste nach links und tippt „▶ Freigeben“, oder nutzt den Knopf im Fenster der Aufgabe. Der Filter „💤 Ruht gerade“ zeigt alle ruhenden.</p>' +
+    '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. <b>In Ordnung:</b> beide 😐. <b>Gemischte Gefühle:</b> einer 👍, einer 👎. <b>Flop:</b> einer 😐, einer 👎. <b>No-Go:</b> beide 👎. In der Aufgabenliste könnt ihr nach diesen Gruppen filtern. No-Gos werden nicht gezogen, ihr findet sie zugeklappt unten unter Matches, mit „Doch noch mal versuchen“ oder „In den Papierkorb“. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie, um euch auf die tollen Dinge des Lebens konzentrieren zu können. Dann seid ihr sicher, dass das Ergebnis des Spiels euch heute gefallen wird.</p>' +
+    '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile, gezählt in gemeinsamen Erlebnissen, nicht in Tagen. Top-Matches kommen am schnellsten zurück, dann Matches, „In Ordnung“, „Gemischte Gefühle“ und zuletzt Flops. No-Gos bleiben draußen. Wie lange jede Gruppe ruht, stellt ihr unter Einstellungen → Ruhezeiten ein. Wird die Auswahl knapp, kommen die Nächsten etwas früher. Wollt ihr eine ruhende Aufgabe früher wieder dabei haben, wischt sie in der Liste nach links und tippt „▶ Freigeben“, oder nutzt den Knopf im Fenster der Aufgabe. Der Filter „💤 Ruht gerade“ zeigt alle ruhenden.</p>' +
     '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht: einen der Vorschläge oder in deinen eigenen Worten (bis 200 Zeichen). Mit „☆ Merken“ landen eigene Texte als Vorschlag oben, nur auf deinem Handy. Auf dem Sperrbildschirm steht nie der Text, nur „Eine kleine Nachricht für dich 💌“. Mit 🌙 ruhen die Walzen für euch beide, ohne Begründung: bis morgen früh um 6 Uhr oder so lange, wie du einstellst, in Stunden, Tagen, Wochen oder Monaten. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
     '<h3>📣 Hinweise oben</h3><p>Oben auf den Slots erscheinen kleine Hinweise zum seitlichen Wischen: was auf deine Bestätigung wartet, neue Nachrichten, gemeinsame Wünsche, neue Notizen und noch offene Bewertungen. Ein Tipp führt direkt an die richtige Stelle. Was auf deine Bestätigung wartet, bleibt stehen, bis es erledigt ist. Alles andere verschwindet, sobald du es gesehen hast.</p>' +
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
@@ -3440,7 +3490,7 @@ function recSenden(typ, id, inhalt, basis) {
 async function recsAnwenden(recs) {
   for (const r of recs.sort((x, y) => x.seq - y.seq)) {
     if (r.typ === "k") {
-      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); if ("heim" in d) S.heim = d.heim || null; } catch (e) {} }
+      if (!r.del && r.enc) { try { const d = await aesDec(SCHLUESSEL, r.enc); if (Array.isArray(d.kategorien) && d.kategorien.length) S.kategorien = katNorm(d.kategorien); if (d.namen) S.namen = Object.assign({}, S.namen, d.namen); if ("heim" in d) S.heim = d.heim || null; if ("ruhe" in d) S.ruhe = d.ruhe || null; } catch (e) {} }
       continue;
     }
     if (r.typ === "n") {
