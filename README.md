@@ -20,7 +20,7 @@ Beide nutzen denselben Cloudflare-Worker, haben aber getrennte Daten. Ein TEST-P
 | `index.html` | die ganze App | Stand steht unten in der App unter Einstellungen („Grundgerüst …“) |
 | `sw.js` | Service Worker (Offline-Speicher, Update-Hinweis) | **Bei jeder Änderung `VERSION` hochzählen**, sonst bekommen die Handys die neue Version nicht |
 | `app-config.js` | Umgebung, Worker-Adresse, Repo-Name | keine Geheimnisse, aber pro Repo verschieden |
-| `manifest.json` | App-Name „Jackpot“, Farben, Symbole | |
+| `manifest.json` | App-Name „Jackpot“, Farben, Symbole, Schnellstart (Drehen, Neue Aufgabe, Erlebt; nur Android) | |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App-Symbol | iOS übernimmt ein neues Symbol erst beim nächsten Hinzufügen zum Home-Bildschirm |
 | `schriften/` | `pacifico.woff2`, `bangers.woff2` (SIL Open Font License) | für die Stile Diner, Comic, Neon |
 | `qr.js` | QR-Code erzeugen und lesen (qrcode-generator, MIT · jsQR, Apache-2.0) | wird nur beim Koppeln geladen |
@@ -38,7 +38,7 @@ Beide nutzen denselben Cloudflare-Worker, haben aber getrennte Daten. Ein TEST-P
 ## Neue Version einspielen
 
 1. Geänderte Dateien hochladen, zuerst in `jackpot-test`.
-2. In `sw.js` muss `VERSION` höher sein als vorher, zum Beispiel `v42` → `v43`.
+2. In `sw.js` muss `VERSION` höher sein als vorher, zum Beispiel `v44` → `v45`.
 3. 1–2 Minuten warten (GitHub Pages baut, unter „Actions“ grüner Haken).
 4. In der App: oben erscheint „Neue Version verfügbar“. Darauf tippen. Erscheint das Band nicht: Einstellungen → „Nach neuer Version suchen“, oder die App ganz schließen und neu öffnen.
 5. Passt alles, dieselben Dateien ins LIVE-Repo `jackpot`. `app-config.js` und `CNAME` dort **nicht** überschreiben.
