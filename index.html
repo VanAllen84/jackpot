@@ -875,7 +875,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 46 · Erotik-Gimmicks";
+const APP_STAND = "Grundgerüst 47 · Geburtstagsgeschenk";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -3255,7 +3255,7 @@ function hilfeSeite(m) {
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
     '<h3>🎛 Heute eher …</h3><p>Über den Walzen klappt ihr aus, wonach euch heute ist: ⚡ Kurz, 🌙 Ein Abend oder 🗓 Etwas Besonderes. Die Walzen ziehen dann nur passende Aufgaben. Die Dauer jeder Aufgabe stellt ihr im Bearbeiten-Fenster ein. Die Kategorien findet ihr im selben Balken.</p>' +
     '<h3>🗓 Vormerken</h3><p>Im Detail einer Aufgabe merkt ihr sie für einen Tag vor, auf Wunsch mit Uhrzeit. Auf der Startseite zählt dann eine kleine Karte die Nächte herunter. „In den Kalender“ legt einen neutralen Termin an. Geheim vorgemerkt sieht der andere nur, dass etwas geplant ist. Verstreicht der Tag, verschwindet die Vormerkung still.</p>' +
-    '<h3>🎉 Freigeschaltete Animationen</h3><p>Zu Weihnachten, Silvester, Ostern, Valentinstag, Halloween, an euren eigenen Tagen und bei runden Erlebnis-Zahlen zeigt die App beim Öffnen eine kleine Animation. Wer sie bis zum Ende ansieht, schaltet sie frei und kann sie unter Einstellungen jederzeit wieder ansehen. An Weihnachten und Ostern steckt beim ersten Ansehen 1 Credit für jeden von euch darin. Eure Tage (Geburtstage, Kennenlerntag …) trägt ein, wer die App eingerichtet hat.</p>' +
+    '<h3>🎉 Freigeschaltete Animationen</h3><p>Zu Weihnachten, Silvester, Ostern, Valentinstag, Halloween, an euren eigenen Tagen und bei runden Erlebnis-Zahlen zeigt die App beim Öffnen eine kleine Animation. Wer sie bis zum Ende ansieht, schaltet sie frei und kann sie unter Einstellungen jederzeit wieder ansehen. An Weihnachten und Ostern steckt beim ersten Ansehen 1 Credit für jeden von euch darin, an einem Geburtstag sind es 3. Eure Tage (Geburtstage, Kennenlerntag …) trägt ein, wer die App eingerichtet hat.</p>' +
     '<h3>🔥 Kleine Reaktionen</h3><p>Im Fenster „Wie war’s für dich?“ kannst du deinem Partner mit einem Sticker antworten. Die Reaktion ist sofort sichtbar und erscheint unter „Erlebt“ beim Erlebnis. Nochmal antippen nimmt sie zurück.</p>' +
     '<h3>👆 Fenster wegwischen</h3><p>Fenster, die von unten hereinkommen, schließt du, indem du sie nach unten wischst.</p>' +
     '<h3>✨ Erlebt durchsuchen</h3><p>Unter „Erlebt“ suchst du nach Text oder Nummer und filterst nach 🌟 Beide 👍, ♥ Wieder gewünscht, Noch nicht bewertet oder 💬 Mit Notizen. Sortieren geht nach neuesten, ältesten, am besten bewerteten oder am häufigsten erlebten Momenten. Unter „Matches“ könnt ihr nach „Lange nicht erlebt“ sortieren, das holt schöne Erinnerungen wieder hoch.</p><h3>🕰 Rückblick</h3><p>Habt ihr heute vor einem Monat oder einem Jahr etwas erlebt, erscheint es oben unter „Erlebt“. </p>' +
@@ -3842,7 +3842,7 @@ const FESTE = [
   { id: "valentin", name: "Valentinstag", bild: FB("amor"), raetsel: "Zeigt sich, wenn Amor seinen Bogen spannt." },
   { id: "halloween", name: "Halloween", bild: FB("kuerbis"), raetsel: "Zeigt sich, wenn die Kürbisse grinsen." },
   { id: "eurertag", name: "Herzen & Ringe", bild: FB("ringe"), raetsel: "Zeigt sich an einem eurer besonderen Tage." },
-  { id: "geburtstag", name: "Geburtstag", bild: FB("torte"), raetsel: "Zeigt sich, wenn jemand Kerzen auspustet." },
+  { id: "geburtstag", name: "Geburtstag", bild: FB("torte"), raetsel: "Zeigt sich, wenn jemand Kerzen auspustet.", geschenk: 3 },
   { id: "sternschnuppe", name: "Sternschnuppen", bild: FB("sternschnuppe"), raetsel: "Zeigt sich in einer Nacht, die nur euch gehört." },
   { id: "meilenstein", name: "Meilenstein", bild: SB("pokal"), raetsel: "Zeigt sich, wenn ihr eine runde Zahl gemeinsam erlebt habt." }
 ];
@@ -3921,17 +3921,18 @@ function fBildTeil(F, src, x, y, vx, vy, r, g) { const img = new Image(); img.sr
 function fHg(F, oben, unten, hell) { F.el.style.background = "linear-gradient(180deg," + oben + "," + unten + ")"; if (hell) F.el.classList.add("hell"); }
 function festPlus(F) {   // Geschenk: 1 Credit pro Person, nur beim ersten echten Ansehen
   if (!F.o.neu || !F.def.geschenk) return;
-  const p = F.el.querySelector(".f-plus"); p.innerHTML = '<img src="' + SB("muenze") + '" alt="">+1 Credit für dich'; p.classList.add("da"); ton("muenze");
+  const n = +F.def.geschenk || 1, p = F.el.querySelector(".f-plus"); p.innerHTML = '<img src="' + SB("muenze") + '" alt="">+' + n + (n === 1 ? " Credit" : " Credits") + ' für dich'; p.classList.add("da"); ton(n > 1 ? "muenzregen" : "muenze");
   F.geschenk = true;
 }
-async function festGeschenk(key) {
-  if (online()) { try { const r = await api("geschenk", { anlass: key }); if (typeof r.credits === "number") S.credits = r.credits; } catch (e) { opMerken("geschenk", { anlass: key }); } }
-  else S.credits = (S.credits || 0) + 1;
+async function festGeschenk(key, n) {
+  n = n || 1;
+  if (online()) { try { const r = await api("geschenk", { anlass: key, menge: n }); if (typeof r.credits === "number") S.credits = r.credits; } catch (e) { opMerken("geschenk", { anlass: key, menge: n }); } }
+  else S.credits = (S.credits || 0) + n;
   speichern(); zeichne();
 }
 function festEnde(F) {
   const L = festLokal(), neuFrei = !L.frei[F.def.id];
-  if (F.o.neu) { L.gesehen[F.o.key] = Date.now(); L.frei[F.def.id] = Date.now(); speichern(); if (F.geschenk) festGeschenk(F.o.key); }
+  if (F.o.neu) { L.gesehen[F.o.key] = Date.now(); L.frei[F.def.id] = Date.now(); speichern(); if (F.geschenk) festGeschenk(F.o.key, +F.def.geschenk || 1); }
   const e = F.el.querySelector(".f-ende");
   e.innerHTML = (F.o.neu && neuFrei ? '<p>✨ Freigeschaltet: „' + esc(F.def.name) + '“. Ihr findet sie jederzeit unter Einstellungen → Freigeschaltete Animationen.</p>' : "") + '<button type="button" class="knopf gold">Schön!</button>';
   e.querySelector("button").onclick = () => festZu(true); e.classList.add("da");
@@ -4049,6 +4050,7 @@ const FEST_SZENEN = {
     festNach(F, 3600, () => { ton("jackpot"); fFunken(F, W / 2, yt + 10, 80, ["#ffd166", "#ff8fab", "#7bdff2", "#fff"], 4.2); });
     for (let i = 0; i < (F.red ? 0 : 40); i++) festNach(F, 3700 + i * 40, () => F.teile.push({ x: Math.random() * W, y: -10, vx: (Math.random() - .5) * 1.2, vy: 2 + Math.random() * 2, g: .02, r: 2 + Math.random() * 2, f: ["#ffd166", "#ff8fab", "#7bdff2", "#b8f2a0"][zufall(4)], leben: 400 }));
     fTitel(F, "Happy Birthday!", F.o.titel || "", 900);
+    F.el.querySelector(".f-plus").style.top = "30%"; festNach(F, 5000, () => festPlus(F));
     return 8200;
   },
   sternschnuppe(F) {
