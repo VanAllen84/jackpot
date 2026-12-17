@@ -198,6 +198,7 @@ input[type=search]::-webkit-search-cancel-button { -webkit-appearance:none; appe
 .wisch-r { right:0; width:172px; }
 .wisch-r button { flex:1; border:0; color:#fff; font-size:.8rem; background:#5d626c; padding:0 4px; }
 .wisch-r button.rot { background:#c0392b; }
+.wisch-r button.gruen { background:#1d7a45; }
 .wisch.rechts .wisch-l { display:flex; } .wisch.links .wisch-r { display:flex; }
 .liste.kompakt .wisch, .liste.kompakt > .zeile { margin-bottom:4px; }
 .liste.kompakt .zeile { padding:7px 10px; gap:8px; }
@@ -320,6 +321,23 @@ html[data-stil="B"] .jr-punkte i.an { background:#111; }
 .regen-plus b { display:block; font-size:5rem; font-weight:900; line-height:1; color:#ffd84a; -webkit-text-stroke:2px #8a5d06; text-shadow:0 0 24px rgba(255,216,74,.8),0 6px 0 #8a5d06; }
 .regen-plus span { display:inline-block; margin-top:8px; padding:6px 14px; border-radius:20px; background:rgba(0,0,0,.55); color:#fff3c4; font-weight:700; }
 @keyframes plusAuf { 0% { opacity:0; transform:translate(-50%,-50%) scale(.2); } 18% { opacity:1; transform:translate(-50%,-50%) scale(1.15); } 30% { transform:translate(-50%,-50%) scale(1); } 85% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-70%) scale(1); } }
+/* Karte */
+.kt { position:fixed; inset:0; z-index:320; background:var(--bg); display:flex; flex-direction:column; }
+.kt-kopf { display:flex; gap:8px; align-items:flex-start; padding:calc(env(safe-area-inset-top) + 10px) 12px 6px; }
+.kt-kopf .lsuche { margin:0; }
+.kt-treffer { padding:0 12px; max-height:40vh; overflow:auto; }
+.kt-treffer button { display:block; width:100%; text-align:left; padding:10px 12px; margin:0 0 6px; border-radius:12px; border:1px solid var(--linie); background:var(--flaeche); color:var(--text); font-size:.85rem; }
+.kt-map { flex:1; min-height:200px; }
+.kt-fuss { padding:10px 12px calc(env(safe-area-inset-bottom) + 10px); display:flex; flex-direction:column; gap:6px; }
+.kt-name { display:flex; align-items:center; gap:8px; } .kt-name input { flex:1; }
+.pin { position:relative; } .pin span { font-size:28px; line-height:1; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+.pin b { position:absolute; top:-6px; right:-8px; min-width:18px; height:18px; border-radius:9px; background:#e4202a; color:#fff; font-size:11px; line-height:18px; text-align:center; padding:0 4px; }
+.ortwahl { display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; align-items:center; margin:4px 0 6px; font-size:.88rem; }
+.jr-map { height:min(46vh,320px); border-radius:16px; overflow:hidden; margin:12px 0; border:1px solid var(--linie); }
+html[data-stil="C"] .leaflet-tile, html[data-stil="K"] .leaflet-tile { filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
+html[data-stil="B"] .jr-map { border:3px solid #111; box-shadow:5px 5px 0 #111; border-radius:6px; }
+html[data-stil="K"] .jr-map { border:1px solid rgba(212,175,55,.6); }
+html[data-stil="C"] .jr-map { border:1.5px solid var(--neon2); box-shadow:0 0 14px rgba(95,242,212,.4); }
 /* Willkommen */
 .wk { text-align:center; }
 .wk-stufe { font-size:.75rem; color:var(--leise); margin:0 0 8px; }
@@ -331,6 +349,15 @@ html[data-stil="B"] .jr-punkte i.an { background:#111; }
 .ruhe b { display:block; color:var(--text); font-family:Georgia,serif; font-weight:400; font-size:1.1rem; margin-bottom:4px; }
 
 .banner { max-width:420px; margin:0 auto 12px; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,120,150,.5); background:linear-gradient(135deg,rgba(194,59,76,.25),rgba(120,40,90,.2)); display:flex; gap:10px; align-items:center; cursor:pointer; animation:rein .6s ease both; }
+.hinweise { max-width:420px; margin:0 auto 12px; }
+.hw-band { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.hw-band::-webkit-scrollbar { display:none; }
+.hw-karte { flex:0 0 100%; scroll-snap-align:start; display:flex; align-items:center; gap:12px; text-align:left; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,120,150,.5); background:linear-gradient(135deg,rgba(194,59,76,.25),rgba(120,40,90,.2)); color:var(--text); font-size:.92rem; line-height:1.35; cursor:pointer; }
+.hw-karte.stark { border-color:rgba(212,175,55,.7); background:linear-gradient(135deg,rgba(212,175,55,.24),rgba(120,40,90,.15)); }
+.hw-ic { font-size:1.6rem; flex:none; } .hw-txt { flex:1; min-width:0; } .hw-txt small { display:block; color:var(--leise); font-size:.76rem; margin-top:2px; } .hw-pfeil { font-size:1.4rem; color:var(--leise); flex:none; }
+.hw-punkte { display:flex; justify-content:center; gap:6px; margin-top:7px; } .hw-punkte i { width:6px; height:6px; border-radius:3px; background:var(--leise); opacity:.4; transition:all .2s; } .hw-punkte i.an { opacity:1; width:16px; background:var(--gold2,#f5dc85); }
+html[data-stil="A"] .hw-karte, html[data-stil="B"] .hw-karte { background:#fff; border:2px solid var(--dunkel,#111); color:#111; }
+html[data-stil="B"] .hw-karte { box-shadow:4px 4px 0 #111; border-radius:6px; }
 .banner div { flex:1; } .banner small { display:block; color:var(--leise); font-size:.76rem; }
 @keyframes rein { from { opacity:0; transform:translateY(-6px); } }
 
@@ -740,7 +767,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 33 · Foto-Ansicht";
+const APP_STAND = "Grundgerüst 34 · Hinweise, Pausen, Orte";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -839,11 +866,12 @@ function tagKey(d) { const x = new Date((d || jetzt()).getTime() - 6 * 3600e3); 
 function naechste6() { const d = jetzt(), n = new Date(d); n.setHours(6, 0, 0, 0); if (n <= d) n.setDate(n.getDate() + 1); return n.getTime(); }
 function jahreszeit() { const m = jetzt().getMonth(); return m >= 2 && m <= 4 ? 0 : m >= 5 && m <= 7 ? 1 : m >= 8 && m <= 10 ? 2 : 3; }
 function datum(ms) { return new Date(ms).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }); }
-function ePayload(e) { const x = { aufgabe: e.aufgabe, am: e.am }; if (e.ca) x.ca = e.ca; if (e.ort) x.ort = e.ort; return x; }
+function ePayload(e) { const x = { aufgabe: e.aufgabe, am: e.am }; if (e.ca) x.ca = e.ca; if (e.ort) x.ort = e.ort; if (e.geo) x.geo = e.geo; return x; }
 function nhKat(a) { return !!a && katsVon(a).some(k => /nicht nur zu hause/i.test(kat(k).name)); }
 function ortSchalter(an, extra) { return '<label class="schalter ort' + (extra ? " hervor" : "") + '"><span class="sw"><input type="checkbox" id="edOrt"' + (an ? " checked" : "") + '><i></i></span>📍 Nicht zu Hause</label>'; }
 function eDatum(e) { return !e ? "" : e.ca === "frueher" ? "früher" : (e.ca ? "etwa " : "") + datum(e.am); }   // nachgetragene Erlebnisse: ungefähres Datum
-function datumLink(e) { return '<button type="button" class="link datumlink" onclick="event.stopPropagation();datumBlatt(\'' + e.id + '\')">' + eDatum(e) + (e.ort ? " · 📍" : "") + ' 📅</button>'; }
+function ortKurz(e) { return e.ort ? " · 📍" + (e.geo && e.geo.n ? " " + esc(e.geo.n) : "") : ""; }
+function datumLink(e) { return '<button type="button" class="link datumlink" onclick="event.stopPropagation();datumBlatt(\'' + e.id + '\')">' + eDatum(e) + ortKurz(e) + ' 📅</button>'; }
 function datumZeit(ms) { return new Date(ms).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
 
 // ================= Kategorien (feste Kennung, beliebig viele) =================
@@ -964,8 +992,28 @@ function verfuegbar(a, inTopKat, rk) {
   if (!e) return true;
   if (nogoGesperrt(a)) return false;
   if (paarStatus(a) === "nogo") return true;                 // wieder aktiviert
+  if (a.frei && a.frei > e.am) return true;                  // von Hand wieder freigegeben
   if (istTop(a)) return inTopKat || NOW() - e.am >= TOP_PAUSE;
   return (rk || rueckkehr()).has(a.id);
+}
+// Ruht gerade: erlebt und wartet auf die Rückkehr (nicht pausiert, nicht gesperrt)
+function ruhtGerade(a, rk) {
+  const e = letztesErl(a.id); if (!e || a.pausiert || nogoGesperrt(a) || paarStatus(a) === "nogo") return false;
+  if (a.frei && a.frei > e.am) return false;
+  return istTop(a) ? NOW() - e.am < TOP_PAUSE : !(rk || rueckkehr()).has(a.id);
+}
+function freigeben(id) {
+  const i = S.aufgaben.findIndex(a => a.id === id); if (i < 0) return;
+  const alt = S.aufgaben[i], x = Object.assign({}, alt, { frei: NOW(), v: (alt.v || 0) + 1, geaendert: NOW(), von: ichP() });
+  S.aufgaben[i] = x; if (ENTWURF[id]) ENTWURF[id].frei = x.frei;
+  speichern(); haptik(12); toast("Wieder im Pool ✓", false, () => freigebenZurueck(id, alt.frei || 0));
+  if ($("blattOv").classList.contains("an") && $("blatt").querySelector(".gross.held")) detail(id); else zeichne();
+  aufgabeSenden(x, alt.v || 0);
+}
+function freigebenZurueck(id, alt) {
+  const i = S.aufgaben.findIndex(a => a.id === id); if (i < 0) return;
+  const v = S.aufgaben[i], x = Object.assign({}, v, { frei: alt, v: (v.v || 0) + 1, geaendert: NOW(), von: ichP() });
+  S.aufgaben[i] = x; speichern(); zeichne(); aufgabeSenden(x, v.v || 0);
 }
 function poolIds(kats, top, wun) {
   const rk = rueckkehr();
@@ -1298,10 +1346,7 @@ function slotsSeite(m) {
   const ich = ichP(), G = gem(), kats = katWahl(), top = topWahl(), wun = wunschWahl(), topFrei = topAnzahl() >= 5, wunFrei = wunschListe().length > 0, erg = G ? gErgebnis() : ergebnisHeute(), ruht = pauseAktiv();
   if (G) liveStart();
   let h = "";
-  const st = S.stimmung;
-  if (st && st.von !== ich && S.lokal.gesehen["st-" + ich] !== st.ts) h += '<div class="banner" onclick="stimmungGesehen()"><span style="font-size:1.6rem">💌</span><div>' + esc(st.text).replace(/\n/g, "<br>") + '<small>' + esc(name(st.von)) + ' · ' + datumZeit(st.ts) + ' · tippen zum Schließen</small></div></div>';
-  if (wunschNeu().length) h += '<div class="banner" onclick="wunschNeu().forEach(a=>wunschGesehen(a.id));MF=\'_wunsch\';location.hash=\'#matches\'"><span style="font-size:1.6rem">👀</span><div>Ihr seid euch bei etwas einig …<small>Tippen zum Ansehen</small></div></div>';
-  if (S.erlebnisse.some(e => !bestaetigt(e) && !(e.best && e.best[ich]) && aufgabe(e.aufgabe))) h += '<div class="banner" style="border-color:rgba(212,175,55,.6);background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(120,40,90,.15))" onclick="location.hash=\'#erlebt\'"><span style="font-size:1.6rem">💛</span><div>' + esc(name(partnerP())) + ' sagt, ihr habt etwas erlebt.<small>Tippen zum Bestätigen</small></div></div>';
+  h += hinweiseHtml();
   {
     const gew = S.kategorien.filter(k => kats.indexOf(k.id) >= 0), namen = (top ? ["🌟 Top-Matches"] : []).concat(wun ? ["👀 Gemeinsame Wünsche"] : []).concat(gew.map(k => k.zeichen + " " + k.name));
     const txt = gew.length === S.kategorien.length && !top && !wun ? "Alle Kategorien" : namen.length ? namen.slice(0, 2).join(", ") + (namen.length > 2 ? " +" + (namen.length - 2) : "") : "Noch nichts gewählt";
@@ -1320,7 +1365,7 @@ function slotsSeite(m) {
     (ruht ? "" : '<div class="hebel" id="hebel" onpointerdown="hebelGriff(event)" role="button" aria-label="Hebel ziehen"><span class="fuss"></span><span class="stange"></span><span class="kugel"></span></div>') + '<div class="fenster-reihe">' +
     [0, 1, 2].map(i => '<div class="fenster" id="f' + i + '"><div class="streifen" id="s' + i + '">' + kachelHtml(walzen ? walzen[i] : null) + '</div></div>').join("") + '</div></div>';
   if (ruht) {
-    h += '<div class="ruhe"><b>Die Walzen ruhen heute.</b>Ab morgen früh drehen sie wieder.</div>';
+    h += S.pause.bis - NOW() > 30 * 3600e3 ? '<div class="ruhe"><b>Die Walzen ruhen gerade.</b>Bis ' + datumZeit(S.pause.bis) + ' Uhr, dann drehen sie wieder.</div>' : '<div class="ruhe"><b>Die Walzen ruhen heute.</b>Ab morgen früh drehen sie wieder.</div>';
   } else {
     const k = G ? kostenG() : kosten();
     h += '<button type="button" class="dreh" id="drehKnopf" onclick="drehen()"><span>' + (erg ? "Nochmal drehen" : G ? "Gemeinsam drehen" : "Drehen") + '</span><small>' +
@@ -1345,7 +1390,7 @@ function verlaufHtml(id) {
   const ich = ichP(), pa = partnerP(), n = l.filter(bestaetigt).length;
   return '<details class="verlauf"' + (l.length <= 3 ? " open" : "") + '><summary>' + (n === 1 ? "Einmal erlebt" : n ? n + "× erlebt" : "Eingetragen") + ' · zuletzt ' + eDatum(l[0]) + '</summary>' + l.map(e => {
     const b = bewVon(e.id), du = b[ich], er = b[pa], beide = du !== undefined && er !== undefined, darf = bestaetigt(e) || (e.best && e.best[ich]);
-    return '<div class="vzeile"><button type="button" class="link" onclick="datumBlatt(\'' + e.id + '\')">' + eDatum(e) + (e.ort ? " · 📍" : "") + ' 📅</button>' +
+    return '<div class="vzeile"><button type="button" class="link" onclick="datumBlatt(\'' + e.id + '\')">' + eDatum(e) + ortKurz(e) + ' 📅</button>' +
       (bestaetigt(e) ? "" : '<span class="leise">wartet</span>') +
       '<span class="vbew">' + (darf ? '<button type="button" class="link" onclick="bewertenBlatt(\'' + e.id + '\')">' + (du !== undefined ? BEW[du][0] + " ändern" : "Wie war’s?") + '</button>' : "") +
       (beide ? '<span class="leise">' + esc(name(pa)) + ' ' + BEW[er][0] + '</span>' : "") + (e.wieder && (e.wieder[ich] || (beide && e.wieder[pa])) ? "♥" : "") + '</span></div>';
@@ -1405,6 +1450,33 @@ function filterLaden(i) {
 }
 function filterWeg(i) { const l = filterListe(); const f = l.splice(i, 1)[0]; lsSet(P + "filter-" + ichP(), l); katBlatt(); if (f) toast("„" + f.n + "“ entfernt"); }
 function tippTopWeg() { S.lokal.tippTop[ichP()] = true; speichern(); zeichne(); }
+// ---- Hinweise oben auf den Slots: zum seitlichen Wischen. Bestätigen bleibt, bis es erledigt ist; alles andere gilt nach dem Ansehen als gesehen ----
+let HW = [], HW_GEZEIGT = [];
+function hinweise() {
+  const ich = ichP(), pa = partnerP(), g = S.lokal.gesehen, l = [];
+  const best = S.erlebnisse.filter(e => !bestaetigt(e) && !(e.best && e.best[ich]) && aufgabe(e.aufgabe)).length;
+  if (best) l.push({ ic: "💛", t: best === 1 ? "1 Eintrag wartet auf deine Bestätigung" : best + " Einträge warten auf deine Bestätigung", k: esc(name(pa)) + " hat sie als erlebt markiert", stark: true, go: () => { location.hash = "#erlebt"; } });
+  const st = S.stimmung;
+  if (st && st.von !== ich && g["st-" + ich] !== st.ts) l.push({ ic: "💌", t: esc(st.text).replace(/\n/g, "<br>"), k: esc(name(st.von)) + " · " + datumZeit(st.ts), seen: () => { g["st-" + ich] = st.ts; }, go: () => {} });
+  const wn = wunschNeu();
+  if (wn.length) l.push({ ic: "👀", t: wn.length === 1 ? "Ihr seid euch bei etwas einig …" : "Ihr seid euch bei " + wn.length + " Dingen einig …", k: "Gemeinsamer Wunsch · tippen zum Ansehen", seen: () => wn.forEach(a => wunschGesehen(a.id)), go: () => { MF = "_wunsch"; location.hash = "#matches"; } });
+  const nzT = g["nz-" + ich] || 0, nz = S.notizen.filter(n => n.von === pa && (n.am || 0) > nzT && aufgabe(n.aufgabe)).sort((x, y) => y.am - x.am);
+  if (nz.length) { const f = nz.filter(n => n.foto).length; l.push({ ic: f ? "📷" : "💬", t: nz.length === 1 ? (f ? "Neues Foto von " : "Neue Notiz von ") + esc(name(pa)) : nz.length + " neue Notizen von " + esc(name(pa)), k: esc(aufgabe(nz[0].aufgabe).text.slice(0, 60)) + (aufgabe(nz[0].aufgabe).text.length > 60 ? " …" : ""), seen: () => { g["nz-" + ich] = nz[0].am; }, go: () => notizenBlatt(nz[0].aufgabe) }); }
+  const bwG = g["bw-" + ich] || [], bw = S.erlebnisse.filter(e => bestaetigt(e) && aufgabe(e.aufgabe) && bewVon(e.id)[ich] === undefined && bwG.indexOf(e.id) < 0);
+  if (bw.length) l.push({ ic: "⭐", t: bw.length === 1 ? "Ein Moment ist noch nicht bewertet" : bw.length + " Momente sind noch nicht bewertet", k: "Ganz ohne Eile, wenn dir danach ist", seen: () => { const x = g["bw-" + ich] = g["bw-" + ich] || []; bw.forEach(e => { if (x.indexOf(e.id) < 0) x.push(e.id); }); }, go: () => { ef().st = "offen"; lsSet(P + "erlebt-f", EF); location.hash = "#erlebt"; } });
+  return l;
+}
+function hinweiseHtml() {
+  HW = hinweise(); HW.forEach(x => { if (x.seen && HW_GEZEIGT.indexOf(x.seen) < 0) HW_GEZEIGT.push(x.seen); });
+  if (!HW.length) return "";
+  return '<div class="hinweise"><div class="hw-band" onscroll="hwPunkte(this)">' + HW.map((x, i) => '<button type="button" class="hw-karte' + (x.stark ? " stark" : "") + '" onclick="hinweisTipp(' + i + ')"><span class="hw-ic">' + x.ic + '</span><span class="hw-txt">' + x.t + '<small>' + x.k + '</small></span><span class="hw-pfeil">›</span></button>').join("") + '</div>' +
+    (HW.length > 1 ? '<div class="hw-punkte">' + HW.map((_, i) => '<i' + (i ? "" : ' class="an"') + '></i>').join("") + '</div>' : "") + '</div>';
+}
+function hwPunkte(el) { const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth)); el.parentNode.querySelectorAll(".hw-punkte i").forEach((p, j) => p.classList.toggle("an", j === i)); }
+function hinweisTipp(i) { const x = HW[i]; if (!x) return; if (x.seen) { x.seen(); HW_GEZEIGT = HW_GEZEIGT.filter(f => f !== x.seen); speichern(); } haptik(8); x.go(); if (seite() === "slots" && !$("blattOv").classList.contains("an")) zeichne(); }
+function hinweiseGesehen() { if (!HW_GEZEIGT.length || !S) return; HW_GEZEIGT.forEach(f => { try { f(); } catch (e) {} }); HW_GEZEIGT = []; speichern(); }
+window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#slots") && location.hash !== "") hinweiseGesehen(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) hinweiseGesehen(); });
 function stimmungGesehen() { S.lokal.gesehen["st-" + ichP()] = S.stimmung.ts; speichern(); zeichne(); }
 
 async function drehen() {
@@ -1551,7 +1623,7 @@ function detail(id, nav) {
     katsVon(a).map(id => '<span class="pille" style="background:' + kat(id).farbe + '33">' + kat(id).zeichen + " " + esc(kat(id).name) + '</span>').join("") + jzHtml(a) +
     (st === "top" ? '<span class="badge top">🌟 Top-Match</span>' : st === "match" ? '<span class="badge match">💛 Match</span>' : "") + (wieder ? '<span class="pille">♥ will ich wieder</span>' : "") + (wunschBeide(id) ? '<span class="badge wunsch">👀 Gemeinsamer Wunsch</span>' : "") + '</div>' +
     '<div class="aufgabentext">' + esc(a.text) + '</div>' +
-    verlaufHtml(id) +
+    verlaufHtml(id) + (ruhtGerade(a) ? '<p class="hinweis" style="text-align:center;margin:0 0 6px">💤 Ruht gerade · <button type="button" class="link" onclick="freigeben(\'' + id + '\')">▶ Wieder in den Pool</button></p>' : "") +
     (offen ? (offen.best && offen.best[ichP()] ? '<button type="button" class="knopf breit" disabled>' + esc(name(partnerP())) + ' bestätigt noch</button>' : '<button type="button" class="knopf gold breit" onclick="detailBestaetigen(\'' + offen.id + '\',\'' + id + '\')">✓ Stimmt, haben wir erlebt</button>')
       : rundeErl ? '<p class="erl-stand">✓ Erlebt · ' + eDatum(rundeErl) + '</p><div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bewertenBlatt(\'' + rundeErl.id + '\')">' + (bewVon(rundeErl.id)[ichP()] !== undefined ? BEW[bewVon(rundeErl.id)[ichP()]][0] + " Bewertung ändern" : "Wie war’s?") + '</button></div>'
       : '<button type="button" class="knopf gold breit" onclick="erlebtMarkieren(\'' + id + '\')">' + (anzahl ? "✓ Haben wir nochmal erlebt" : "✓ Haben wir erlebt") + '</button>') +
@@ -1574,7 +1646,7 @@ function erlebtMarkieren(id, am, ca, ort) {
   zurueckMerken();
   blatt('<p style="text-align:center;margin:0 0 6px;color:var(--gold2);font-size:1.4rem">Schön! 💛</p><p style="text-align:center;line-height:1.6">Sobald ' + esc(name(pa)) + ' das auch bestätigt, habt ihr wieder einen Gratis-Dreh. Bewerten, Notizen und Fotos gehen schon jetzt.</p>' +
     '<div class="knopfreihe"><button type="button" class="knopf" style="flex:1" onclick="bewertenBlatt(\'' + e.id + '\')">Wie war’s für dich?</button><button type="button" class="knopf" style="flex:1" onclick="notizenBlatt(\'' + id + '\')">💬 Notiz oder Foto</button></div>' +
-    '<div class="ortzeile' + (nhKat(aufgabe(id)) ? " hervor" : "") + '"><label class="schalter ort"><span class="sw"><input type="checkbox"' + (e.ort ? " checked" : "") + ' onchange="ortSetzen(\'' + e.id + '\',this.checked)"><i></i></span>📍 Nicht zu Hause</label></div>' +
+    '<div class="ortzeile' + (nhKat(aufgabe(id)) ? " hervor" : "") + '"><label class="schalter ort"><span class="sw"><input type="checkbox"' + (e.ort ? " checked" : "") + ' onchange="ortSetzen(\'' + e.id + '\',this.checked)"><i></i></span>📍 Nicht zu Hause</label></div>' + ortZeile(e) +
     '<p class="hinweis" style="text-align:center">Datum: ' + (e.ca ? eDatum(e) : datum(e.am)) + ' · <button type="button" class="link" onclick="datumBlatt(\'' + e.id + '\')">ändern</button></p>' +
     (TEST && simMoeglich(pa) ? '<p class="hinweis" style="text-align:center">Im TEST: über das orange Band die Ansicht wechseln und unter „Erlebt“ bestätigen.</p>' : "") +
     '<button type="button" class="knopf gold breit" onclick="zurueckOderZu()">Schön</button>' +
@@ -1945,6 +2017,7 @@ function aktuelleAufgaben() {
   return liste;
 }
 function statusPille(a) {
+  if (a.frei && letztesErl(a.id) && a.frei > letztesErl(a.id).am && !a.pausiert && a.jz[jahreszeit()]) return '<span class="pille bereit">freigegeben</span>';
   if (ENTWURF[a.id] && ENTWURF[a.id]._loeschen) return '<span class="pille neu">wird gelöscht</span>';
   if (a.pausiert) return '<span class="pille aus">pausiert</span>';
   if (!aufgabe(a.id)) return '<span class="pille neu">neu</span>';
@@ -1954,6 +2027,7 @@ function statusPille(a) {
   return verfuegbar(a, false) ? '<span class="pille bereit">bereit</span>' : '<span class="pille aus">ruht gerade</span>';
 }
 // ---- Aufgabenliste: Suche, Status, Sortierung, kompakt; die Auswahl wird auf dem Gerät gemerkt ----
+let LRK = null;
 const LISTE_STD = { q: "", st: "", sort: "nr", kompakt: false, kat: "" };
 let LF = null;
 function lf() { if (!LF) LF = Object.assign({}, LISTE_STD, lsGet(P + "liste", {}) || {}); return LF; }
@@ -1969,13 +2043,14 @@ function bestWert(a) {
   const e = bewertetErl(a.id); if (!e) return erlAnz(a.id) ? 1 : 0;
   const b = bewVon(e.id); return 5 + (b.A || 0) + (b.B || 0);
 }
-const LSTATUS = [["", "Alle"], ["nie", "Noch nie erlebt"], ["erlebt", "Schon erlebt"], ["wieder", "♥ Wieder gewünscht"], ["pause", "⏸ Pausiert"], ["ohnebild", "Ohne Bild"], ["korb", "🗑 Papierkorb"]];
+const LSTATUS = [["", "Alle"], ["nie", "Noch nie erlebt"], ["erlebt", "Schon erlebt"], ["wieder", "♥ Wieder gewünscht"], ["ruht", "💤 Ruht gerade"], ["pause", "⏸ Pausiert"], ["ohnebild", "Ohne Bild"], ["korb", "🗑 Papierkorb"]];
 const LSORT = [["nr", "Nach Nummer"], ["neu", "Neueste zuerst"], ["lange", "Lange nicht erlebt"], ["beste", "Am besten bewertet"]];
 function listeGefiltert() {
   const f = lf(), q = f.q.trim().toLowerCase(), qn = q.replace(/^#/, "");
   const passt = a => (!q || (/^\d+$/.test(qn) ? (q[0] === "#" ? a.nr === +qn : String(a.nr).padStart(3, "0").includes(qn) || (a.text || "").includes(qn)) : (a.text || "").toLowerCase().includes(q))) && filterPasst(a, f.kat);
   if (f.st === "korb") return S.korb.filter(passt).sort((x, y) => (y.papierkorb || 0) - (x.papierkorb || 0));
-  const st = a => !f.st || (f.st === "nie" ? !erlAnz(a.id) : f.st === "erlebt" ? erlAnz(a.id) > 0 : f.st === "wieder" ? wiederGew(a.id) : f.st === "pause" ? !!a.pausiert : f.st === "ohnebild" ? ohneBild(a) : true);
+  const st = a => !f.st || (f.st === "nie" ? !erlAnz(a.id) : f.st === "erlebt" ? erlAnz(a.id) > 0 : f.st === "wieder" ? wiederGew(a.id) : f.st === "pause" ? !!a.pausiert : f.st === "ruht" ? ruhtGerade(a, LRK) : f.st === "ohnebild" ? ohneBild(a) : true);
+  LRK = rueckkehr();
   const l = aktuelleAufgaben().filter(a => passt(a) && st(a));
   const neuZuerst = (x, y) => (aufgabe(x.id) ? 1 : 0) - (aufgabe(y.id) ? 1 : 0);   // neue, noch nicht gespeicherte zuerst
   const le = a => { const e = letztesErl(a.id); return e ? e.am : Infinity; };
@@ -1987,7 +2062,10 @@ function listeZeileHtml(a) {
   const sym = '<span class="symgr"><i class="' + (n ? "an" : "") + '" title="' + (n ? n + "× erlebt" : "noch nicht erlebt") + '">✓' + (n > 1 ? "<sub>" + n + "</sub>" : "") + '</i><i class="' + (wiederGew(a.id) ? "an" : "") + '" title="wieder gewünscht">♥</i><i class="pz' + (a.pausiert ? " an" : "") + '" title="pausiert">Ⅱ</i></span>';
   const z = '<div class="zeile' + (ENTWURF[a.id] ? " geaendert" : "") + '" onclick="zeileTipp(\'' + a.id + '\')"><div class="mini">' + kachelHtmlEntwurf(a) + '</div><div class="rumpf"><div class="txt">' + (esc(a.text) || "<i>(noch ohne Text)</i>") + '</div><div class="meta">#' + String(a.nr).padStart(3, "0") + jzHtml(a) + sym + statusPille(a) + '</div></div></div>';
   if (!gesp) return '<div class="wisch">' + z + '</div>';
-  return '<div class="wisch" data-id="' + a.id + '"><div class="wisch-l">✓ Erlebt</div><div class="wisch-r"><button type="button" onclick="wischZu();pauseUmschalten(\'' + a.id + '\')">' + (a.pausiert ? "▶ Fortsetzen" : "⏸ Pausieren") + '</button><button type="button" class="rot" onclick="wischZu();inKorb(\'' + a.id + '\')">🗑 Löschen</button></div>' + z + '</div>';
+  const ru = ruhtGerade(a, LRK || rueckkehr());
+  return '<div class="wisch" data-id="' + a.id + '" data-b="' + (ru ? 258 : 172) + '"><div class="wisch-l">✓ Erlebt</div><div class="wisch-r" style="width:' + (ru ? 258 : 172) + 'px">' +
+    (ru ? '<button type="button" class="gruen" onclick="wischZu();freigeben(\'' + a.id + '\')">▶ Freigeben</button>' : "") +
+    '<button type="button" onclick="wischZu();pauseUmschalten(\'' + a.id + '\')">' + (a.pausiert ? "▶ Fortsetzen" : "⏸ Pausieren") + '</button><button type="button" class="rot" onclick="wischZu();inKorb(\'' + a.id + '\')">🗑 Löschen</button></div>' + z + '</div>';
 }
 function korbZeileHtml(a) {
   return '<div class="zeile" style="cursor:default"><div class="mini">' + kachelHtmlEntwurf(a) + '</div><div class="rumpf"><div class="txt">' + esc(a.text) + '</div><div class="meta">#' + String(a.nr).padStart(3, "0") + ' · im Papierkorb seit ' + datum(a.papierkorb) + '</div>' +
@@ -2012,7 +2090,7 @@ function aufgabenSeite(m) {
   let h = '<h2>Eure Aufgaben</h2><p class="unter" id="lzahl">' + listeZahl() + '</p>';
   h += '<button type="button" class="knopf gold breit" style="margin:0 0 12px" onclick="neueAufgabe()">＋ Neue Aufgabe</button>';
   h += '<div class="suchfeld"><input type="search" id="lsuche" class="lsuche" placeholder="Suchen: Text oder #Nummer" value="' + esc(f.q) + '" oninput="lf().q=this.value;listeNeu()" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this)">✕</button></div>';
-  h += '<div class="lchips">' + LSTATUS.map(x => '<button type="button" class="chip' + (f.st === x[0] ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'st\',\'' + x[0] + '\')">' + x[1] + (x[0] === "korb" && S.korb.length ? " (" + S.korb.length + ")" : x[0] === "pause" ? " (" + S.aufgaben.filter(a => a.pausiert).length + ")" : "") + '</button>').join("") + '</div>';
+  h += '<div class="lchips">' + LSTATUS.map(x => '<button type="button" class="chip' + (f.st === x[0] ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'st\',\'' + x[0] + '\')">' + x[1] + (x[0] === "korb" && S.korb.length ? " (" + S.korb.length + ")" : x[0] === "pause" ? " (" + S.aufgaben.filter(a => a.pausiert).length + ")" : x[0] === "ruht" ? " (" + (rk => S.aufgaben.filter(a => ruhtGerade(a, rk)).length)(rueckkehr()) + ")" : "") + '</button>').join("") + '</div>';
   h += '<div class="lsteuer">' + katFilterHtml(f.kat, "lf().kat") + '<select class="katfilter" onchange="lfSetzen(\'sort\',this.value)">' + LSORT.map(x => '<option value="' + x[0] + '"' + (f.sort === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
     '<button type="button" class="chip' + (f.kompakt ? " an" : "") + '" style="--k:var(--gold)" onclick="lfSetzen(\'kompakt\',' + !f.kompakt + ')" aria-label="Kompakte Ansicht">☰ Kompakt</button></div>';
   h += '<div id="listeInhalt" class="liste' + (f.kompakt ? " kompakt" : "") + '">' + listeHtml() + '</div>';
@@ -2065,7 +2143,8 @@ document.addEventListener("pointerdown", ev => {
   const t = ev.target; if (!t || !t.closest) return;
   if (WISCH_OFFEN && !t.closest(".wisch-r") && t.closest(".wisch") !== WISCH_OFFEN) wischZu();
   const z = t.closest(".wisch[data-id] > .zeile"); if (!z || (ev.pointerType === "mouse" && ev.button !== 0)) return;
-  WISCH = { z: z, w: z.parentNode, x0: ev.clientX, y0: ev.clientY, x: 0, an: false, aus: false, basis: z.parentNode === WISCH_OFFEN ? -WISCH_BREITE : 0, id: z.parentNode.dataset.id };
+  const br = +(z.parentNode.dataset.b || WISCH_BREITE);
+  WISCH = { z: z, w: z.parentNode, br: br, x0: ev.clientX, y0: ev.clientY, x: 0, an: false, aus: false, basis: z.parentNode === WISCH_OFFEN ? -br : 0, id: z.parentNode.dataset.id };
 }, { passive: true });
 document.addEventListener("pointermove", ev => {
   const W = WISCH; if (!W || W.aus) return;
@@ -2075,7 +2154,7 @@ document.addEventListener("pointermove", ev => {
     if (Math.abs(dx) < 12) return;
     W.an = true; W.z.style.transition = "none";
   }
-  const x = Math.max(-WISCH_BREITE - 40, Math.min(150, W.basis + dx)); W.x = x;
+  const x = Math.max(-W.br - 40, Math.min(150, W.basis + dx)); W.x = x;
   W.z.style.transform = "translateX(" + x + "px)";
   W.w.classList.toggle("links", x < 0); W.w.classList.toggle("rechts", x > 0); W.w.classList.toggle("bereit", x > 95);
 }, { passive: true });
@@ -2083,7 +2162,7 @@ function wischEnde() {
   const W = WISCH; WISCH = null; if (!W || !W.an) return;
   WISCH_T = Date.now(); W.z.style.transition = "";
   if (W.x > 95) { W.z.style.transform = ""; setTimeout(() => W.w.classList.remove("rechts", "bereit"), 260); haptik(14); erlebtWisch(W.id); }
-  else if (W.x < -60) { if (WISCH_OFFEN && WISCH_OFFEN !== W.w) wischZu(); W.z.style.transform = "translateX(" + -WISCH_BREITE + "px)"; WISCH_OFFEN = W.w; }
+  else if (W.x < -60) { if (WISCH_OFFEN && WISCH_OFFEN !== W.w) wischZu(); W.z.style.transform = "translateX(" + -W.br + "px)"; WISCH_OFFEN = W.w; }
   else { W.z.style.transform = ""; if (WISCH_OFFEN === W.w) WISCH_OFFEN = null; setTimeout(() => W.w.classList.remove("links", "rechts", "bereit"), 260); }
 }
 document.addEventListener("pointerup", wischEnde); document.addEventListener("pointercancel", wischEnde);
@@ -2225,20 +2304,21 @@ function erlebtNachtragen(id) {
 // Datum eines Erlebnisses nachträglich ändern (beide dürfen)
 function datumBlatt(eid) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return; const a = aufgabe(e.aufgabe); zurueckMerken();
-  blatt('<h3>📅 Wann und wo?</h3>' + (a ? '<p class="hinweis">' + esc(a.text.slice(0, 110)) + (a.text.length > 110 ? " …" : "") + '</p>' : "") + datumWahlHtml(e) + ortSchalter(!!e.ort, nhKat(a)) +
+  blatt('<h3>📅 Wann und wo?</h3>' + (a ? '<p class="hinweis">' + esc(a.text.slice(0, 110)) + (a.text.length > 110 ? " …" : "") + '</p>' : "") + datumWahlHtml(e) + ortSchalter(!!e.ort, nhKat(a)) + ortZeile(e) +
     '<button type="button" class="knopf gold breit" onclick="datumSpeichern(\'' + eid + '\')">Speichern</button><button type="button" class="knopf breit" onclick="zurueckOderZu()">Abbrechen</button>');
 }
 function datumSpeichern(eid) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
   const w = datumAusWahl(); if (!w) return;
   e.am = w.am; if (w.ca) e.ca = w.ca; else delete e.ca;
-  if ($("edOrt") && $("edOrt").checked) e.ort = "weg"; else delete e.ort;
+  if ($("edOrt") && $("edOrt").checked) e.ort = "weg"; else { delete e.ort; delete e.geo; }
   speichern(); haptik(12); zurueckOderZu(); toast("Gespeichert ✓");
   if (online()) recSenden("e", e.id, ePayload(e));
 }
 function ortSetzen(eid, an) {
   const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
-  if (an) e.ort = "weg"; else delete e.ort;
+  if (an) e.ort = "weg"; else { delete e.ort; delete e.geo; }
+  const ow = $("ow-" + eid); if (ow) ow.outerHTML = ortZeile(e);
   speichern(); haptik(10);
   if (online()) recSenden("e", e.id, ePayload(e));
 }
@@ -2266,7 +2346,7 @@ function entwurfLeiste() {
   $("entwurfKnopf").textContent = "Änderungen für alle speichern (" + n + ")";
 }
 function entwurfVerwerfen() { if (!confirm("Alle noch nicht gespeicherten Änderungen verwerfen?")) return; ENTWURF = {}; zeichne(); }
-function aufgabeInhalt(a) { return { nr: a.nr, text: a.text, kats: katsVon(a), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert, reaktiviert: a.reaktiviert || 0, bildIdee: a.bildIdee || "", papierkorb: a.papierkorb || 0 }; }
+function aufgabeInhalt(a) { return { nr: a.nr, text: a.text, kats: katsVon(a), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert, reaktiviert: a.reaktiviert || 0, bildIdee: a.bildIdee || "", papierkorb: a.papierkorb || 0, frei: a.frei || 0 }; }
 let SPEICHERT = false;
 async function alleSpeichern() {
   if (SPEICHERT) return; SPEICHERT = true;
@@ -2355,15 +2435,30 @@ function pauseBlatt() {
   const ich = ichP();
   if (pauseAktiv()) {
     const meine = S.pause.von === ich;
-    blatt('<h3>🌙 Heute nicht</h3><p>Die Walzen ruhen bis ' + datumZeit(S.pause.bis) + ' Uhr.</p>' +
+    blatt('<h3>🌙 Pause</h3><p>Die Walzen ruhen bis ' + datumZeit(S.pause.bis) + ' Uhr.</p>' +
       (meine ? '<button type="button" class="knopf gold breit" onclick="pauseAufheben()">Pause aufheben</button>' : '<p class="hinweis">Gesetzt von ' + esc(name(S.pause.von)) + '.</p>') +
       '<button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
     return;
   }
-  blatt('<h3>🌙 Heute nicht</h3><p style="line-height:1.6">Die Walzen ruhen dann für euch beide bis morgen früh um 6 Uhr. Einen Grund braucht es nicht. Du kannst die Pause jederzeit wieder aufheben.</p>' +
-    '<button type="button" class="knopf gold breit" onclick="pauseSetzen()">Pause setzen</button><button type="button" class="knopf breit" onclick="blattZu()">Doch nicht</button>');
+  blatt('<h3>🌙 Pause</h3><p style="line-height:1.6">Die Walzen ruhen dann für euch beide. Einen Grund braucht es nicht. Du kannst die Pause jederzeit wieder aufheben.</p>' +
+    '<button type="button" class="knopf gold breit" onclick="pauseSetzen()">Bis morgen früh, 6 Uhr</button>' +
+    '<label class="feld">Oder für eine bestimmte Zeit</label><div class="knopfreihe"><input type="number" id="pzZahl" inputmode="numeric" min="1" max="99" value="3" style="flex:0 0 84px;text-align:center" oninput="pauseVorschau()"><select id="pzEinheit" style="flex:1" onchange="pauseVorschau()"><option value="h">Stunden</option><option value="d" selected>Tage</option><option value="w">Wochen</option><option value="m">Monate</option></select></div>' +
+    '<p class="hinweis" id="pzBis" style="text-align:center"></p><button type="button" class="knopf breit" onclick="pauseSetzenDauer()">Pause setzen</button>' +
+    '<button type="button" class="knopf breit" onclick="blattZu()">Doch nicht</button>');
+  pauseVorschau();
 }
-function pauseSetzen() { S.pause = { von: ichP(), bis: naechste6(), ts: NOW() }; speichern(); blattZu(); zeichne(); toast("Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: S.pause.bis }); }
+function pauseBis() {
+  const n = Math.round(+(($("pzZahl") || {}).value || 0)), e = ($("pzEinheit") || {}).value || "d";
+  if (!(n >= 1 && n <= 99)) return null;
+  const d = jetzt();
+  if (e === "h") return d.getTime() + n * 3600e3;
+  if (e === "d") return d.getTime() + n * TAG;
+  if (e === "w") return d.getTime() + n * 7 * TAG;
+  const m = new Date(d); m.setMonth(m.getMonth() + n); return m.getTime();
+}
+function pauseVorschau() { const b = pauseBis(), el = $("pzBis"); if (!el) return; el.textContent = !b ? "Bitte eine Zahl von 1 bis 99." : b - NOW() > 365 * TAG ? "Höchstens ein Jahr." : "Bis " + datumZeit(b) + " Uhr"; }
+function pauseSetzenDauer() { const b = pauseBis(); if (!b || b - NOW() > 365 * TAG) { pauseVorschau(); return; } pauseSetzen(b); }
+function pauseSetzen(bis) { const b = bis || naechste6(); S.pause = { von: ichP(), bis: b, ts: NOW() }; speichern(); blattZu(); zeichne(); toast(bis ? "Die Walzen ruhen bis " + datumZeit(b) + " Uhr." : "Die Walzen ruhen bis morgen früh."); if (online()) apiOderMerken("pause", { bis: b }); }
 function pauseAufheben() { S.pause = null; speichern(); blattZu(); zeichne(); toast("Pause aufgehoben."); if (online()) apiOderMerken("pause", { aus: true }); }
 function kSenden() { if (!online()) return; aesEnc(SCHLUESSEL, { kategorien: S.kategorien, namen: S.namen }).then(enc => apiOderMerken("schreiben", { recs: [{ typ: "k", id: "paar", enc: enc }] })); }
 
@@ -2746,32 +2841,32 @@ function hilfeAufbauen(m) {
 }
 function hilfeSeite(m) {
   m.innerHTML = '<h2>So funktioniert\'s</h2><p class="unter">Nichts wird fällig. Nichts muss. Alles darf.</p><div class="karte hilfe">' +
-    '<h3>🎰 Die Slots</h3><p>Wählt oben eine oder mehrere Kategorien und dreht. Drei verschiedene Bilder heißt drei Optionen, zwei gleiche heißt zwei, drei gleiche heißt: Die Walzen sind sich einig. Das ist ein Jackpot, und dafür gibt es 5 Credits in euren gemeinsamen Topf, mit Münzregen. Ausgenommen sind Drehs nur mit Top-Matches oder mit weniger als drei Aufgaben zur Auswahl, dort sind drei gleiche die Regel.</p><p>Statt auf „Drehen“ zu tippen, kannst du auch den Hebel rechts am Automaten nach unten ziehen. Die Walzen stoppen in zufälliger Reihenfolge. Zeigen die ersten beiden dasselbe, lässt sich die letzte Zeit.</p>' +
+    '<h3>🎰 Die Slots</h3><p>Wählt oben eine oder mehrere Kategorien und dreht. Drei verschiedene Bilder heißt drei Optionen, zwei gleiche heißt zwei, drei gleiche heißt: Die Walzen sind sich einig. Das ist ein Jackpot, und dafür gibt es 5 Credits in euren gemeinsamen Topf, mit Münzregen. Ausgenommen sind Drehs nur mit Top-Matches oder mit weniger als drei Aufgaben zur Auswahl, dort sind drei gleiche die Regel.</p><p>Statt auf „Drehen“ zu tippen, kannst du auch den Hebel rechts am Automaten nach unten ziehen.</p>' +
     '<h3>🔊 Ton</h3><p>Beim Drehen gibt es kurze Spielautomaten-Töne, auch wenn das Handy auf lautlos steht. Unter Einstellungen → Ton schaltest du sie auf deinem Handy aus. Läuft gerade Musik, hält sie beim Drehen an.</p>' +
-    '<p>Jeder von euch hat jeden Tag einen Gratis-Dreh (neu ab 6 Uhr früh), und nach jedem gemeinsam bestätigten Erlebnis gibt es wieder einen. Nur wer nachdreht, weil nichts Passendes dabei war, zahlt einen Credit aus eurem gemeinsamen Topf.</p>' +
-    '<h3>👀 Gemeinsam</h3><p>So startet die App: Ihr dreht zusammen. Was einer dreht, sieht der andere sofort, die Walzen laufen bei beiden. Ihr wählt die Kategorien gemeinsam, und jeden Tag gibt es dafür einen eigenen gemeinsamen Gratis-Dreh. Bei den Optionen tippt jeder still „Das wär was“. Tippt ihr dieselbe an, zeigt die App: Ihr seid euch einig.</p>' +
+    '<p>Jeder von euch hat jeden Tag einen Gratis-Dreh (freigeschaltet ab 6 Uhr früh), und nach jedem gemeinsam bestätigten Erlebnis gibt es wieder einen. Nur wer nachdreht, weil nichts Passendes dabei war, zahlt einen Credit aus eurem gemeinsamen Topf.</p>' +
+    '<h3>👀 Gemeinsam</h3><p>So startet die App: Ihr dreht zusammen. Was einer dreht, sieht der andere sofort, die Walzen laufen bei beiden (nahezu) parallel. Ihr wählt die Kategorien gemeinsam, und jeden Tag gibt es dafür einen eigenen gemeinsamen Gratis-Dreh. Bei den Optionen tippt jeder still „Das wär was“. Tippt ihr dieselbe an, zeigt die App: Ihr seid euch einig.</p>' +
     '<h3>🤫 Überraschung</h3><p>Wählst du oben „Überraschung“, drehst du für dich allein. Was du ziehst, sieht dein Gegenüber nicht. Erst wenn ihr eine Aufgabe erlebt habt, taucht sie bei euch beiden auf. Was ihr nicht erlebt, verschwindet still – ganz ohne offene Liste.</p>' +
     '<h3>✓ Erlebt und bewertet</h3><p>Einer tippt „Haben wir erlebt“, der andere bestätigt mit „Stimmt“. Erst dann zählt es, und ihr habt wieder einen Gratis-Dreh.</p><p>Danach bewertet jeder für sich: 👍 😐 👎. Die Bewertung des anderen bleibt verdeckt, bis ihr beide bewertet habt. Mit „♥ Das will ich wieder“ könnt ihr euch etwas merken.</p>' +
-    '<h3>🪙 Credits</h3><p>Habt ihr beide eine erlebte Aufgabe bewertet, gibt es 1 Credit. Ist es ein Top-Match, gibt es 3.</p>' +
-    '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie.</p>' +
-    '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile. Ist die Hälfte erlebt, kommen die ältesten nach und nach zurück. Top-Matches sind nach ein paar Wochen von selbst wieder dabei.</p>' +
-    '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht: einen der Vorschläge oder in deinen eigenen Worten (bis 200 Zeichen). Mit „☆ Merken“ landen eigene Texte als Vorschlag oben, nur auf deinem Handy. Auf dem Sperrbildschirm steht nie der Text, nur „Eine kleine Nachricht für dich 💌“. Mit 🌙 ruhen die Walzen für euch beide bis morgen früh, ohne Begründung. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
+    '<h3>🪙 Credits</h3><p>Habt ihr beide eine erlebte Aufgabe bewertet, gibt es 1 Credit. Ist es ein Top-Match, gibt es sogar 3 als Belohnung für ein tolles Erlebnis.</p>' +
+    '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie, um euch auf die tollen Dinge des Lebens konzentrieren zu können. Dann seid ihr sicher, dass das Ergebnis des Spiels euch heute gefallen wird.</p>' +
+    '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile. Ist die Hälfte erlebt, kommen die ältesten nach und nach zurück. Top-Matches sind nach ein paar Wochen von selbst wieder dabei. Wollt ihr eine ruhende Aufgabe früher wieder dabei haben, wischt sie in der Liste nach links und tippt „▶ Freigeben“, oder nutzt den Knopf im Fenster der Aufgabe. Der Filter „💤 Ruht gerade“ zeigt alle ruhenden.</p>' +
+    '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht: einen der Vorschläge oder in deinen eigenen Worten (bis 200 Zeichen). Mit „☆ Merken“ landen eigene Texte als Vorschlag oben, nur auf deinem Handy. Auf dem Sperrbildschirm steht nie der Text, nur „Eine kleine Nachricht für dich 💌“. Mit 🌙 ruhen die Walzen für euch beide, ohne Begründung: bis morgen früh um 6 Uhr oder so lange, wie du einstellst, in Stunden, Tagen, Wochen oder Monaten. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
+    '<h3>📣 Hinweise oben</h3><p>Oben auf den Slots erscheinen kleine Hinweise zum seitlichen Wischen: was auf deine Bestätigung wartet, neue Nachrichten, gemeinsame Wünsche, neue Notizen und noch offene Bewertungen. Ein Tipp führt direkt an die richtige Stelle. Was auf deine Bestätigung wartet, bleibt stehen, bis es erledigt ist. Alles andere verschwindet, sobald du es gesehen hast.</p>' +
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
     '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide. Ein Foto öffnet sich mit einem Tipp groß: Zoomen geht mit zwei Fingern oder Doppeltipp, schließen mit ✕ oben rechts oder einfach wegwischen.</p>' +
     '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
     '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p><p>Bewerten, Notizen und Fotos gehen schon, bevor dein Gegenüber bestätigt hat. Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
-    '<h3>👉 Wischen in der Liste</h3><p>Eine Zeile nach rechts wischen trägt die Aufgabe als erlebt ein, mit Datum. Nach links wischen zeigt „Pausieren“ und „Löschen“. Gelöschte Aufgaben landen im Papierkorb: Dort holt ihr sie mit „Wiederherstellen“ zurück oder löscht sie endgültig. Was im Papierkorb liegt, wird nicht gezogen, und nach 90 Tagen löscht die App es von selbst. Direkt nach dem Pausieren oder Löschen steht in der Meldung kurz „Rückgängig“.</p>' +
+    '<h3>👉 Wischen in der Aufgaben-Liste</h3><p>Eine Zeile nach rechts wischen trägt die Aufgabe als erlebt ein, mit Datum. Nach links wischen zeigt „Pausieren“ und „Löschen“. Gelöschte Aufgaben landen im Papierkorb: Dort holt ihr sie mit „Wiederherstellen“ zurück oder löscht sie endgültig. Was im Papierkorb liegt, wird nicht gezogen, und nach 90 Tagen löscht die App es von selbst. Direkt nach dem Pausieren oder Löschen steht in der Meldung kurz „Rückgängig“.</p>' +
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
-    '<h3>✨ Erlebt durchsuchen</h3><p>Unter „Erlebt“ suchst du nach Text oder Nummer und filterst nach 🌟 Beide 👍, ♥ Wieder gewünscht, Noch nicht bewertet oder 💬 Mit Notizen. Sortieren geht nach neuesten, ältesten, am besten bewerteten oder am häufigsten erlebten Momenten. Unter „Matches“ könnt ihr nach „Lange nicht erlebt“ sortieren, das holt schöne Erinnerungen wieder hoch.</p><h3>🕰 Rückblick</h3><p>Habt ihr heute vor einem Monat oder einem Jahr etwas erlebt, erscheint es oben unter „Erlebt“. Gibt es nichts, bleibt es einfach weg.</p>' +
-    '<h3>✨ Euer Jahr im Rückblick</h3><p>Vom 31. Dezember bis zum 15. Januar lädt die App beim Öffnen zu eurem Jahresrückblick ein. Wart ihr in der Zeit nicht in der App, kommt die Einladung einmal beim nächsten Öffnen. Die Karten wischt ihr seitlich durch. Unter Einstellungen → „Euer Jahr im Rückblick“ könnt ihr jedes Jahr wieder ansehen und ab dem zweiten Jahr zwei Jahre miteinander vergleichen. Am 31.12. um 18 Uhr kommt dazu eine kleine Mitteilung, die ihr unter Mitteilungen abschalten könnt. Drehungen, Jackpots, Spannungs-Walzen, neue Ideen und gemalte Bilder zählt die App seit dem 17.12.2026, alles andere ergibt sich aus euren Momenten.</p>' +
-    '<h3>📅 Datum und Ort ändern</h3><p>Mit dem Schalter „📍 Nicht zu Hause“ merkt ihr euch, wenn ein Moment woanders stattfand. Er zählt auch im Jahresrückblick. Datum und Ort lassen sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum, und „Doch nicht, verklickt“ nimmt den Eintrag gleich wieder zurück. Habt ihr eine Aufgabe mehrmals erlebt, stehen im Fenster der Aufgabe alle Male untereinander, jedes mit Datum, Ort und Bewertung zum Ändern. Im Slot-Ergebnis wischt du im geöffneten Fenster seitlich zur nächsten Option.</p>' +
-    '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert.</p>' +
+    '<h3>✨ Erlebt durchsuchen</h3><p>Unter „Erlebt“ suchst du nach Text oder Nummer und filterst nach 🌟 Beide 👍, ♥ Wieder gewünscht, Noch nicht bewertet oder 💬 Mit Notizen. Sortieren geht nach neuesten, ältesten, am besten bewerteten oder am häufigsten erlebten Momenten. Unter „Matches“ könnt ihr nach „Lange nicht erlebt“ sortieren, das holt schöne Erinnerungen wieder hoch.</p><h3>🕰 Rückblick</h3><p>Habt ihr heute vor einem Monat oder einem Jahr etwas erlebt, erscheint es oben unter „Erlebt“. </p>' +
+    '<h3>✨ Euer Jahr im Rückblick</h3><p>Vom 31. Dezember bis zum 15. Januar lädt die App beim Öffnen zu eurem Jahresrückblick ein. Wart ihr in der Zeit nicht in der App, kommt die Einladung einmal beim nächsten Öffnen. Die Karten wischt ihr seitlich durch. Unter Einstellungen → „Euer Jahr im Rückblick“ könnt ihr jedes Jahr wieder ansehen und ab dem zweiten Jahr zwei Jahre miteinander vergleichen. Am 31.12. um 18 Uhr kommt dazu eine kleine Mitteilung, die ihr unter Mitteilungen abschalten könnt. Habt ihr Orte gesetzt, zeigt eine Karte alle Pinnadeln des Jahres. Die meisten Daten zählt die App seit dem 17.12.2026.</p>' +
+    '<h3>📅 Datum und Ort ändern</h3><p>Mit dem Schalter „📍 Nicht zu Hause“ merkt ihr euch, wenn ein Moment woanders stattfand. Er zählt auch im Jahresrückblick. Datum und Ort lassen sich jederzeit ändern: unter „Erlebt“ auf das Datum mit 📅 tippen. Direkt nach „Haben wir erlebt“ geht es auch mit „ändern“ neben dem Datum, und „Doch nicht, verklickt“ nimmt den Eintrag gleich wieder zurück. Habt ihr eine Aufgabe mehrmals erlebt, stehen im Fenster der Aufgabe alle Male untereinander, jedes mit Datum, Ort und Bewertung zum Ändern. Im Slot-Ergebnis wischt du im geöffneten Fenster seitlich zur nächsten Option.</p><p>Mit „🗺 Ort wählen“ setzt ihr eine Pinnadel auf der Karte: suchen, auf die Karte tippen oder „Mein Standort“. Die Karte kommt von OpenStreetMap. Dorthin gehen nur Kartenausschnitte und eure Suchbegriffe, der gespeicherte Ort selbst ist verschlüsselt.</p>' +
+    '<h3>🎨 Bilder</h3><p>Fehlt ein Bild, beschreibt im Bearbeiten-Fenster unter „Bild-Idee“, was zu sehen sein soll, und tippt „Bild erzeugen“. Zu Google geht nur diese Idee, nie der Aufgabentext. Gefällt euch das Bild, wird es mit „Nehmen“ für euch beide gespeichert. Die Bilderstellung läuft über Google-Gemini.</p>' +
     '<p>Die App speichert alle Bilder verkleinert auf dem Handy, damit sie sofort da sind. Unter Einstellungen → Bilder holt „Alle Bilder jetzt laden“ neue Bilder sofort, „Bilder neu laden“ braucht ihr nur, wenn ein Bild ausgetauscht wurde.</p>' +
     '<h3>🗂 Kategorien</h3><p>Unter Einstellungen → Kategorien legt ihr beliebig viele an, gebt ihnen Symbol und Farbe und sortiert sie. Beim Löschen sagt ihr, wohin die Aufgaben wandern.</p>' +
-    '<h3>🎨 Aussehen</h3><p>Jeder wählt für sein Handy einen Stil: Klassisch, Diner, Comic oder Neon-Motel. Auf Wunsch wechselt die App abends von selbst ins Neon-Motel. Die Farben und kleinen Zeichen im Hintergrund folgen der Jahreszeit.</p>' +
-    '<h3>🔒 Sicherheit</h3><p>Die App ist mit deiner PIN geschützt, auf Wunsch auch mit Face ID, und sperrt sich nach 3 Minuten im Hintergrund. Aufgaben, Notizen und Fotos sind verschlüsselt, nur eure beiden Handys können sie lesen. Mitteilungen auf dem Sperrbildschirm verraten keine Inhalte.</p>' +
-    '<h3>💾 Sicherung</h3><p>Unter Einstellungen → Sicherung lädst du eine Datei mit deinem Stand herunter. Mit „Sicherung einspielen“ auf dem Startbildschirm kommt alles auf ein neues Handy zurück. Fotos liegen nur verschlüsselt beim Server, nicht in der Datei.</p>' +
-    '<h3>🔗 Koppeln</h3><p>„Einladung per Nachricht“ schickt den Link zur App mit einer kurzen Anleitung. Gekoppelt wird dann über Einstellungen → Kopplung: Dort erscheint ein QR-Code, den das andere Handy scannt. Er gilt 10 Minuten und nur einmal.</p>' +
+    '<h3>🎨 Aussehen</h3><p>Jeder wählt für sein Handy einen Stil: Klassisch, Diner, Comic oder Neon-Motel. Auf Wunsch wechselt die App abends von selbst ins Neon-Motel. Die Farben und kleine Zeichen im Hintergrund folgen der Jahreszeit.</p>' +
+    '<h3>🔒 Sicherheit</h3><p>Die App ist mit deiner PIN geschützt, auf Wunsch auch mit Face ID, und sperrt sich nach 3 Minuten im Hintergrund. Aufgaben, Notizen und Fotos sind Ende-zu-Ende verschlüsselt, nur eure beiden Handys können sie lesen. Mitteilungen auf dem Sperrbildschirm verraten keine Inhalte.</p>' +
+    '<h3>💾 Sicherung</h3><p>Unter Einstellungen → Sicherung lädst du eine Datei mit deinem Stand herunter. Mit „Sicherung einspielen“ auf dem Startbildschirm kommt alles auf ein neues Handy zurück. Fotos liegen nur verschlüsselt beim Server, nicht in der Datei. Ich empfehle dir, regelmäßig eine Sicherung zu erstellen und in der Dateien-App (am Besten in iCloud) abzulegen. Solltest du das Handy wechseln oder dieses mal den Geist aufgeben, kann dann der alte Stand schnell und unkompliziert wieder zurück geholt werden.</p>' +
     '<h3>⬆️ Neue Version</h3><p>Gibt es eine neue Version, erscheint oben ein Band. Darauf tippen, und die App lädt neu. Unter Einstellungen könnt ihr mit „Nach neuer Version suchen“ selbst nachsehen.</p></div>';
   hilfeAufbauen(m);
 }
@@ -2936,6 +3031,105 @@ async function geraetOeffnen(o) {
   try { S = d ? await aesDec(SCHLUESSEL, d) : leererStand(); } catch (e) { throw new Error("Die gespeicherten Daten lassen sich nicht öffnen."); }
   migrieren();
 }
+// ---------- Orte auf der Karte (OpenStreetMap über Leaflet, lokal im Repo) ----------
+let KARTE_LADEN = null, ORT = null, JR_ORTE = [];
+function karteLaden() {
+  if (window.L && window.L.map) return Promise.resolve();
+  if (!KARTE_LADEN) KARTE_LADEN = new Promise((ok, nein) => {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "karte/leaflet.css"; document.head.appendChild(l);
+    const sc = document.createElement("script"); sc.src = "karte/leaflet.js"; sc.onload = ok; sc.onerror = () => { KARTE_LADEN = null; nein(new Error("karte")); }; document.head.appendChild(sc);
+  });
+  return KARTE_LADEN;
+}
+function karteNeu(el, opt) {
+  const k = L.map(el, Object.assign({ zoomControl: true }, opt || {}));
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(k);
+  return k;
+}
+function pinIcon(n) { return L.divIcon({ className: "pin", html: '<span>📍</span>' + (n > 1 ? "<b>" + n + "</b>" : ""), iconSize: [30, 34], iconAnchor: [15, 32] }); }
+function ortZeile(e) {
+  return '<div class="ortwahl" id="ow-' + e.id + '">' + (e.geo ? '<span>📍 ' + esc(e.geo.n || "Ort gesetzt") + '</span><button type="button" class="link" onclick="ortWaehlen(\'' + e.id + '\')">ändern</button><button type="button" class="link" onclick="ortEntfernen(\'' + e.id + '\')">entfernen</button>'
+    : '<button type="button" class="link" onclick="ortWaehlen(\'' + e.id + '\')">🗺 Ort auf der Karte wählen</button>') + '</div>';
+}
+function ortAnzeigeNeu(eid) {
+  const e = S.erlebnisse.find(x => x.id === eid), el = $("ow-" + eid); if (e && el) el.outerHTML = ortZeile(e);
+  const cb = document.querySelector("#blatt .schalter.ort input"); if (cb && e) cb.checked = !!e.ort;
+  if (seite() !== "slots") zeichne();
+}
+async function ortWaehlen(eid) {
+  const e = S.erlebnisse.find(x => x.id === eid); if (!e) return;
+  try { await karteLaden(); } catch (x) { toast("Die Karte lässt sich gerade nicht laden.", true); return; }
+  ortZu();
+  const ov = document.createElement("div"); ov.className = "kt"; ov.id = "kt";
+  ov.innerHTML = '<div class="kt-kopf"><div class="suchfeld" style="flex:1"><input type="search" id="ktSuche" class="lsuche" placeholder="Ort suchen, z. B. Hamburg" enterkeyhint="search"><button type="button" class="such-x" aria-label="Suche leeren" onmousedown="event.preventDefault()" onclick="suchLeeren(this);$(\'ktTreffer\').innerHTML=\'\'">✕</button></div><button type="button" class="knopf" onclick="ortSuchen()">Suchen</button></div>' +
+    '<div class="kt-treffer" id="ktTreffer"></div><div class="kt-map" id="ktMap"></div>' +
+    '<div class="kt-fuss"><label class="kt-name"><span>📍</span><input type="text" id="ktName" maxlength="60" placeholder="Auf die Karte tippen, um den Ort zu setzen"></label>' +
+    '<div class="knopfreihe"><button type="button" class="knopf" onclick="ortHier()">◎ Mein Standort</button><button type="button" class="knopf gold" style="flex:1" onclick="ortUebernehmen()">Übernehmen</button></div><button type="button" class="knopf breit" onclick="ortZu()">Abbrechen</button></div>';
+  document.body.appendChild(ov);
+  $("ktSuche").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); ortSuchen(); } });
+  const k = karteNeu($("ktMap")), g = e.geo;
+  ORT = { eid: eid, k: k, pin: null, lat: null, lng: null };
+  if (g) { k.setView([g.lat, g.lng], 12); ortPin(g.lat, g.lng, false); $("ktName").value = g.n || ""; } else k.setView([51.2, 10.4], 5);
+  k.on("click", ev => ortPin(ev.latlng.lat, ev.latlng.lng, true));
+  setTimeout(() => { if (ORT) ORT.k.invalidateSize(); }, 80);
+}
+function ortPin(lat, lng, nameHolen) {
+  if (!ORT) return; ORT.lat = lat; ORT.lng = lng;
+  if (ORT.pin) ORT.pin.setLatLng([lat, lng]); else ORT.pin = L.marker([lat, lng], { icon: pinIcon(1) }).addTo(ORT.k);
+  haptik(8); if (nameHolen) ortNameHolen(lat, lng);
+}
+async function ortNameHolen(lat, lng) {
+  try {
+    const d = await (await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=de&lat=" + lat.toFixed(5) + "&lon=" + lng.toFixed(5))).json(), a = d.address || {};
+    const n = a.city || a.town || a.village || a.municipality || a.county || a.state || d.name || "";
+    if (n && ORT && ORT.lat === lat && $("ktName")) $("ktName").value = (n + (a.country_code && a.country_code !== "de" && a.country ? ", " + a.country : "")).slice(0, 60);
+  } catch (e) {}
+}
+async function ortSuchen() {
+  const q = (($("ktSuche") || {}).value || "").trim(); if (q.length < 2 || !ORT) return;
+  const box = $("ktTreffer"); box.innerHTML = '<p class="hinweis">Suche …</p>';
+  try {
+    const l = await (await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=de&q=" + encodeURIComponent(q))).json();
+    box.innerHTML = l.length ? l.map((x, i) => '<button type="button" data-i="' + i + '">' + esc(x.display_name) + '</button>').join("") : '<p class="hinweis">Nichts gefunden.</p>';
+    box.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const x = l[+b.dataset.i], lat = +x.lat, lng = +x.lon; ORT.k.setView([lat, lng], 12); ortPin(lat, lng, false);
+      $("ktName").value = String(x.name || x.display_name.split(",")[0]).slice(0, 60); box.innerHTML = ""; $("ktSuche").blur();
+    });
+  } catch (e) { box.innerHTML = '<p class="hinweis">Die Suche klappt gerade nicht. Tipp einfach auf die Karte.</p>'; }
+}
+function ortHier() {
+  if (!navigator.geolocation) { toast("Dein Standort ist hier nicht verfügbar."); return; }
+  navigator.geolocation.getCurrentPosition(p => { if (!ORT) return; const lat = p.coords.latitude, lng = p.coords.longitude; ORT.k.setView([lat, lng], 13); ortPin(lat, lng, true); },
+    () => toast("Der Standort ist nicht freigegeben."), { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+}
+function ortUebernehmen() {
+  if (!ORT || ORT.lat === null) { toast("Tipp auf die Karte, um den Ort zu setzen."); return; }
+  const e = S.erlebnisse.find(x => x.id === ORT.eid); if (!e) return ortZu();
+  e.geo = { lat: +ORT.lat.toFixed(5), lng: +ORT.lng.toFixed(5), n: (($("ktName") || {}).value || "").trim().slice(0, 60) };
+  e.ort = "weg"; speichern(); haptik(12);
+  if (online()) recSenden("e", e.id, ePayload(e));
+  const eid = e.id; ortZu(); toast("Ort gespeichert 📍"); ortAnzeigeNeu(eid);
+}
+function ortEntfernen(eid) { const e = S.erlebnisse.find(x => x.id === eid); if (!e) return; delete e.geo; speichern(); if (online()) recSenden("e", e.id, ePayload(e)); ortAnzeigeNeu(eid); }
+function ortZu() { if (ORT && ORT.k) { try { ORT.k.remove(); } catch (e) {} } ORT = null; const ov = $("kt"); if (ov) ov.remove(); }
+// Karte im Jahresrückblick: alle Pinnadeln, der Ausschnitt richtet sich nach euren Orten (Stadt, Land, Europa, Welt)
+function jrOrte(es) {
+  const m = {}; es.filter(e => e.geo).forEach(e => { const k = e.geo.lat.toFixed(2) + "," + e.geo.lng.toFixed(2); (m[k] = m[k] || { lat: e.geo.lat, lng: e.geo.lng, n: e.geo.n || "", z: 0 }).z++; if (!m[k].n && e.geo.n) m[k].n = e.geo.n; });
+  return Object.values(m).sort((a, b) => b.z - a.z);
+}
+function jrKarteZeichnen(el, orte, voll) {
+  const k = karteNeu(el, voll ? {} : { dragging: false, scrollWheelZoom: false, touchZoom: true, doubleClickZoom: true, boxZoom: false, keyboard: false, zoomControl: false });
+  const b = []; orte.forEach(o => { L.marker([o.lat, o.lng], { icon: pinIcon(o.z) }).addTo(k).bindTooltip(esc(o.n || "") + (o.z > 1 ? " · " + o.z + "×" : ""), { direction: "top", offset: [0, -28] }); b.push([o.lat, o.lng]); });
+  if (b.length === 1) k.setView(b[0], 10); else k.fitBounds(b, { padding: [36, 36], maxZoom: 11 });
+  setTimeout(() => k.invalidateSize(), 80);
+  return k;
+}
+async function jrKarteGross() {
+  try { await karteLaden(); } catch (x) { toast("Die Karte lässt sich gerade nicht laden.", true); return; }
+  ortZu(); const ov = document.createElement("div"); ov.className = "kt"; ov.id = "kt"; ov.style.zIndex = 330;
+  ov.innerHTML = '<div class="kt-map" id="ktMap"></div><div class="kt-fuss"><button type="button" class="knopf breit" onclick="ortZu()">Schließen</button></div>';
+  document.body.appendChild(ov); ORT = { k: jrKarteZeichnen($("ktMap"), JR_ORTE, true), lat: null };
+}
 // ---------- Euer Jahr im Rückblick ----------
 // Zählt Drehungen & Co. pro Jahr. Online gilt die Zahl des Workers (kommt mit dem Abgleich), offline (TEST) die eigene.
 function zaehlLokal(art, wer) {
@@ -2973,7 +3167,7 @@ function jrDaten(y) {
   d.haeufig = maxA > 1 ? { n: maxA, ids: Object.keys(proA).filter(k => proA[k] === maxA) } : null;
   const kz = {}; es.forEach(e => katsVon(aufgabe(e.aufgabe)).forEach(k => { kz[k] = (kz[k] || 0) + 1; }));
   d.kats = Object.keys(kz).filter(k => S.kategorien.some(x => x.id === k)).map(k => ({ k: kat(k), n: kz[k] })).sort((a, b) => b.n - a.n);
-  d.weg = es.filter(e => e.ort === "weg").length;
+  d.weg = es.filter(e => e.ort === "weg").length; d.orte = jrOrte(es);
   const ersteKat = {}; alleErl.forEach(e => katsVon(aufgabe(e.aufgabe)).forEach(k => { if (!(k in ersteKat)) ersteKat[k] = jahrVon(e.am); }));
   d.neueKats = Object.keys(ersteKat).filter(k => ersteKat[k] === y && S.kategorien.some(x => x.id === k)).map(kat);
   const bw = es.map(e => ({ e: e, b: bewVon(e.id) })).filter(x => x.b.A !== undefined && x.b.B !== undefined);
@@ -3013,6 +3207,7 @@ function jrKarten(d) {
       (d.jz ? '<p>Eure Jahreszeit: <b>' + undListe(d.jz.keys.map(k => JZEITEN[k][0] + " " + JZEITEN[k][1])) + '</b></p>' : "") +
       (d.weg ? '<p>📍 <b>' + Z(d.weg) + '</b> ' + (d.weg === 1 ? "Moment fand" : "Momente fanden") + ' nicht zu Hause statt.</p>' : "") +
       (d.haeufig ? '<p class="jr-klein" style="margin-top:18px">Am häufigsten erlebt · ' + d.haeufig.n + '×</p>' + kacheln(d.haeufig.ids.slice(0, 3)) + (d.haeufig.ids.length > 3 ? '<p class="jr-hinweis">und ' + (d.haeufig.ids.length - 3) + ' weitere genauso oft</p>' : "") : ""));
+    if (d.orte.length) K.push('<p class="jr-klein">Eure Orte</p><div class="jr-map"></div><p>' + (d.orte.length === 1 ? "Ein Ort" : Z(d.orte.length) + " Orte") + (d.orte[0].z > 1 && d.orte[0].n ? ', am häufigsten: <b>' + esc(d.orte[0].n) + '</b>' : d.orte.some(o => o.n) ? ': <b>' + undListe(d.orte.filter(o => o.n).slice(0, 3).map(o => esc(o.n))) + '</b>' + (d.orte.filter(o => o.n).length > 3 ? " und mehr" : "") : "") + '</p><button type="button" class="link" onclick="jrKarteGross()">⤢ Größer ansehen</button>');
     if (d.kats.length) {
       const max = d.kats[0].n, lieb = d.kats.filter(x => x.n === max).map(x => x.k.zeichen + " " + esc(x.k.name));
       K.push('<p class="jr-klein">Eure Kategorien</p><h3>' + (lieb.length > 1 ? "Gleich beliebt: " : "Am liebsten: ") + undListe(lieb) + '</h3>' +
@@ -3047,7 +3242,7 @@ function zahlenHoch(el) {
   });
 }
 function jrZeigen(y) {
-  y = +y; const hz = new Date(NOW()); if (hz.getFullYear() > y || (hz.getMonth() === 11 && hz.getDate() === 31)) lsSet(P + "jr-gesehen-" + y, Date.now());   // ein Blick vorab zählt nicht als gesehen
+  y = +y; JR_ORTE = jrDaten(y).orte; const hz = new Date(NOW()); if (hz.getFullYear() > y || (hz.getMonth() === 11 && hz.getDate() === 31)) lsSet(P + "jr-gesehen-" + y, Date.now());   // ein Blick vorab zählt nicht als gesehen
   const K = jrKarten(jrDaten(y));
   let ov = $("jr"); if (!ov) { document.body.insertAdjacentHTML("beforeend", '<div id="jr" class="jr" role="dialog" aria-label="Euer Jahr im Rückblick"></div>'); ov = $("jr"); }
   ov.innerHTML = '<button type="button" class="jr-zu" onclick="jrZu()" aria-label="Schließen">✕</button><div class="jr-band" id="jrBand">' + K.map((h, i) => '<section class="jr-karte" data-i="' + i + '"><div class="jr-inhalt">' + h + '</div></section>').join("") + '</div>' +
@@ -3060,13 +3255,14 @@ function jrZeigen(y) {
     const sec = band.children[i];
     if (!sec.classList.contains("da")) {
       sec.classList.add("da"); zahlenHoch(sec);
+      const mp = sec.querySelector(".jr-map"); if (mp && !mp.dataset.an) { mp.dataset.an = 1; karteLaden().then(() => jrKarteZeichnen(mp, JR_ORTE, false)).catch(() => { mp.outerHTML = '<p class="jr-hinweis">Die Karte lässt sich gerade nicht laden.</p>'; }); }
       if (sec.querySelector(".jr-jackpot")) ton("jackpot"); else if (i === K.length - 1) { ton("einig"); konfetti(); } else if (i) ton("klack");
     }
   };
   band.addEventListener("scroll", () => zeig(Math.round(band.scrollLeft / Math.max(1, band.clientWidth))), { passive: true });
   setTimeout(() => { zeig(0); ton("muenze"); konfetti(); }, 60);
 }
-function jrZu() { const ov = $("jr"); if (ov) { ov.classList.remove("an"); ov.innerHTML = ""; } document.documentElement.style.overflow = ""; zeichne(); }
+function jrZu() { ortZu(); const ov = $("jr"); if (ov) { ov.classList.remove("an"); ov.innerHTML = ""; } document.documentElement.style.overflow = ""; zeichne(); }
 // Einladung: vom 31.12. bis 15.1.; wer in der Zeit nicht in der App war, bekommt sie einmal beim nächsten Öffnen (bis Ende März)
 function jrFaellig() {
   const h = new Date(NOW()), m = h.getMonth(), t = h.getDate(), y = m === 11 && t === 31 ? h.getFullYear() : h.getFullYear() - 1;
@@ -3093,7 +3289,7 @@ function jrVergleich(a, b) {
   const n = x => x || 0, lieb = d => d.kats.length ? d.kats[0].k.zeichen : "–";
   blatt('<h3>✨ ' + a + ' und ' + b + '</h3><table class="jr-vgl"><thead><tr><th></th><th>' + a + '</th><th>' + b + '</th></tr></thead><tbody>' +
     r("Gemeinsame Momente", d => d.n) + r("Im Schnitt pro Monat", d => zahlD(d.proMonat, 1)) + r("Verschiedene Aufgaben", d => d.versch) + r("Zum ersten Mal erlebt", d => d.erst) +
-    r("Lieblingskategorie", lieb) + r("🌟 Neue Top-Matches", d => d.top) + r("💛 Neue Matches", d => d.match) + r("Gleich bewertet", d => d.bewertet ? d.einig + " von " + d.bewertet : "–") + r("♥ Wieder gewünscht", d => d.herz) + r("📍 Nicht zu Hause", d => d.weg) +
+    r("Lieblingskategorie", lieb) + r("🌟 Neue Top-Matches", d => d.top) + r("💛 Neue Matches", d => d.match) + r("Gleich bewertet", d => d.bewertet ? d.einig + " von " + d.bewertet : "–") + r("♥ Wieder gewünscht", d => d.herz) + r("📍 Nicht zu Hause", d => d.weg) + r("🗺 Orte", d => d.orte.length) +
     r("🤫 " + esc(name("A")) + " allein gedreht", d => n((d.z.dreh || {}).A)) + r("🤫 " + esc(name("B")) + " allein gedreht", d => n((d.z.dreh || {}).B)) + r("👀 Gemeinsam gedreht", d => n((d.z.gdreh || {}).A) + n((d.z.gdreh || {}).B)) +
     r("Jackpots", d => n(d.z.jackpot)) + r("Spannungs-Walzen", d => n(d.z.spannung)) + r("Neue Ideen", d => n(d.z.neu)) + r("Gemalte Bilder", d => n(d.z.bilder)) + r("💬 Notizen", d => d.notizen) + r("📷 Fotos", d => d.fotos) +
     '</tbody></table><p class="hinweis">Drehungen, Jackpots, Spannung, Ideen und Bilder zählt die App seit dem 17.12.2026.</p><button type="button" class="knopf breit" onclick="blattZu()">Schließen</button>');
@@ -3250,7 +3446,7 @@ async function recsAnwenden(recs) {
       if (a.papierkorb) { if (i >= 0) liste.splice(i, 1); S.korb.push(a); delete ENTWURF[r.id]; }   // liegt im Papierkorb
       else if (i >= 0) liste[i] = a; else liste.push(a);
     }
-    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, ca: d.ca || undefined, ort: d.ort || undefined, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
+    else { const alt = i >= 0 ? liste[i] : null, e = { id: r.id, aufgabe: d.aufgabe, am: d.am, ca: d.ca || undefined, ort: d.ort || undefined, geo: d.geo || undefined, von: r.von, v: r.v, wieder: alt ? alt.wieder || {} : {}, belohnt: alt ? !!alt.belohnt : false, best: alt && alt.best ? alt.best : { [r.von]: true } }; if (i >= 0) liste[i] = e; else liste.push(e); }
   }
   S.naechsteNr = Math.max(S.naechsteNr || 1, 1, ...S.aufgaben.concat(S.korb || []).map(a => (a.nr || 0) + 1));
 }

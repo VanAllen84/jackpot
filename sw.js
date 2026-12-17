@@ -1,6 +1,6 @@
 /* Jackpot für uns: Offline-Speicher. Bei jeder Änderung VERSION hochzählen. */
-const VERSION = "v33";
-const KERN = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "app-config.js", "schriften/pacifico.woff2", "schriften/bangers.woff2", "qr.js"];
+const VERSION = "v34";
+const KERN = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "app-config.js", "schriften/pacifico.woff2", "schriften/bangers.woff2", "qr.js", "karte/leaflet.js", "karte/leaflet.css"];
 
 self.addEventListener("install", function (e) {
   // Kein automatisches Übernehmen: die App zeigt "Neue Version verfügbar" und übernimmt erst nach dem Tippen
