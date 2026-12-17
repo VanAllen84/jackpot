@@ -660,7 +660,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 28 · Nicht zu Hause";
+const APP_STAND = "Grundgerüst 29 · Eigene Nachricht";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -1189,7 +1189,7 @@ function slotsSeite(m) {
   if (G) liveStart();
   let h = "";
   const st = S.stimmung;
-  if (st && st.von !== ich && S.lokal.gesehen["st-" + ich] !== st.ts) h += '<div class="banner" onclick="stimmungGesehen()"><span style="font-size:1.6rem">💌</span><div>' + esc(st.text) + '<small>' + esc(name(st.von)) + ' · ' + datumZeit(st.ts) + ' · tippen zum Schließen</small></div></div>';
+  if (st && st.von !== ich && S.lokal.gesehen["st-" + ich] !== st.ts) h += '<div class="banner" onclick="stimmungGesehen()"><span style="font-size:1.6rem">💌</span><div>' + esc(st.text).replace(/\n/g, "<br>") + '<small>' + esc(name(st.von)) + ' · ' + datumZeit(st.ts) + ' · tippen zum Schließen</small></div></div>';
   if (wunschNeu().length) h += '<div class="banner" onclick="wunschNeu().forEach(a=>wunschGesehen(a.id));MF=\'_wunsch\';location.hash=\'#matches\'"><span style="font-size:1.6rem">👀</span><div>Ihr seid euch bei etwas einig …<small>Tippen zum Ansehen</small></div></div>';
   if (S.erlebnisse.some(e => !bestaetigt(e) && !(e.best && e.best[ich]) && aufgabe(e.aufgabe))) h += '<div class="banner" style="border-color:rgba(212,175,55,.6);background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(120,40,90,.15))" onclick="location.hash=\'#erlebt\'"><span style="font-size:1.6rem">💛</span><div>' + esc(name(partnerP())) + ' sagt, ihr habt etwas erlebt.<small>Tippen zum Bestätigen</small></div></div>';
   {
@@ -2125,10 +2125,15 @@ async function repoSichern() {
 function stimmungBlatt() {
   blatt('<h3>In Stimmung</h3><p class="hinweis" style="margin:0 0 10px">' + esc(name(partnerP())) + ' bekommt eine Mitteilung. Such dir einen Text aus.</p><div class="stimmungsliste">' +
     STIMMUNG.map((t, i) => '<button type="button" onclick="stimmungSenden(' + i + ')">' + esc(t) + '</button>').join("") + '<button type="button" onclick="stimmungSenden(-1)">🎲 Überrasch mich</button></div>' +
+    '<label class="feld" for="stEigen">Oder in deinen eigenen Worten</label><textarea id="stEigen" maxlength="200" placeholder="Was möchtest du sagen?" style="min-height:64px" oninput="$(\'stZahl\').textContent=this.value.length+\' / 200\'"></textarea>' +
+    '<div class="knopfreihe" style="align-items:center"><small id="stZahl" class="hinweis" style="flex:1;margin:0">0 / 200</small><button type="button" class="knopf gold" onclick="stimmungSenden(-2)">Senden 💌</button></div>' +
+    '<p class="hinweis">Auf dem Sperrbildschirm steht nur „Eine kleine Nachricht für dich 💌“. Den Text sieht ' + esc(name(partnerP())) + ' erst in der App, verschlüsselt wie alles andere.</p>' +
     '<button type="button" class="knopf breit" onclick="blattZu()">Doch nicht</button>');
 }
 function stimmungSenden(i) {
-  const text = STIMMUNG[i >= 0 ? i : zufall(STIMMUNG.length)];
+  let text;
+  if (i === -2) { text = (($("stEigen") || {}).value || "").trim().slice(0, 200); if (!text) { toast("Schreib zuerst ein paar Worte."); return; } }
+  else text = STIMMUNG[i >= 0 ? i : zufall(STIMMUNG.length)];
   S.stimmung = { von: ichP(), text: text, ts: NOW() }; speichern(); blattZu(); haptik(20);
   if (!online()) { toast(TEST ? "Gesendet 💌 (ohne Worker nur simuliert: Ansicht wechseln, um sie zu sehen)" : "Gesendet 💌"); return; }
   aesEnc(SCHLUESSEL, { text: text }).then(enc => api("stimmung", { enc: enc })).then(() => toast("Gesendet 💌")).catch(() => toast("Konnte gerade nicht gesendet werden. Bitte gleich noch einmal.", true));
@@ -2521,7 +2526,7 @@ function hilfeSeite(m) {
     '<h3>🪙 Credits</h3><p>Habt ihr beide eine erlebte Aufgabe bewertet, gibt es 1 Credit. Ist es ein Top-Match, gibt es 3.</p>' +
     '<h3>💛 Matches</h3><p><b>Top-Match:</b> beide 👍. <b>Match:</b> einer 👍, einer 😐. Zeigt eine Walze ein Top-Match, leuchtet der Rahmen gold. Ab 5 Top-Matches gibt es sie als eigene Kategorie.</p>' +
     '<h3>🔁 Wiederholung</h3><p>Erlebte Aufgaben ruhen eine Weile. Ist die Hälfte erlebt, kommen die ältesten nach und nach zurück. Top-Matches sind nach ein paar Wochen von selbst wieder dabei.</p>' +
-    '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht. Mit 🌙 ruhen die Walzen für euch beide bis morgen früh, ohne Begründung. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
+    '<h3>🔥 In Stimmung · 🌙 Heute nicht</h3><p>Mit 🔥 schickst du deinem Gegenüber eine kleine Nachricht: einen der Vorschläge oder in deinen eigenen Worten (bis 200 Zeichen). Auf dem Sperrbildschirm steht nie der Text, nur „Eine kleine Nachricht für dich 💌“. Mit 🌙 ruhen die Walzen für euch beide bis morgen früh, ohne Begründung. Wer die Pause gesetzt hat, kann sie aufheben.</p>' +
     '<h3>🤫 Reizt mich · 👀 Gemeinsame Wünsche</h3><p>Auf jeder Aufgabe kannst du still „Reizt mich“ markieren. Das sieht nur du. Habt ihr beide dieselbe markiert, zeigt die App sie euch als gemeinsamen Wunsch. Ihr findet sie unter Matches, im Filter und als eigene Auswahl in den Slots.</p>' +
     '<h3>💬 Notizen</h3><p>Zu allem, was ihr erlebt habt, könnt ihr euch Notizen und Fotos schreiben. Sie sind verschlüsselt und nur für euch beide.</p>' +
     '<h3>⭐ Auswahl speichern</h3><p>Eine Kombination aus Kategorien könnt ihr oben in der Auswahl unter einem Namen speichern und später mit einem Tipp wieder laden.</p>' +
