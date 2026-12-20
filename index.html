@@ -879,7 +879,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 48 · Ruhezeiten eingeben";
+const APP_STAND = "Grundgerüst 49 · Entwürfe nur bei Änderung";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -3297,7 +3297,14 @@ function blatt(html) {
   };
   document.addEventListener("touchend", ende); document.addEventListener("touchcancel", ende);
 })();
-function blattZu() { $("blattOv").classList.remove("an"); NOTIZ_EDIT = null; DETNAV = null; ZURUECK = null; }
+function blattZu() { $("blattOv").classList.remove("an"); NOTIZ_EDIT = null; DETNAV = null; ZURUECK = null; entwurfAufraeumen(); }
+// Nur angesehene Aufgaben (nichts geändert) und leere neue Aufgaben nicht als Entwurf behalten
+function entwurfAufraeumen() {
+  let weg = false;
+  Object.keys(ENTWURF).forEach(id => { const a = aufgabe(id), d = ENTWURF[id];
+    if (a ? entwurfGleich(a, d) : !(d.text || "").trim()) { delete ENTWURF[id]; weg = true; } });
+  if (weg && typeof entwurfLeiste === "function") try { entwurfLeiste(); } catch (e) {}
+}
 
 // ================= Sperre, Einrichtung, PIN =================
 let PIN_EIN = "", PIN_MODUS = "", PIN_ERST = "", PIN_BUSY = false, SETUP_NAME = "", SETUP_CODE = "", SETUP_BEIDE = false, KOPPELN = false, KOPPEL_CODE = "";
