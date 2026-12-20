@@ -536,6 +536,18 @@ textarea { min-height:120px; resize:vertical; line-height:1.5; }
 .entwurf.an { display:block; }
 .entwurf-in { max-width:520px; margin:0 auto; display:flex; gap:8px; align-items:center; }
 .entwurf-in .knopf.gold { flex:1; }
+.entwurf-in .knopf { padding-left:12px; padding-right:12px; }
+/* v50: Änderungs-Übersicht */
+.aend { border:1px solid var(--linie); border-radius:14px; padding:10px 12px; margin:0 0 10px; background:var(--flaeche); }
+.aend-kopf { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:.82rem; color:var(--leise); }
+.aend-kopf b { color:var(--gold2); font-size:.9rem; }
+.aend-kopf .neu { color:#7bdcb5; } .aend-kopf .weg { color:#ff8a8a; }
+.aend-z { font-size:.86rem; margin:4px 0; line-height:1.45; }
+.aend-z > span { color:var(--leise); font-size:.76rem; display:block; }
+.aend-z del { color:#ff9c9c; background:rgba(255,80,80,.14); text-decoration:line-through; border-radius:3px; }
+.aend-z ins { color:#9df0c8; background:rgba(60,200,140,.16); text-decoration:none; border-radius:3px; }
+.aend-knoepfe { display:flex; gap:6px; margin-top:8px; }
+.aend-knoepfe .knopf { flex:1; padding:7px 4px; font-size:.82rem; }
 body.hatentwurf { padding-bottom:calc(var(--nh) + 90px); }
 
 /* Blatt (Bottom Sheet) */
@@ -857,7 +869,8 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 
 <div class="entwurf" id="entwurfLeiste"><div class="entwurf-in">
   <button type="button" class="knopf" onclick="entwurfVerwerfen()">Verwerfen</button>
-  <button type="button" class="knopf gold" id="entwurfKnopf" onclick="alleSpeichern()">Änderungen für alle speichern</button>
+  <button type="button" class="knopf" onclick="aenderungenBlatt()" aria-label="Änderungen ansehen">Ansehen</button>
+  <button type="button" class="knopf gold" id="entwurfKnopf" onclick="speichernKnopf()">Änderungen für alle speichern</button>
 </div></div>
 
 <nav class="leiste"><div class="leiste-in">
@@ -879,7 +892,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 49 · Entwürfe nur bei Änderung";
+const APP_STAND = "Grundgerüst 50 · Änderungs-Übersicht";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -2573,6 +2586,48 @@ function entwurfLeiste() {
 }
 function entwurfVerwerfen() { if (!confirm("Alle noch nicht gespeicherten Änderungen verwerfen?")) return; ENTWURF = {}; zeichne(); }
 function aufgabeInhalt(a) { return { nr: a.nr, text: a.text, kats: katsVon(a), jz: a.jz, bild: a.bild, pausiert: !!a.pausiert, reaktiviert: a.reaktiviert || 0, bildIdee: a.bildIdee || "", papierkorb: a.papierkorb || 0, frei: a.frei || 0, dauer: a.dauer || "", termin: a.termin || null }; }
+
+// ===== v50: Änderungs-Übersicht vor dem Speichern =====
+function uebersichtAn() { return lsGet(P + "aendUebersicht", "") === "1"; }
+function uebersichtSetzen(an) { lsSet(P + "aendUebersicht", an ? "1" : ""); }
+function speichernKnopf() { if (uebersichtAn()) aenderungenBlatt(); else alleSpeichern(); }
+function wortDiff(a, b) {   // einfache Wort-Gegenüberstellung: <del> entfernt, <ins> neu
+  const x = String(a || "").split(/(\s+)/), y = String(b || "").split(/(\s+)/), n = x.length, m = y.length;
+  if (n * m > 250000) return '<del>' + esc(a) + '</del> <ins>' + esc(b) + '</ins>';
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, h = "";
+  while (i < n && j < m) { if (x[i] === y[j]) { h += esc(x[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) { h += '<del>' + esc(x[i]) + '</del>'; i++; } else { h += '<ins>' + esc(y[j]) + '</ins>'; j++; } }
+  while (i < n) h += '<del>' + esc(x[i++]) + '</del>'; while (j < m) h += '<ins>' + esc(y[j++]) + '</ins>';
+  return h;
+}
+function aenderungenVon(a, d) {   // [Bezeichnung, HTML]
+  const z = [], jz = o => JZ.filter((_, i) => o.jz && o.jz[i]).map(x => x[1]).join(", ") || "keine", dn = o => (DAUER.find(x => x[0] === dauerVon(o)) || ["", "", ""])[2];
+  const vgl = (lab, alt, neu) => { if (alt !== neu) z.push([lab, '<del>' + esc(alt) + '</del> → <ins>' + esc(neu) + '</ins>']); };
+  if (a.text !== d.text) z.push(["Text", wortDiff(a.text, d.text)]);
+  vgl("Kategorien", katNamen(a), katNamen(d)); vgl("Jahreszeiten", jz(a), jz(d)); vgl("Dauer", dn(a), dn(d));
+  vgl("Bild", String(a.bild || "–"), String(d.bild || "–")); vgl("Bild-Idee", a.bildIdee || "–", d.bildIdee || "–");
+  vgl("Status", a.pausiert ? "Pausiert" : "Aktiv", d.pausiert ? "Pausiert" : "Aktiv");
+  if ((a.reaktiviert || 0) !== (d.reaktiviert || 0)) z.push(["No-Go", d.reaktiviert ? '<ins>wieder in die Walzen geholt</ins>' : '<del>wieder ausgeschlossen</del>']);
+  return z;
+}
+function aenderungenBlatt() {
+  entwurfAufraeumenLeise();
+  const ids = Object.keys(ENTWURF); if (!ids.length) { blattZu(); zeichne(); return; }
+  const karten = ids.map(id => {
+    const d = ENTWURF[id], a = aufgabe(id), nr = "#" + (d.nr || (a && a.nr) || "");
+    let art, inhalt;
+    if (d._loeschen) { art = '<span class="weg">wird gelöscht</span>'; inhalt = '<div class="aend-z"><del>' + esc((a || d).text) + '</del></div>'; }
+    else if (!a) { art = '<span class="neu">neu</span>'; inhalt = '<div class="aend-z"><span>Text</span>' + (String(d.text || "").trim() ? '<ins>' + esc(d.text) + '</ins>' : '<i>ohne Text, wird nicht übernommen</i>') + '</div><div class="aend-z"><span>Kategorien</span>' + esc(katNamen(d)) + '</div>'; }
+    else { art = "geändert"; inhalt = aenderungenVon(a, d).map(x => '<div class="aend-z"><span>' + x[0] + '</span>' + x[1] + '</div>').join("") || '<div class="aend-z"><i>keine Änderung</i></div>'; }
+    return '<div class="aend"><div class="aend-kopf"><b>' + nr + '</b>' + art + '</div>' + inhalt + '<div class="aend-knoepfe"><button type="button" class="knopf" onclick="bearbeiten(\'' + id + '\')">✎ Bearbeiten</button><button type="button" class="knopf" onclick="aenderungVerwerfen(\'' + id + '\')">Verwerfen</button></div></div>';
+  }).join("");
+  blatt('<h3>Deine Änderungen</h3><p class="hinweis" style="margin-top:0">' + ids.length + (ids.length === 1 ? " Aufgabe" : " Aufgaben") + ' mit Änderungen. Rot ist entfernt, grün ist neu.</p>' + karten +
+    '<button type="button" class="knopf gold breit" onclick="blattZu();alleSpeichern()">Alle für euch beide speichern</button>' +
+    '<label class="schalter" style="margin-top:12px"><span class="sw"><input type="checkbox"' + (uebersichtAn() ? " checked" : "") + ' onchange="uebersichtSetzen(this.checked)"><i></i></span>Vor dem Speichern immer diese Übersicht zeigen</label>');
+}
+function aenderungVerwerfen(id) { delete ENTWURF[id]; entwurfLeiste(); if (Object.keys(ENTWURF).length) aenderungenBlatt(); else { blattZu(); zeichne(); toast("Keine Änderungen mehr offen."); } }
+function entwurfAufraeumenLeise() { Object.keys(ENTWURF).forEach(id => { const a = aufgabe(id), d = ENTWURF[id]; if (!d._loeschen && (a ? entwurfGleich(a, d) : !(d.text || "").trim())) delete ENTWURF[id]; }); }
 let SPEICHERT = false;
 async function alleSpeichern() {
   if (SPEICHERT) return; SPEICHERT = true;
@@ -3246,6 +3301,7 @@ function hilfeSeite(m) {
     '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p><p>Bewerten, Notizen und Fotos gehen schon, bevor dein Gegenüber bestätigt hat. Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
     '<h3>👉 Wischen in der Aufgaben-Liste</h3><p>Eine Zeile nach rechts wischen trägt die Aufgabe als erlebt ein, mit Datum. Nach links wischen zeigt „Pausieren“ und „Löschen“. Gelöschte Aufgaben landen im Papierkorb: Dort holt ihr sie mit „Wiederherstellen“ zurück oder löscht sie endgültig. Was im Papierkorb liegt, wird nicht gezogen, und nach 90 Tagen löscht die App es von selbst. Direkt nach dem Pausieren oder Löschen steht in der Meldung kurz „Rückgängig“.</p>' +
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
+    '<h3>👀 Änderungen ansehen</h3><p>Hast du Aufgaben geändert, zeigt „Ansehen“ in der Leiste unten alle Änderungen vor dem Speichern: Rot ist entfernt, grün ist neu. Einzelne Änderungen kannst du dort verwerfen oder weiter bearbeiten. Wer mag, schaltet ein, dass diese Übersicht vor jedem Speichern kommt.</p>' +
     '<h3>🎛 Heute eher …</h3><p>Über den Walzen klappt ihr aus, wonach euch heute ist: ⚡ Kurz, 🌙 Ein Abend oder 🗓 Etwas Besonderes. Die Walzen ziehen dann nur passende Aufgaben. Die Dauer jeder Aufgabe stellt ihr im Bearbeiten-Fenster ein. Die Kategorien findet ihr im selben Balken.</p>' +
     '<h3>🗓 Vormerken</h3><p>Im Detail einer Aufgabe merkt ihr sie für einen Tag vor, auf Wunsch mit Uhrzeit. Auf der Startseite zählt dann eine kleine Karte die Nächte herunter. „In den Kalender“ legt einen neutralen Termin an. Geheim vorgemerkt sieht der andere nur, dass etwas geplant ist. Verstreicht der Tag, verschwindet die Vormerkung still.</p>' +
     '<h3>🎉 Freigeschaltete Animationen</h3><p>Zu Weihnachten, Silvester, Ostern, Valentinstag, Halloween, an euren eigenen Tagen und bei runden Erlebnis-Zahlen zeigt die App beim Öffnen eine kleine Animation. Wer sie bis zum Ende ansieht, schaltet sie frei und kann sie unter Einstellungen jederzeit wieder ansehen. An Weihnachten und Ostern steckt beim ersten Ansehen 1 Credit für jeden von euch darin, an einem Geburtstag sind es 3. Eure Tage (Geburtstage, Kennenlerntag …) trägt ein, wer die App eingerichtet hat.</p>' +
@@ -3302,7 +3358,7 @@ function blattZu() { $("blattOv").classList.remove("an"); NOTIZ_EDIT = null; DET
 function entwurfAufraeumen() {
   let weg = false;
   Object.keys(ENTWURF).forEach(id => { const a = aufgabe(id), d = ENTWURF[id];
-    if (a ? entwurfGleich(a, d) : !(d.text || "").trim()) { delete ENTWURF[id]; weg = true; } });
+    if (!d._loeschen && (a ? entwurfGleich(a, d) : !(d.text || "").trim())) { delete ENTWURF[id]; weg = true; } });
   if (weg && typeof entwurfLeiste === "function") try { entwurfLeiste(); } catch (e) {}
 }
 
