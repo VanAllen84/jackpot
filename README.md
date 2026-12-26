@@ -1,94 +1,98 @@
-# Jackpot für uns
+# jackpot-worker
 
-Private Web-App (PWA) für zwei Personen. Sie läuft über GitHub Pages und wird auf dem iPhone über Safari zum Home-Bildschirm hinzugefügt. Alle persönlichen Inhalte (Aufgaben, Erlebnisse, Bewertungen, Notizen, Fotos) sind Ende-zu-Ende verschlüsselt. In diesem Repo liegt nichts davon lesbar.
+Cloudflare Worker für „Jackpot für uns“. Er gleicht die Daten zwischen den beiden Handys ab, verschickt Mitteilungen, hält die Live-Verbindung im gemeinsamen Modus, schreibt Dateien ins App-Repo und lässt auf Wunsch Bilder bei Google malen.
 
-Dieses Repo gibt es zweimal mit gleichem Aufbau:
+Der Worker sieht **nur verschlüsselte Inhalte**. Lesbar ist für ihn ausschließlich, was die App bewusst unverschlüsselt schickt: die Bild-Idee für Google und die Bilddateien.
 
-| Repo | Zweck | `app-config.js` |
-|---|---|---|
-| `jackpot-test` | TEST: neue Versionen zuerst hier ausprobieren | `umgebung: "test"` |
-| `jackpot` | LIVE: die App, die ihr benutzt | `umgebung: "live"` |
-
-Beide nutzen denselben Cloudflare-Worker, haben aber getrennte Daten. Ein TEST-Paar und ein LIVE-Paar wissen nichts voneinander.
+TEST und LIVE nutzen **denselben** Worker. Jedes Paar bekommt ein eigenes Durable Object.
 
 ---
 
 ## Dateien
 
-| Datei / Ordner | Inhalt | Hinweis |
+| Datei | Inhalt |
+|---|---|
+| `worker.js` | der Worker samt Durable Object `Paar` |
+| `wrangler.toml` | Name `jackpot-worker`, Durable Object, `keep_vars = true` (die Einstellungen aus dem Dashboard bleiben beim Deploy erhalten), `workers_dev = true` |
+
+Deploy: Cloudflare baut automatisch aus diesem Repo (Workers Builds). Nach einem Commit erscheint unter **Workers & Pages → jackpot-worker → Deployments** ein neuer Eintrag. Ist der Build rot, zeigt der Build-Log den Grund.
+
+---
+
+## Einstellungen (Cloudflare → jackpot-worker → Settings → Variables and Secrets)
+
+Secrets sind nach dem Speichern nicht mehr lesbar. Ändern heißt: neu setzen. Nach jeder Änderung **Deploy** drücken.
+
+### Pflicht
+
+| Name | Typ | Inhalt |
 |---|---|---|
-| `index.html` | die ganze App | Stand steht unten in der App unter Einstellungen („Grundgerüst …“) |
-| `sw.js` | Service Worker (Offline-Speicher, Update-Hinweis) | **Bei jeder Änderung `VERSION` hochzählen**, sonst bekommen die Handys die neue Version nicht |
-| `app-config.js` | Umgebung, Worker-Adresse, Repo-Name | keine Geheimnisse, aber pro Repo verschieden |
-| `manifest.json` | App-Name „Jackpot“, Farben, Symbole, Schnellstart (Drehen, Neue Aufgabe, Erlebt; nur Android) | |
-| `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App-Symbol | iOS übernimmt ein neues Symbol erst beim nächsten Hinzufügen zum Home-Bildschirm |
-| `schriften/` | `pacifico.woff2`, `bangers.woff2` (SIL Open Font License) | für die Stile Diner, Comic, Neon |
-| `qr.js` | QR-Code erzeugen und lesen (qrcode-generator, MIT · jsQR, Apache-2.0) | wird nur beim Koppeln geladen |
-| `symbole/erotik/*.webp` | 30 Erotik-Gimmicks (Symbolauswahl, Osterei) | werden beim ersten Anzeigen zwischengespeichert |
-| `symbole/fest/*.webp` | 30 Motive für die Feiertags-Animationen | werden beim ersten Abspielen zwischengespeichert |
-| `symbole/*.webp` | 108 freigestellte Symbole (Kategorien, Bewertungen, Einstellungen …) | werden beim ersten Anzeigen zwischengespeichert |
-| `karte/leaflet.js`, `karte/leaflet.css`, `karte/LEAFLET-LICENSE.txt` | Karten für Orte und Jahresrückblick (Leaflet 1.9.4, BSD-2) | Kartenbilder und Ortssuche kommen von OpenStreetMap |
-| `robots.txt` | Bittet Suchmaschinen, nichts zu erfassen | dazu `noindex` in `index.html` |
-| `bilder/` | ein Bild pro Aufgabe: `NNN.jpg` (NNN = Bild-Nummer der Aufgabe) | unverschlüsselt und **öffentlich abrufbar** |
-| `aufgaben.enc` | verschlüsselte Aufgabenliste | schreibt die App selbst über den Worker, **nie von Hand ändern** |
-| `CNAME` | eigene Adresse für GitHub Pages | nur im LIVE-Repo |
+| `SETUP_HASH` | Secret | SHA-256 (hex) des Einrichtungscodes. Wird nur gebraucht, um ein neues Paar anzulegen („Neu einrichten“). Erzeugen mit `einrichtungshilfe.html` (liegt im Repo `jackpot-test`) |
+| `VAPID_PUBLIC` | Text | öffentlicher Push-Schlüssel (base64url) |
+| `VAPID_PRIVATE` | Secret | privater Push-Schlüssel. Wird er geändert, müssen beide Handys Mitteilungen neu einschalten |
+| `ALLOWED_ORIGINS` | Text | erlaubte App-Adressen, durch Komma getrennt, **mit `https://`, ohne Pfad und ohne Schrägstrich am Ende**, z. B. `https://NAME.github.io,https://jackpot.DOMAIN` |
 
-**Nie ins Repo:** Klartext-Exporte (`jackpot-aufgaben-*.json`, `*.csv`), Sicherungsdateien, Zugangsdaten jeder Art.
+### Für Aufgaben und Bilder im Repo
 
----
+| Name | Typ | Inhalt |
+|---|---|---|
+| `GH_TOKEN` | Secret | fein eingestelltes GitHub-Token, Zugriff nur auf die beiden App-Repos, Recht **Contents: Read and write**. Läuft es ab, schlägt „Änderungen für alle speichern“ beim Repo-Teil und das Speichern erzeugter Bilder fehl → neues Token setzen |
+| `GH_REPOS` | Text | erlaubte Repos, durch Komma getrennt, z. B. `NAME/jackpot-test,NAME/jackpot` |
 
-## Neue Version einspielen
+### Für „🎨 Bild erzeugen“ (Google Gemini)
 
-1. Geänderte Dateien hochladen, zuerst in `jackpot-test`.
-2. In `sw.js` muss `VERSION` höher sein als vorher, zum Beispiel `v46` → `v47`.
-3. 1–2 Minuten warten (GitHub Pages baut, unter „Actions“ grüner Haken).
-4. In der App: oben erscheint „Neue Version verfügbar“. Darauf tippen. Erscheint das Band nicht: Einstellungen → „Nach neuer Version suchen“, oder die App ganz schließen und neu öffnen.
-5. Passt alles, dieselben Dateien ins LIVE-Repo `jackpot`. `app-config.js` und `CNAME` dort **nicht** überschreiben.
+| Name | Typ | Standard | Inhalt |
+|---|---|---|---|
+| `GEMINI_KEY` | Secret | – | API-Schlüssel aus Google AI Studio. **Abrechnung muss aktiv sein**, der kostenlose Tarif enthält keine Bilderzeugung |
+| `GEMINI_MODELL` | Text | `gemini-3.1-flash-image` | Name des Bildmodells. **Google benennt Modelle regelmäßig um und schaltet alte ab.** Meldet die App „Google: … not found“ oder Ähnliches, hier den aktuellen Namen aus der Gemini-API-Dokumentation eintragen (Abschnitt Bildgenerierung), dann Deploy |
+| `BILD_STIL` | Text | Pop-Art-Stil mit dem wiederkehrenden Paar | Text, der vor jede Bild-Idee gesetzt wird. Muss mit „Scene: “ enden. Nur ändern, wenn sich der Stil aller Bilder ändern soll |
+| `BILD_GRENZE` | Text | `30` | höchstens so viele Bilder pro Paar und Tag. Schutz gegen versehentliche Kosten |
+
+Kosten: Google rechnet pro Bild ab, je nach Modell wenige Cent. Ein Budget-Limit im Google-Cloud-Projekt ist eine gute zusätzliche Absicherung.
+
+Zu Google geht nur: der Stil-Text plus die Bild-Idee aus der App. Der Aufgabentext geht nie dorthin.
 
 ---
 
-## Bilder
+## Was der Worker speichert (pro Paar)
 
-- Format: quadratisch, am besten 800 × 800 Pixel, JPEG mit etwa 80 % Qualität (150–350 KB).
-- Name: die Bild-Nummer der Aufgabe, dreistellig und kleingeschrieben: `001.jpg`. Die App findet auch `.jpeg`, `.JPG`, `.png` und `.webp`, aber `.jpg` ist am schnellsten.
-- Hochladen: auf github.com höchstens 100 Dateien pro Upload. Einen ganzen Ordner `bilder` auf die Upload-Seite ziehen, dann legt GitHub den Ordner an.
-- Leere Dateien (0 Byte) entstehen manchmal bei abgebrochenen Uploads. Dann einfach erneut hochladen.
-- Neue Bilder direkt aus der App: im Bearbeiten-Fenster „Bild-Idee“ ausfüllen → „🎨 Bild erzeugen“. Die App schreibt das Bild über den Worker in **das Repo dieser Umgebung**. Bilder aus TEST kommen also nicht automatisch nach LIVE.
-- Wurde ein Bild unter gleichem Namen ausgetauscht: in der App Einstellungen → Bilder → „Bilder neu laden“.
-- Gesamtgröße im Blick behalten: GitHub Pages erlaubt höchstens 1 GB pro Seite.
+- verschlüsselte Datensätze (Aufgaben, Erlebnisse, Kategorien, Notizen) und verschlüsselte Fotos
+- verdeckte Bewertungen (die des anderen gibt es erst, wenn beide bewertet haben)
+- Zähler: Credits, Gratis-Drehs, „Heute nicht“, Stimmung, gemeinsames Ergebnis, Wünsche
+- Jahreszähler für „Euer Jahr im Rückblick“: Drehungen (allein pro Person, gemeinsam), Jackpots, Spannungs-Walzen, neue Aufgaben, gespeicherte Bilder. Nur Zahlen, keine Inhalte. Sie laufen seit dem 17.12.2026.
+- die Hashes der Geräte-Tokens und die Push-Abos
 
----
+Die Namen der Personen kennt der Worker nicht, sie sind verschlüsselt.
 
-## Aufgaben von TEST nach LIVE (oder neu aufsetzen)
-
-1. In TEST: Einstellungen → Aufgaben exportieren → **Als JSON**.
-2. In einem noch leeren LIVE: Einstellungen → Aufgaben importieren → diese Datei. Kategorien (mit Symbol, Farbe, Reihenfolge), Aufgaben, Nummern, Mehrfach-Kategorien und Jahreszeiten werden übernommen.
-3. Die Datei danach löschen, denn sie ist **unverschlüsselt**.
-
-Erlebnisse, Bewertungen, Notizen, Fotos, Wünsche und Credits wandern bewusst nicht mit, ebenso Aufgaben im Papierkorb.
+**Mitteilung zum Jahresrückblick:** Jedes LIVE-Paar stellt sich selbst einen Wecker (Durable-Object-Alarm) auf den 31.12., 18 Uhr deutscher Zeit, und schickt dann beiden „Euer Jahr im Rückblick ist da ✨“. Danach stellt es den Wecker aufs nächste Jahr. Dafür muss in Cloudflare nichts eingerichtet werden. TEST-Paare bekommen diese Mitteilung nicht. Abschalten geht in der App unter Mitteilungen.
 
 ---
 
-## Einrichten und Koppeln
+## Mitteilungen bei Reaktionen
 
-1. Die Adresse in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → die App von dort starten. iOS gibt jeder Home-Bildschirm-App ihren eigenen Speicher. Deshalb erst hinzufügen, dann einrichten.
-2. Erstes Handy: „Neu einrichten“ → Name → Einrichtungscode (gehört zum Worker) → PIN.
-3. Einstellungen → Kopplung → „💌 Einladung per Nachricht“ schickt dem anderen den Link und eine kurze Anleitung (ohne Schlüssel).
-4. Zweites Handy: App hinzufügen und öffnen → „Mit dem Gerät meines Partners koppeln“ → „📷 QR-Code scannen“. Den QR-Code zeigt das erste Handy unter Einstellungen → Kopplung. Er gilt 10 Minuten und nur einmal.
-5. Pro Handy einstellen: Aussehen, Nachtmodus, Face ID, Mitteilungen, „Alle Bilder jetzt laden“, **Sicherung herunterladen**.
+Notizen mit einer ID, die mit `rk` beginnt, sind Sticker-Reaktionen. Für sie schickt der Worker eine eigene Mitteilung („Eine kleine Reaktion auf euer Erlebnis ✨“) statt der Notiz-Mitteilung. Es gilt dieselbe Einstellung wie bei Notizen.
 
----
+## Feiertags-Geschenk
+
+Aktion `geschenk` mit `anlass` (z. B. `weihnachten-2026`): gibt pro Person und Anlass genau einmal Credits: 1 zu Weihnachten und Ostern, 3 zum Geburtstag (`menge: 3`). Gemerkt wird das in `meta.geschenke` (höchstens 60 Einträge).
+
+## Münztopf-Verlauf
+
+Jede Änderung am gemeinsamen Credit-Stand (Belohnung, Dreh mit Credit, Jackpot, Geschenk) wird in `meta.clog` vermerkt, höchstens die letzten 100 Einträge. Die App holt sie mit der Aktion `muenzen` ab, wenn man oben auf die Münze tippt.
 
 ## Wenn etwas hakt
 
-| Was | Woran es meist liegt |
+| Meldung in der App | Ursache |
 |---|---|
-| Neue Version kommt nicht an | `VERSION` in `sw.js` nicht hochgezählt, oder GitHub Pages baut noch (bis zu 10 Minuten Zwischenspeicher) |
-| Bild wird nicht angezeigt | Dateiname passt nicht zur Bild-Nummer, Datei ist leer, oder es wurde gerade erst hochgeladen → „Alle Bilder jetzt laden“ |
-| Meldung „unbekannt“ | Der Worker läuft mit einer älteren `worker.js` als die App erwartet → Worker aktualisieren |
-| „Herkunft nicht erlaubt“ | Die Adresse der App fehlt im Worker unter `ALLOWED_ORIGINS` |
-| „Bilderzeugung ist noch nicht eingerichtet“ | Im Worker fehlt das Secret `GEMINI_KEY` |
-| Google malt kein Bild | Die Idee war für den Inhaltsfilter zu deutlich, oder das Modell gibt es nicht mehr → siehe README des Workers |
-| Handy verloren oder gewechselt | Auf dem neuen Handy „Sicherung einspielen“ oder vom anderen Handy aus neu koppeln |
+| „unbekannt“ | Die App ist neuer als der Worker → aktuelle `worker.js` committen, Deploy abwarten |
+| „Herkunft nicht erlaubt“ | Adresse fehlt in `ALLOWED_ORIGINS` oder ist falsch geschrieben |
+| „Dieses Repository ist nicht freigegeben.“ | Repo fehlt in `GH_REPOS`, oder `app-config.js` nennt ein anderes Repo |
+| „GitHub 401“ / „GitHub 403“ | `GH_TOKEN` abgelaufen oder ohne Schreibrecht |
+| „Bilderzeugung ist noch nicht eingerichtet“ | `GEMINI_KEY` fehlt |
+| „Google: …“ | Schlüssel ungültig, Abrechnung nicht aktiv oder Modell umbenannt → `GEMINI_MODELL` prüfen |
+| „Google hat zu dieser Idee kein Bild gemalt“ | Inhaltsfilter. Die Idee harmloser beschreiben |
+| „Für heute sind genug Bilder gemalt“ | `BILD_GRENZE` erreicht. Geht am nächsten Tag weiter |
+| Keine Mitteilungen | Mitteilungen in der App neu einschalten. Auf dem iPhone nur aus der Home-Bildschirm-App heraus möglich |
+| Gemeinsamer Modus zeigt den Partner nie als „da“ | ältere `worker.js` ohne Live-Verbindung. Sonst einfach die App neu öffnen |
 
-Die Einstellungen des Workers (Secrets und Variablen) stehen im README des Repos `jackpot-worker`.
+`.dev.vars` (nur für lokale Tests) gehört **nie** ins Repo.

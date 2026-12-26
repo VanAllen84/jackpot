@@ -34,6 +34,20 @@ main { max-width:520px; margin:0 auto; }
 .rund { width:40px; height:40px; flex:none; border-radius:50%; border:1px solid var(--linie); background:var(--flaeche); display:grid; place-items:center; font-size:1.05rem; cursor:pointer; padding:0; }
 .rund.an { border-color:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.45); }
 .titel { flex:1; min-width:0; text-align:center; font-family:Georgia,serif; color:var(--gold2); letter-spacing:.08em; font-size:1.05rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.muenz-stand { text-align:center; margin:4px 0 12px; }
+.muenz-stand b { display:block; font-size:2.6rem; line-height:1.1; color:var(--gold2); }
+.muenz-stand b img.stk { height:1em; width:1em; vertical-align:-.12em; }
+.muenz-gratis { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.muenz-gratis div { border:1px solid var(--linie); border-radius:12px; padding:8px; text-align:center; font-size:.8rem; color:var(--leise); }
+.muenz-gratis div b { display:block; color:var(--text); font-size:.9rem; margin-bottom:2px; }
+.muenz-log { border-top:1px solid var(--linie); }
+.muenz-z { display:flex; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px solid var(--linie); font-size:.86rem; }
+.muenz-z .mz-ic { font-size:1.3rem; width:1.6em; text-align:center; }
+.muenz-z .mz-t { flex:1; min-width:0; } .muenz-z .mz-t span { display:block; color:var(--leise); font-size:.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.muenz-z .mz-d { font-weight:700; } .muenz-z .mz-d.plus { color:#8fe3b8; } .muenz-z .mz-d.minus { color:var(--leise); }
+.muenz-regeln > summary { cursor:pointer; color:var(--gold2); font-size:.86rem; margin:12px 0 4px; }
+.muenz-regeln ul { margin:6px 0 0; padding-left:18px; font-size:.82rem; color:var(--leise); line-height:1.5; }
+button.credits { cursor:pointer; font-family:inherit; }
 .credits { flex:none; display:flex; align-items:center; gap:5px; padding:6px 11px; border-radius:20px; border:1px solid rgba(212,175,55,.45); background:rgba(212,175,55,.1); color:var(--gold2); font-size:.88rem; font-weight:600; }
 .testband { display:none; position:fixed; top:var(--kh); left:0; right:0; height:24px; z-index:79; background:var(--test); color:#1a1005; font-size:.74rem; font-weight:700; letter-spacing:.4px; text-align:center; line-height:24px; white-space:nowrap; overflow:hidden; cursor:pointer; }
 body.test .testband { display:block; }
@@ -858,7 +872,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 <header class="kopf"><div class="kopf-in">
   <button type="button" class="rund" aria-label="So funktioniert's" onclick="location.hash='#hilfe'">?</button>
   <div class="titel">Jackpot für uns</div>
-  <div class="credits" id="creditsAnz" title="Gemeinsame Credits">🪙 <span id="creditsZahl">0</span></div>
+  <button type="button" class="credits" id="creditsAnz" title="Euer Münztopf" aria-label="Euer Münztopf" onclick="muenzBlatt()">🪙 <span id="creditsZahl">0</span></button>
   <button type="button" class="rund" id="stimmungBtn" aria-label="In Stimmung" onclick="stimmungBlatt()">🔥</button>
   <button type="button" class="rund" id="pauseBtn" aria-label="Heute nicht" onclick="pauseBlatt()">🌙</button>
 </div></header>
@@ -892,7 +906,7 @@ html[data-stil="B"] #deko i, html[data-stil="A"] #deko i { opacity:.45; }
 const CFG = Object.assign({ umgebung: "test", worker: "" }, window.APP_CONFIG || {});
 const TEST = CFG.umgebung !== "live";
 const P = "jfu-" + (TEST ? "test" : "live") + "-";       // eigener Speicher je Umgebung
-const APP_STAND = "Grundgerüst 50 · Änderungs-Übersicht";
+const APP_STAND = "Grundgerüst 51 · Münztopf";
 const STD_KAT = ["Vorfreude & Verführung", "Spiel & Abenteuer", "Hingabe & Intensität", "Wild & Leidenschaftlich"];
 const KAT_FARBE = ["#8b78e6", "#4fa874", "#d99b41", "#c23b4c"];
 const KAT_ZEICHEN = ["💋", "🎲", "🕯️", "🔥"];
@@ -2628,6 +2642,44 @@ function aenderungenBlatt() {
 }
 function aenderungVerwerfen(id) { delete ENTWURF[id]; entwurfLeiste(); if (Object.keys(ENTWURF).length) aenderungenBlatt(); else { blattZu(); zeichne(); toast("Keine Änderungen mehr offen."); } }
 function entwurfAufraeumenLeise() { Object.keys(ENTWURF).forEach(id => { const a = aufgabe(id), d = ENTWURF[id]; if (!d._loeschen && (a ? entwurfGleich(a, d) : !(d.text || "").trim())) delete ENTWURF[id]; }); }
+
+// ===== v51: Münztopf (Tipp auf die Münze oben) =====
+function muenzZeile(e) {
+  const ich = ichP(), w = e.w ? (e.w === ich ? "Du" : name(e.w)) : "", erl = e.x && S.erlebnisse.find(x => x.id === e.x), aufg = erl && aufgabe(erl.aufgabe);
+  const art = {
+    top: ["🌟", "Top-Match"], match: ["💛", "Gemeinsames Erlebnis"], dreh: ["🎰", "Dreh mit Credit"], gdreh: ["🎰", "Gemeinsamer Dreh mit Credit"],
+    jackpot: ["🪙", "Jackpot!"], gjackpot: ["🪙", "Jackpot beim gemeinsamen Dreh!"], test: ["🧪", "TEST-Gutschrift"],
+    geschenk: /^weihnachten/.test(e.x) ? ["🎁", "Weihnachtsgeschenk"] : /^ostern/.test(e.x) ? ["🎁", "Ostergeschenk"] : /^tag-/.test(e.x) ? ["🎁", "Geburtstagsgeschenk"] : ["🎁", "Geschenk"]
+  }[e.a] || ["🪙", "Credits"];
+  const wann = new Date(e.t).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) + " · " + new Date(e.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  return '<div class="muenz-z"><span class="mz-ic">' + art[0] + '</span><span class="mz-t">' + art[1] + '<span>' + wann + (w ? " · " + esc(w) : "") + (aufg ? " · " + esc(aufg.text.slice(0, 60)) : "") + '</span></span><span class="mz-d ' + (e.d > 0 ? "plus" : "minus") + '">' + (e.d > 0 ? "+" : "−") + Math.abs(e.d) + '</span></div>';
+}
+function muenzRegeln() {
+  return '<details class="muenz-regeln"><summary>Wie kommen Credits in den Topf?</summary><ul>' +
+    '<li>Jeden Tag gibt es einen Gratis-Dreh für jeden von euch und einen gemeinsamen. Ein neuer Tag beginnt um 6 Uhr.</li>' +
+    '<li>Nach jedem gemeinsamen Erlebnis sind die Gratis-Drehs sofort wieder frei.</li>' +
+    '<li>+1 für jedes gemeinsam bewertete Erlebnis, +3 bei einem Top-Match.</li>' +
+    '<li>+5 beim Jackpot.</li>' +
+    '<li>Geschenke: zu Weihnachten und Ostern +1 für jeden, zum Geburtstag +3 für jeden.</li>' +
+    '<li>Jeder weitere Dreh kostet 1 Credit aus dem gemeinsamen Topf.</li></ul></details>';
+}
+function muenzKopf() {
+  const ich = ichP(), g = S.gratis || {}, heute = tagKey();
+  return '<div class="muenz-stand"><b>🪙 ' + (S.credits || 0) + '</b>' + (S.credits === 1 ? "Credit" : "Credits") + ' im gemeinsamen Topf</div>' +
+    '<div class="muenz-gratis"><div><b>' + (g[ich] === heute ? "verbraucht" : "frei ✨") + '</b>Dein Gratis-Dreh heute</div><div><b>' + (g.G === heute ? "verbraucht" : "frei ✨") + '</b>Gemeinsamer Gratis-Dreh</div></div>';
+}
+async function muenzBlatt() {
+  if (!S) return; zurueckMerken && zurueckMerken();
+  const titel = '<h3>Euer Münztopf</h3>';
+  if (!online()) { blatt(titel + muenzKopf() + '<p class="hinweis">Der Verlauf erscheint, sobald ihr gekoppelt und online seid.</p>' + muenzRegeln()); return; }
+  blatt(titel + muenzKopf() + '<p class="hinweis" id="muenzLaedt">Verlauf wird geladen …</p>' + muenzRegeln());
+  let r; try { r = await api("muenzen", {}); } catch (e) { const el = $("muenzLaedt"); if (el) el.textContent = "Der Verlauf ist gerade nicht erreichbar."; return; }
+  if (typeof r.credits === "number") S.credits = r.credits; if (r.gratis) S.gratis = r.gratis;
+  if (!$("muenzLaedt")) return;   // Fenster inzwischen zu
+  const log = (r.log || []).slice().reverse();
+  blatt(titel + muenzKopf() + (log.length ? '<label class="feld">Verlauf</label><div class="muenz-log">' + log.map(muenzZeile).join("") + '</div><p class="hinweis">Die letzten ' + Math.min(100, log.length) + ' Bewegungen. Aufgezeichnet wird seit dem Update im Dezember 2026.</p>'
+    : '<p class="leer"><span class="leer-ic">🪙</span>Noch keine Bewegungen aufgezeichnet. Ab jetzt erscheint hier jeder Gewinn und jeder Dreh mit Credit.</p>') + muenzRegeln());
+}
 let SPEICHERT = false;
 async function alleSpeichern() {
   if (SPEICHERT) return; SPEICHERT = true;
@@ -3301,6 +3353,7 @@ function hilfeSeite(m) {
     '<h3>✎ Aufgaben</h3><p>Ihr könnt beide Aufgaben ändern und neue anlegen. Mit „Änderungen für alle speichern“ gilt der neue Stand für euch beide. Jahreszeiten-Haken bestimmen, wann eine Aufgabe gezogen wird. Eine Aufgabe kann zu mehreren Kategorien gehören.</p><p>Kennt ihr eine Aufgabe schon, zum Beispiel aus einer anderen App, könnt ihr sie im Bearbeiten-Fenster mit „Haben wir schon erlebt“ nachtragen, mit ungefährem oder genauem Datum. Wie sonst auch bestätigt dein Gegenüber das unter „Erlebt“. Sind es mehrere, geht das mit „Alle bestätigen“ in einem Rutsch.</p><p>Bewerten, Notizen und Fotos gehen schon, bevor dein Gegenüber bestätigt hat. Deine Bewertung bleibt verdeckt, bis ihr beide bewertet habt.</p>' +
     '<h3>👉 Wischen in der Aufgaben-Liste</h3><p>Eine Zeile nach rechts wischen trägt die Aufgabe als erlebt ein, mit Datum. Nach links wischen zeigt „Pausieren“ und „Löschen“. Gelöschte Aufgaben landen im Papierkorb: Dort holt ihr sie mit „Wiederherstellen“ zurück oder löscht sie endgültig. Was im Papierkorb liegt, wird nicht gezogen, und nach 90 Tagen löscht die App es von selbst. Direkt nach dem Pausieren oder Löschen steht in der Meldung kurz „Rückgängig“.</p>' +
     '<h3>🔎 Suchen, filtern, sortieren</h3><p>Oben in der Liste suchst du nach Text oder Nummer (zum Beispiel #42). Die Knöpfe darunter filtern nach Noch nie erlebt, Schon erlebt, Wieder gewünscht, Pausiert, Ohne Bild oder Papierkorb. Daneben wählst du Kategorie und Sortierung und schaltest die kompakte Ansicht ein. In jeder Zeile stehen zwei kleine Gruppen: die Jahreszeiten und ✓ (erlebt, mit Anzahl), ♥ (wieder gewünscht) und Ⅱ (pausiert). Farbig heißt: trifft zu, grau heißt: trifft nicht zu. Die Liste merkt sich deine Auswahl auf deinem Handy, „↺ Zurücksetzen“ bringt die normale Ansicht zurück. Bei langen Listen bringt dich der Knopf ↑ unten rechts wieder nach oben.</p>' +
+    '<h3>🪙 Euer Münztopf</h3><p>Ein Tipp auf die Münze oben zeigt euren Stand, ob die Gratis-Drehs heute noch frei sind, und den Verlauf: wer wann was gewonnen oder für einen Dreh ausgegeben hat. Darunter steht, wie Credits in den Topf kommen.</p>' +
     '<h3>👀 Änderungen ansehen</h3><p>Hast du Aufgaben geändert, zeigt „Ansehen“ in der Leiste unten alle Änderungen vor dem Speichern: Rot ist entfernt, grün ist neu. Einzelne Änderungen kannst du dort verwerfen oder weiter bearbeiten. Wer mag, schaltet ein, dass diese Übersicht vor jedem Speichern kommt.</p>' +
     '<h3>🎛 Heute eher …</h3><p>Über den Walzen klappt ihr aus, wonach euch heute ist: ⚡ Kurz, 🌙 Ein Abend oder 🗓 Etwas Besonderes. Die Walzen ziehen dann nur passende Aufgaben. Die Dauer jeder Aufgabe stellt ihr im Bearbeiten-Fenster ein. Die Kategorien findet ihr im selben Balken.</p>' +
     '<h3>🗓 Vormerken</h3><p>Im Detail einer Aufgabe merkt ihr sie für einen Tag vor, auf Wunsch mit Uhrzeit. Auf der Startseite zählt dann eine kleine Karte die Nächte herunter. „In den Kalender“ legt einen neutralen Termin an. Geheim vorgemerkt sieht der andere nur, dass etwas geplant ist. Verstreicht der Tag, verschwindet die Vormerkung still.</p>' +
